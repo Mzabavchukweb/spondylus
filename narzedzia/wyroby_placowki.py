@@ -135,6 +135,21 @@ def produkt(nazwa, marki):
     return "", nazwa
 
 
+FOTO_GRUP = {  # zdjęcia z sesji 12.2026 (assets/img/wyroby/<slug>.webp)
+    "wozki-inwalidzkie": "Pacjent przy wózku inwalidzkim w punkcie zaopatrzenia Spondylus",
+    "ortezy-i-stabilizatory": "Specjalista Spondylus pokazuje ortezę stopy i stawu skokowego",
+    "wkladki-ortopedyczne": "Dobór wkładki ortopedycznej z pacjentem w gabinecie",
+}
+
+
+def media_grupy(g):
+    alt = FOTO_GRUP.get(g["slug"])
+    if alt:
+        return (f'<div class="page-hero__media page-hero__media--produkt page-hero__media--foto"><img src="assets/img/wyroby/{g["slug"]}.webp" '
+                f'alt="{alt}" width="900" height="900" fetchpriority="high"></div>')
+    return f'<div class="page-hero__media page-hero__media--ilu page-hero__media--produkt" aria-hidden="true">{{{{ilu:{g["ikona"]}|}}}}</div>'
+
+
 def strona_grupy(g):
     kat = [sklep(k) for k in g["kat"]]
     linki_kat = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u, _ in kat)
@@ -181,7 +196,7 @@ def strona_grupy(g):
         <p class="page-hero__lead">{g["lead"]}</p>
         <div class="page-hero__cta">{TEL}<a class="btn btn--ghost" href="{url0}" target="_blank" rel="noopener">Sklep internetowy</a></div>
       </div>
-      <div class="page-hero__media page-hero__media--ilu page-hero__media--produkt" aria-hidden="true">{{{{ilu:{g["ikona"]}|}}}}</div>
+      {media_grupy(g)}
     </div>
   </div>
 </section>
