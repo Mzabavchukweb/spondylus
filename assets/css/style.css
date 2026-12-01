@@ -2844,3 +2844,13 @@ a.dzis__nazwa { color: var(--brand-600); text-decoration: none; }
 .dzis__linki p { margin: 0; }
 .dzis__linki a { font-weight: 600; color: var(--brand-600); }
 @media (max-width: 760px) { .dzis { grid-template-columns: 1fr; } .dzis__linki { flex-direction: column; } }
+
+/* 1.12.2026: sekcja główna pod zdjęcie z sesji (_DSC0150, rozmowa przy biurku): twarz w środku jasnej części,
+   miękkie przejście w biel, ocena Google na ciemnym tle koszulki pacjenta */
+@media (min-width: 961px) {
+  .os__media { width: 54vw; }
+  .os__media > img { object-position: 46% 30%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.55) 14%, #000 34%); mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.55) 14%, #000 34%); }
+}
+@media (min-width: 961px) and (max-width: 1279px) { .os__media > img { object-position: 40% 30%; } }
+@media (max-width: 960px) { .os__media > img { object-position: 46% 28%; } }
