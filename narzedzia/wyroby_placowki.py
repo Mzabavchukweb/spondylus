@@ -258,8 +258,8 @@ def strona_placowki_hub():
 
 <section class="section section--soft">
   <div class="wrap">
+    <h2 class="sr-only">Adresy, godziny i dojazd</h2>
     <div class="places">{karty}</div>
-    {karta_jp39()}
   </div>
 </section>
 
