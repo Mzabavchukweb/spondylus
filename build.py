@@ -510,6 +510,20 @@ def fotka(m):
     return "{{icon:%s}}" % ikona
 
 
+def etykiety_placowek(html):
+    """Linki „Nawiguj” i „Szczegóły placówki” w kartach placówek dostają nazwę placówki (czytniki ekranu, audyt UI)."""
+    czesci = re.split(r'(?=<div class="place(?: reveal)?">)', html)
+    for i, c in enumerate(czesci[1:], 1):
+        n = re.search(r"<h3>(.*?)</h3>", c)
+        if not n:
+            continue
+        nazwa = re.sub(r"<[^>]+>", "", n.group(1))
+        c = re.sub(r'(<a class="btn btn--ghost btn--sm" href="https://www\.google\.com/maps/dir/[^"]*" target="_blank" rel="noopener")>',
+                   lambda x: x.group(1) + f' aria-label="Nawiguj do placówki {nazwa}">', c, count=1)
+        czesci[i] = c.replace('<a class="place__wiecej" ', f'<a class="place__wiecej" aria-label="Szczegóły placówki {nazwa}" ', 1)
+    return "".join(czesci)
+
+
 def twarde_spacje(html):
     """D3: twarda spacja po jednoliterowych słowach (a, i, o, u, w, z), tylko w tekście między tagami."""
     czesci = re.split(r"(<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)", html, flags=re.S | re.I)
@@ -702,7 +716,7 @@ def zapisz(url, html):
 def strona(m, url, body):
     jsonld = dane_strukturalne(m, url, body)
     html = head(m, url, jsonld) + header(m.get("nav", "")) + '<main id="tresc">' + body + "</main>" + footer() + "\n</body>\n</html>\n"
-    html = twarde_spacje(nowa_karta(html))
+    html = twarde_spacje(etykiety_placowek(nowa_karta(html)))
     return adresy_absolutne(html)
 
 

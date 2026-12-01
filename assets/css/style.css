@@ -2866,3 +2866,19 @@ a.dzis__nazwa { color: var(--brand-600); text-decoration: none; }
 .kontakt__foto { display: block; width: 100%; max-width: 520px; height: auto; border-radius: 12px; margin-top: 28px; }
 @media (max-width: 960px) { .page-hero__media--produkt.page-hero__media--foto { order: 0; max-width: none; aspect-ratio: 4 / 3; padding: 0; border-radius: 12px; justify-self: stretch; } }
 @media (max-width: 760px) { .galeria--3 { gap: 8px; } }
+
+/* 1.12.2026 audyt UI: min. 14 px dla drobnego tekstu, 16 px akapitów na telefonie, cele dotyku 44 px, długość linii w profilach */
+.topbar, .topbar a, .topbar__right, .topbar__right * { font-size: 14px; }
+.footer__etykieta, .footer__prawa, .footer__prawa a, .footer__linki a, .otwarte, .faq__kontakt small, .crumbs, .crumbs a, .crumbs span, .person__role { font-size: 14px; }
+.profile .prose > p, .profile .prose > ul:not(.galeria) { max-width: 36em; }
+@media (max-width: 760px) {
+  .ti-tekst, .process p, li > p, .footer__marka p, .zao-mala, .spec__opis, .proc-jasny .proc p, .nfz__kroki p, .spec-grid .spec__opis, .nfz2 p, .obszary p, .onas-placowki p, .etapy li p, .dzis li p { font-size: 16px; }
+}
+.os__ocena-m, .ti-wiecej, .place__wiecej, .f-wszystkie, .zao-info__link { min-height: 44px; display: inline-flex; align-items: center; }
+.footer__mail { display: inline-flex; align-items: center; min-height: 44px; }
+.footer__linki a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer__fb { min-width: 44px; min-height: 44px; }
+.dzis__nazwa { display: inline-flex; align-items: center; min-height: 44px; }
+
+.wpis .prose, .wrap--tekst > .prose { max-width: 680px; margin-inline: auto; }
+.etapy__stopka, .metody--pakiety li > p { max-width: 680px; }
