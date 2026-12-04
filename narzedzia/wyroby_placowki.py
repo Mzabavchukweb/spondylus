@@ -11,7 +11,11 @@ Punkty niepotwierdzone (ul. Ściegiennego 7, Przychodnia Portowa) celowo pomini�
 Uruchom po zmianie danych: python3 narzedzia/wyroby_placowki.py && python3 build.py
 """
 import json
+import sys
 from pathlib import Path
+
+sys.exit("WYŁĄCZONE od 4.12.2026: podstrony wyrobów i placówek pochodzą z wersji klienta (spondylus.pl/new/). "
+         "Edytuj src/pages/*.html bezpośrednio, ten generator nadpisałby ich treści.")
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src/pages"

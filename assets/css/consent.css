@@ -1,0 +1,19 @@
+/* Consent controls only; the site's existing typography and button styles are retained. */
+.cookies { max-width: 700px; max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; }
+.cookies__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.cookies__heading h2 { margin: 0 0 12px; font-size: 22px; line-height: 1.25; }
+.cookies__close { flex: 0 0 auto; border: 0; background: transparent; padding: 6px; cursor: pointer; color: var(--ink); font: inherit; }
+.cookies__close[hidden], .cookies__details[hidden], .cookies__preview[hidden], .cookies__status[hidden] { display: none; }
+.cookies .cookies__preview { padding: 10px 12px; border-left: 3px solid var(--green, #1d7838); background: #f0f7f1; font-size: 14px; }
+.cookies__akcje > .btn { flex: 1 1 auto; min-height: 44px; justify-content: center; }
+.cookies__details { margin-top: 16px; border-top: 1px solid #d5dfd6; padding-top: 12px; }
+.cookies__option { display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding: 12px 0; align-items: start; font-size: 16px; line-height: 1.45; cursor: pointer; }
+.cookies__option input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: #1d7838; }
+.cookies__option small { display: block; margin-top: 3px; font-size: 14px; font-weight: 400; }
+.cookies__details > .btn { min-height: 44px; margin-top: 10px; }
+.cookies .cookies__status { margin: 12px 0 0; font-size: 14px; }
+@media (max-width: 600px) {
+  .cookies { left: 10px; right: 10px; bottom: 10px; max-height: calc(100dvh - 20px); padding: 18px; }
+  .cookies__akcje { display: grid; grid-template-columns: 1fr; }
+  .cookies__details > .btn { width: 100%; }
+}
