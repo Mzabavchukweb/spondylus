@@ -5,14 +5,14 @@
 
 <section class="page-hero">
   <div class="wrap">
-    {{okruszki}}
+    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page">Oferta</span></nav>
     <div class="page-hero__grid">
       <div>
         <h1>Oferta Spondylus</h1>
-        <p class="page-hero__lead">Rehabilitacja, diagnostyka, konsultacje lekarskie, dietetyka, medycyna sportowa i estetyczna oraz zaopatrzenie medyczne.</p>
-        <div class="page-hero__cta"><button class="btn btn--primary" type="button" data-book>{{icon:calendar}}Umów wizytę</button><a class="btn btn--ghost" href="#katalog">Pełny katalog usług</a></div>
+        <p class="page-hero__lead">Rehabilitacja, diagnostyka, konsultacje lekarskie, dietetyka, medycyna sportowa i&nbsp;estetyczna oraz zaopatrzenie medyczne.</p>
+        <div class="page-hero__cta"><button class="btn btn--primary" type="button" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button><a class="btn btn--ghost" href="#katalog">Pełny katalog usług</a></div>
       </div>
-      <div class="page-hero__media reveal"><img src="assets/img/obszar-estetyka.webp" alt="Specjalistka Spondylus podczas zabiegu aparaturowego w gabinecie" width="900" height="700" fetchpriority="high"></div>
+      <div class="page-hero__media reveal"><img src="/assets/img/hero-foto.webp" alt="Fizjoterapeutka Spondylus w rozmowie z pacjentem w gabinecie" width="1800" height="1200" fetchpriority="high"></div>
     </div>
   </div>
 </section>
@@ -20,33 +20,31 @@
 <section class="section section--soft">
   <div class="wrap">
     <div class="head2">
-      <h2>Obszary</h2>
-      <p>Jedna infolinia, trzy placówki w Szczecinie i Koszalinie. Wybierz obszar, a rejestracja dobierze specjalistę.</p>
+      <h2>Oferta medyczna</h2>
+      <p>Jedna infolinia, trzy placówki w&nbsp;Szczecinie i&nbsp;Koszalinie. Wybierz obszar, a&nbsp;rejestracja dobierze specjalistę.</p>
     </div>
-    <ul class="obszary">
-      <li><a href="rehabilitacja-2.html">{{ilu:kolo-rehabilitacja|}}<h3>Rehabilitacja</h3><p>Ortopedyczna, pourazowa, pooperacyjna i neurologiczna: terapia manualna, kinezyterapia, fizykoterapia.</p><span class="obszary__wiecej">Zobacz {{icon:arrow}}</span></a></li>
-      <li><a href="zakres-uslug-diagnostycznych.html">{{ilu:kolo-diagnostyka|}}<h3>Diagnostyka wad postawy</h3><p>Komputerowe badanie stóp, diagnostyka posturalna i badania dla sportowców.</p><span class="obszary__wiecej">Zobacz {{icon:arrow}}</span></a></li>
-      <li><a href="medycyna-sportowa.html">{{ilu:kolo-sport|}}<h3>Medycyna sportowa</h3><p>Badania dla aktywnych, leczenie kontuzji i powrót do treningu.</p><span class="obszary__wiecej">Zobacz {{icon:arrow}}</span></a></li>
-      <li><a href="kadra.html#lekarze">{{ilu:kolo-lekarze|}}<h3>Konsultacje lekarskie</h3><p>Ortopeda, neurolog i neurochirurg w Szczecinie.</p><span class="obszary__wiecej">Zobacz {{icon:arrow}}</span></a></li>
-      <li><a href="podologia.html">{{ilu:kolo-podologia|}}<h3>Podologia</h3><p>Zabiegi na stopy w gabinecie podologicznym.</p><span class="obszary__wiecej">Zobacz {{icon:arrow}}</span></a></li>
-      <li><a href="dietetyka.html">{{ilu:kolo-dietetyka|}}<h3>Dietetyka</h3><p>Porady żywieniowe i plany diety dopasowane do zdrowia i terapii.</p><span class="obszary__wiecej">Zobacz {{icon:arrow}}</span></a></li>
-      <li><a href="medycyna-estetyczna.html">{{ilu:kolo-estetyka|}}<h3>Medycyna estetyczna</h3><p>Zabiegi pielęgnacyjne i modelujące sylwetkę pod opieką zespołu medycznego.</p><span class="obszary__wiecej">Zobacz {{icon:arrow}}</span></a></li>
-      <li><a href="zaopatrzenie-medyczne.html">{{ilu:kolo-zaopatrzenie|}}<h3>Zaopatrzenie medyczne</h3><p>Wkładki, obuwie, ortezy i sprzęt rehabilitacyjny.</p><span class="obszary__wiecej">Zobacz {{icon:arrow}}</span></a></li>
-    </ul>
+    <div class="catalog-grid">
+<a class="catalog-card" href="/rehabilitacja-2/"><span class="catalog-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2.5" width="8" height="3.5" rx="1.6"/><rect x="7" y="8" width="10" height="3.5" rx="1.6"/><rect x="7.5" y="13.5" width="9" height="3.5" rx="1.6"/><rect x="8.5" y="19" width="7" height="2.8" rx="1.4"/></svg></span><div><h3>Rehabilitacja i&nbsp;fizjoterapia</h3><p>Terapia bólu, rehabilitacja po urazach i&nbsp;operacjach oraz powrót do codziennej aktywności.</p></div></a>
+<a class="catalog-card" href="/konsultacje-lekarskie/"><span class="catalog-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2.5a5 5 0 0 0 10 0V13"/><circle cx="20" cy="11" r="2"/></svg></span><div><h3>Konsultacje lekarskie</h3><p>Ortopeda, neurolog i&nbsp;neurochirurg. Poznaj specjalistów i&nbsp;zakres konsultacji.</p></div></a>
+<a class="catalog-card" href="/zakres-uslug-diagnostycznych/"><span class="catalog-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M12 7v10M9 9.5h6M9.5 14.5h5"/></svg></span><div><h3>Diagnostyka postawy i&nbsp;stóp</h3><p>Badanie postawy, stóp i&nbsp;chodu. Punkt wyjścia do terapii i&nbsp;doboru wkładek.</p></div></a>
+<a class="catalog-card" href="/medycyna-sportowa/"><span class="catalog-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14.5" cy="4.5" r="2"/><path d="M8 21l2.5-5.5 3 2.5V22M6 11.5l3-3.5 4.5.5 2.5 3.5 3 1M10.5 15.5 13 9"/></svg></span><div><h3>Medycyna sportowa</h3><p>Badania dla osób aktywnych i&nbsp;opieka przy powrocie do treningu.</p></div></a>
+<a class="catalog-card" href="/dietetyka/"><span class="catalog-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></svg></span><div><h3>Dietetyka</h3><p>Konsultacje żywieniowe dopasowane do zdrowia, stylu życia i&nbsp;aktywności.</p></div></a>
+<a class="catalog-card" href="/medycyna-estetyczna/"><span class="catalog-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.8 10 20.5 12l-6.7 2L12 20.5 10.2 14 3.5 12l6.7-2z"/><path d="M19 3v3M17.5 4.5h3"/></svg></span><div><h3>Medycyna estetyczna</h3><p>Poznaj dostępne zabiegi i&nbsp;umów konsultację z&nbsp;naszym zespołem.</p></div></a>
+</div><p class="offer-more">Uzupełnieniem oferty jest <a href="/podologia/">podologia</a>. Szukasz sprzętu? Zobacz <a href="/zaopatrzenie-medyczne/">wyroby medyczne</a>.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
     <div class="head2">
-      <h2>Programy i pomoc</h2>
-      <p>Programy profilaktyki dla dzieci i seniorów, wizyty domowe oraz pomoc w formalnościach NFZ.</p>
+      <h2>Programy i&nbsp;profilaktyka</h2>
+      <p>Programy profilaktyki dla dzieci i&nbsp;seniorów, wizyty domowe oraz pomoc w&nbsp;formalnościach NFZ.</p>
     </div>
     <ul class="obszary">
-      <li><a href="refundacja.html">{{ilu:wozek|}}<h3>Refundacja NFZ</h3><p>Wózek, kule, wkładki i obuwie na zlecenie: jak to załatwić krok po kroku.</p><span class="obszary__wiecej">Zobacz {{icon:arrow}}</span></a></li>
-      <li><a href="zdrowa-nozka-i-kregoslup.html">{{ilu:program-dzieci|}}<h3>Zdrowa Nóżka i Kręgosłup</h3><p>Badania postawy i stóp dzieci w przedszkolach.</p><span class="obszary__wiecej">Zobacz {{icon:arrow}}</span></a></li>
-      <li><a href="aktywny-senior.html">{{ilu:program-senior|}}<h3>Aktywny Senior</h3><p>Bezpłatne konsultacje i badania dla seniorów 60+.</p><span class="obszary__wiecej">Zobacz {{icon:arrow}}</span></a></li>
-      <li><a href="mobilny-podolog.html">{{ilu:program-dom|}}<h3>Mobilny Podolog</h3><p>Zabiegi podologiczne w domu pacjenta.</p><span class="obszary__wiecej">Zobacz {{icon:arrow}}</span></a></li>
+      <li><a href="/refundacja/"><img class="ilu" src="/assets/img/ilu/wozek.webp" alt="" width="256" height="256" loading="lazy"><h3>Refundacja NFZ</h3><p>Wózek, kule, wkładki i&nbsp;obuwie na zlecenie: jak to załatwić krok po kroku.</p><span class="obszary__wiecej">Zobacz <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      <li><a href="/zdrowa-nozka-i-kregoslup/"><img class="ilu" src="/assets/img/ilu/program-dzieci.webp" alt="" width="256" height="256" loading="lazy"><h3>Zdrowa Nóżka i&nbsp;Kręgosłup</h3><p>Badania postawy i&nbsp;stóp dzieci w&nbsp;przedszkolach.</p><span class="obszary__wiecej">Zobacz <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      <li><a href="/aktywny-senior/"><img class="ilu" src="/assets/img/ilu/program-senior.webp" alt="" width="256" height="256" loading="lazy"><h3>Aktywny Senior</h3><p>Bezpłatne konsultacje i&nbsp;badania dla seniorów 60+.</p><span class="obszary__wiecej">Zobacz <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      <li><a href="/mobilny-podolog/"><img class="ilu" src="/assets/img/ilu/program-dom.webp" alt="" width="256" height="256" loading="lazy"><h3>Mobilny Podolog</h3><p>Zabiegi podologiczne w&nbsp;domu pacjenta.</p><span class="obszary__wiecej">Zobacz <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
     </ul>
   </div>
 </section>
@@ -55,24 +53,24 @@
   <div class="wrap">
     <div class="head2">
       <h2>Pełny katalog usług</h2>
-      <p>Wszystkie usługi w jednym miejscu. Szczegóły znajdziesz na stronie każdego obszaru.</p>
+      <p>Wszystkie usługi w&nbsp;jednym miejscu. Szczegóły znajdziesz na stronie każdego obszaru.</p>
     </div>
     <ul class="katalog">
       <li>
-        <h3><a href="zakres-uslug-diagnostycznych.html">Diagnostyka</a></h3>
-        <ul class="katalog__lista"><li><b>Diagnostyka aparatu ruchu</b><ul><li>komputerowa diagnostyka stóp na cyfrowych matach pedobarograficznych</li><li>diagnostyka posturalna całego aparatu ruchu</li><li>diagnostyka wad postawy dzieci do 6 roku życia włącznie</li></ul></li><li><b>Diagnostyka sportowa</b><ul><li>badanie posturalne</li><li>diagnostyka spirometryczna</li><li>EKG spoczynkowe z badaniem SDS</li></ul></li><li><b>Diagnostyka podologiczna</b><ul><li>ocena zaburzeń stopy i stawu skokowo-goleniowego</li><li>badanie czucia powierzchownego i pomiar wskaźnika kostka-ramię (ABI)</li></ul></li><li><b>USG postępów terapii (RUSI)</b></li></ul>
+        <h3><a href="/zakres-uslug-diagnostycznych/">Diagnostyka</a></h3>
+        <ul class="katalog__lista"><li><b>Diagnostyka aparatu ruchu</b><ul><li>komputerowa diagnostyka stóp na cyfrowych matach pedobarograficznych</li><li>diagnostyka posturalna całego aparatu ruchu</li><li>diagnostyka wad postawy dzieci do 6 roku życia włącznie</li></ul></li><li><b>Diagnostyka sportowa</b><ul><li>badanie posturalne</li><li>diagnostyka spirometryczna</li><li>EKG spoczynkowe z&nbsp;badaniem SDS</li></ul></li><li><b>Diagnostyka podologiczna</b><ul><li>ocena zaburzeń stopy i&nbsp;stawu skokowo-goleniowego</li><li>badanie czucia powierzchownego i&nbsp;pomiar wskaźnika kostka-ramię (ABI)</li></ul></li><li><b>USG postępów terapii (RUSI)</b></li></ul>
       </li>
       <li>
-        <h3><a href="rehabilitacja-2.html">Rehabilitacja</a></h3>
-        <ul class="katalog__lista"><li><b>Terapia manualna</b><ul><li>eliminacja blokad, przykurczów, sklejeń i obrzęków</li><li>rozluźnianie mięśniowo-powięziowe, manipulacje, mobilizacje, punkty spustowe</li><li>kształcenie wzorców ruchu i postawy</li><li>regulacja napięcia mięśniowego, stretching medyczny</li><li>ćwiczenia, stabilizacja centralna</li></ul></li><li><b>Fizykoterapia</b><ul><li>elektroterapia</li><li>magnetoterapia</li><li>krioterapia</li><li>głęboka stymulacja kawitacyjna i skupiona fala uderzeniowa</li></ul></li><li><b>Kinezyterapia</b></li></ul>
+        <h3><a href="/rehabilitacja-2/">Rehabilitacja</a></h3>
+        <ul class="katalog__lista"><li><b>Terapia manualna</b><ul><li>eliminacja blokad, przykurczów, sklejeń i&nbsp;obrzęków</li><li>rozluźnianie mięśniowo-powięziowe, manipulacje, mobilizacje, punkty spustowe</li><li>kształcenie wzorców ruchu i&nbsp;postawy</li><li>regulacja napięcia mięśniowego, stretching medyczny</li><li>ćwiczenia, stabilizacja centralna</li></ul></li><li><b>Fizykoterapia</b><ul><li>elektroterapia</li><li>magnetoterapia</li><li>krioterapia</li><li>głęboka stymulacja kawitacyjna i&nbsp;skupiona fala uderzeniowa</li></ul></li><li><b>Kinezyterapia</b></li></ul>
       </li>
       <li>
-        <h3><a href="podologia.html">Podologia</a></h3>
-        <ul class="katalog__lista"><li><b>Pielęgnacja stóp</b></li><li><b>Korekcja wrastających paznokci</b><ul><li>metoda Arkady</li><li>klamry ortonyksyjne</li><li>tamponada</li></ul></li><li><b>Leczenie zmian skórnych</b><ul><li>dermatoskopia</li><li>badania mykologiczne</li><li>leczenie brodawek metodą farmakologiczną i elektrokoagulacji</li></ul></li><li><b>Pielęgnacja stopy cukrzycowej</b></li><li><b>Mobilne usługi podologiczne</b></li></ul>
+        <h3><a href="/podologia/">Podologia</a></h3>
+        <ul class="katalog__lista"><li><b>Pielęgnacja stóp</b></li><li><b>Korekcja wrastających paznokci</b><ul><li>metoda Arkady</li><li>klamry ortonyksyjne</li><li>tamponada</li></ul></li><li><b>Leczenie zmian skórnych</b><ul><li>dermatoskopia</li><li>badania mykologiczne</li><li>leczenie brodawek metodą farmakologiczną i&nbsp;elektrokoagulacji</li></ul></li><li><b>Pielęgnacja stopy cukrzycowej</b></li><li><b>Mobilne usługi podologiczne</b></li></ul>
       </li>
       <li>
-        <h3><a href="zaopatrzenie-medyczne.html">Zaopatrzenie medyczne</a></h3>
-        <ul class="katalog__lista"><li><b>Indywidualne wkładki ortopedyczne, w tym dla diabetyków</b></li><li><b>Obuwie profilaktyczne i zindywidualizowane (w tym NFZ)</b></li><li><b>Sprzęt pielęgnacyjny i pomocniczy</b><ul><li>produkty kompresyjne i ortopedyczne, ortezy i stabilizatory</li><li>zaopatrzenie stomijne, produkty chłonne</li><li>artykuły medyczne, suplementy diety, preparaty i kosmetyki</li></ul></li><li><b>Ciężki sprzęt rehabilitacyjny i doradztwo w doborze</b></li></ul>
+        <h3><a href="/zaopatrzenie-medyczne/">Zaopatrzenie medyczne</a></h3>
+        <ul class="katalog__lista"><li><b>Indywidualne wkładki ortopedyczne, w&nbsp;tym dla diabetyków</b></li><li><b>Obuwie profilaktyczne i&nbsp;zindywidualizowane (w&nbsp;tym NFZ)</b></li><li><b>Sprzęt pielęgnacyjny i&nbsp;pomocniczy</b><ul><li>produkty kompresyjne i&nbsp;ortopedyczne, ortezy i&nbsp;stabilizatory</li><li>zaopatrzenie stomijne, produkty chłonne</li><li>artykuły medyczne, suplementy diety, preparaty i&nbsp;kosmetyki</li></ul></li><li><b>Ciężki sprzęt rehabilitacyjny i&nbsp;doradztwo w&nbsp;doborze</b></li></ul>
       </li>
     </ul>
   </div>
@@ -81,8 +79,8 @@
 <section style="padding-bottom:0">
   <div class="wrap">
     <div class="cta-band">
-      <div><h2>Umów wizytę</h2><p>Rejestracja dobierze specjalistę i najbliższy termin w Szczecinie lub Koszalinie.</p></div>
-      <div class="cta-band__actions"><a class="btn btn--light" href="tel:+48665035035">{{icon:phone}}665 035 035</a><button class="btn btn--outline-light" type="button" data-book>{{icon:calendar}}Umów wizytę</button></div>
+      <div><h2>Umów wizytę</h2><p>Rejestracja dobierze specjalistę i&nbsp;najbliższy termin w&nbsp;Szczecinie lub Koszalinie.</p></div>
+      <div class="cta-band__actions"><a class="btn btn--light" href="tel:+48665035035"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>665 035 035</a><button class="btn btn--outline-light" type="button" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button></div>
     </div>
   </div>
 </section>

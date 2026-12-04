@@ -1,0 +1,15 @@
+/* Atkinson Hyperlegible, self-hosted; license: ../fonts/Atkinson-Hyperlegible-OFL.txt */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/atkinson-hyperlegible-1.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/atkinson-hyperlegible-2.ttf) format('truetype');
+}

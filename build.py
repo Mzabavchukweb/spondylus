@@ -17,7 +17,8 @@ import shutil
 import sys
 
 ROOT = pathlib.Path(__file__).parent
-WERSJA = str(int(max((ROOT / "assets/css/style.css").stat().st_mtime, (ROOT / "assets/js/main.js").stat().st_mtime)))
+WERSJA = str(int(max(f.stat().st_mtime for f in [*(ROOT / "assets/css").glob("*.css"), *(ROOT / "assets/js").glob("*.js")])))
+CZESCI = ROOT / "src" / "czesci"   # nagłówek i stopka (od 4.12.2026 z wersji klienta, strona testowa /new/)
 SRC = ROOT / "src" / "pages"
 BLOG = ROOT / "src" / "blog"
 DIST = ROOT / "dist"
@@ -128,201 +129,17 @@ PROGRAMY = [
 
 
 def header(nav):
-    def cur(key):
-        return ' aria-current="page"' if nav == key else ""
-
-    mega_items = "".join(
-        f'<a class="mega__item" href="{h}"{DEMO(h)}><img class="mega__ilu" src="assets/img/ilu/kolo-{IKONA_OBSZARU[i]}.webp" alt="" width="256" height="256" loading="lazy"><div><b>{t}</b><span>{d}</span></div></a>'
-        for h, i, t, d in OBSZARY
-    )
-    return f'''
-<a class="sr-only" href="#tresc">Przejdź do treści</a>
-<div class="topbar">
-  <div class="wrap">
-    <div class="topbar__places">
-      <a href="placowka-szczecin-centrum.html">{icon("pin")}Szczecin, al. Jana Pawła II 36</a>
-      <a href="placowka-szczecin-pogodno.html">{icon("pin")}Szczecin Pogodno, ul. Unii Lubelskiej 2B</a>
-      <a href="placowka-koszalin.html">{icon("pin")}Koszalin, ul. Jana Pawła II 21</a>
-    </div>
-    <div class="topbar__right">
-      <div>Jedna infolinia dla wszystkich placówek: <a href="tel:+48665035035">665 035 035</a></div>
-      <div class="topbar__a11y" role="group" aria-label="Wielkość tekstu">
-        <span aria-hidden="true">Tekst</span>
-        <button type="button" aria-pressed="true" data-a11y-size="0" aria-label="A, tekst standardowy">A</button>
-        <button type="button" aria-pressed="false" data-a11y-size="1" aria-label="A+, tekst większy">A+</button>
-        <button type="button" aria-pressed="false" data-a11y-size="2" aria-label="A++, tekst największy">A++</button>
-        <button class="topbar__dostepnosc" type="button" aria-expanded="false" aria-controls="a11y-panel" data-a11y-open>Dostępność</button>
-      </div>
-    </div>
-  </div>
-</div>
-<header class="header" id="header">
-  <div class="wrap">
-    <a class="header__logo" href="index.html" aria-label="Spondylus, strona główna"><img src="assets/img/logo.png" alt="Spondylus" width="312" height="97"></a>
-    <nav class="nav" aria-label="Menu główne">
-      <button type="button" aria-expanded="false" aria-controls="mega" data-mega{' class="is-current"' if nav == "oferta" else ""}>Oferta {icon("chev")}</button>
-      <a href="zaopatrzenie-medyczne.html"{cur("wyroby")}>Wyroby medyczne</a>
-      <a href="kadra.html"{cur("kadra")}>Nasza kadra</a>
-      <a href="placowki.html"{cur("placowki")}>Placówki</a>
-      <a href="blog.html"{cur("blog")}>Poradniki</a>
-      <a href="o-nas.html"{cur("onas")}>O nas</a>
-      <a href="kontakt.html"{cur("kontakt")}>Kontakt</a>
-    </nav>
-    <div class="header__actions">
-      <a class="header__phone" href="tel:+48665035035"><small>Infolinia</small>665 035 035</a>
-      <button class="btn btn--primary" type="button" data-book>{icon("calendar")}Umów wizytę</button>
-      <button class="a11y-hdr" type="button" aria-label="Ustawienia dostępności" aria-expanded="false" aria-controls="a11y-panel" data-a11y-open>{ikona_dostepnosci()}</button>
-      <button class="burger" type="button" aria-label="Otwórz menu" data-drawer-open>{icon("menu")}</button>
-    </div>
-  </div>
-  <div class="mega" id="mega">
-    <div class="wrap">
-      {mega_items}
-      <div class="mega__aside">
-        <b>Nie wiesz, do kogo się zapisać?</b>
-        <p>Rejestracja dobierze specjalistę i najbliższy termin.</p>
-        <a class="btn btn--primary btn--sm" href="tel:+48665035035">{icon("phone")}665 035 035</a>
-      </div>
-    </div>
-  </div>
-</header>
-<div class="drawer" id="drawer" aria-hidden="true">
-  <div class="drawer__bg" data-drawer-close></div>
-  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
-    <div class="drawer__top"><a class="drawer__logo" href="index.html"><img src="assets/img/logo.png" alt="Spondylus, strona główna" width="312" height="97"></a><button class="burger burger--zamknij" type="button" aria-label="Zamknij menu" data-drawer-close>{icon("close")}</button></div>
-    <div class="drawer__tresc">
-      <div class="drawer__group">W czym pomagamy</div>
-      <div class="drawer__areas">{"".join(f'<a href="{h}"><img src="assets/img/ilu/kolo-{IKONA_OBSZARU[i]}.webp" alt="" width="256" height="256" loading="lazy"><span>{t}</span></a>' for h, i, t, d in OBSZARY)}</div>
-      <nav class="drawer__nav" aria-label="Menu na telefonie">
-        <a class="d-link" href="index.html#pierwsza-wizyta">Pierwsza wizyta {icon("chev-right")}</a>
-        <a class="d-link" href="zaopatrzenie-medyczne.html">Wyroby medyczne {icon("chev-right")}</a>
-        <a class="d-link" href="refundacja.html">Refundacja NFZ {icon("chev-right")}</a>
-        <a class="d-link" href="kadra.html">Nasza kadra {icon("chev-right")}</a>
-        <a class="d-link" href="placowki.html">Placówki {icon("chev-right")}</a>
-        <a class="d-link" href="index.html#opinie">Opinie pacjentów {icon("chev-right")}</a>
-        <a class="d-link" href="blog.html">Poradniki {icon("chev-right")}</a>
-        <a class="d-link" href="o-nas.html">O nas {icon("chev-right")}</a>
-        <a class="d-link" href="kontakt.html">Kontakt {icon("chev-right")}</a>
-        <a class="d-link" href="https://spondylus-sklep.pl/" target="_blank" rel="noopener">Sklep internetowy<span class="sr-only"> (otwiera się w nowej karcie)</span> {icon("chev-right")}</a>
-      </nav>
-      <p class="drawer__info">Infolinia dla wszystkich placówek, od poniedziałku do piątku: Szczecin, centrum i Koszalin 9:00 do 18:00, Pogodno 8:00 do 19:00.</p>
-    </div>
-    <div class="drawer__akcje">
-      <button class="btn btn--primary" type="button" data-book>{icon("calendar")}Umów wizytę</button>
-      <a class="btn btn--ghost" href="tel:+48665035035">{icon("phone")}665 035 035</a>
-    </div>
-  </div>
-</div>
-'''
+    """Nagłówek z src/czesci/naglowek.html (układ menu klienta, 4.12.2026); aria-current przy Specjaliści, Placówki, Cennik."""
+    h = (CZESCI / "naglowek.html").read_text(encoding="utf-8")
+    adres_nav = {"kadra": "/kadra/", "placowki": "/placowki/", "cennik": "/cennik/"}.get(nav)
+    if adres_nav:
+        h = h.replace(f'<a href="{adres_nav}">', f'<a href="{adres_nav}" aria-current="page">')
+    return h
 
 
 def footer():
-    return f'''
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer__grid">
-      <div class="footer__marka">
-        <span class="footer__logo"><img src="assets/img/logo.png" alt="Spondylus" width="312" height="97"></span>
-        <p>Centrum medyczne w Szczecinie i Koszalinie. Rehabilitacja, diagnostyka i zaopatrzenie medyczne od 1989 roku.</p>
-        <div class="footer__kontakt">
-          <span class="footer__etykieta">Infolinia dla wszystkich placówek</span>
-          <a class="footer__phone" href="tel:+48665035035">665 035 035</a>
-          <a class="footer__mail" href="mailto:doktor@spondylus.pl">doktor@spondylus.pl</a>
-        </div>
-        <button class="btn btn--primary btn--sm" type="button" data-book>{icon("calendar")}Umów wizytę</button>
-      </div>
-      <div class="footer__kol">
-        <details class="f-sekcja" open><summary><h2 class="f-title">Oferta</h2>{icon("chev")}</summary>
-        <ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h, i, t, d in OBSZARY)}</ul></details>
-        <details class="f-sekcja" open><summary><h2 class="f-title">Programy</h2>{icon("chev")}</summary>
-        <ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in PROGRAMY)}</ul></details>
-      </div>
-      <div class="footer__kol">
-        <details class="f-sekcja" open><summary><h2 class="f-title">Dla pacjenta</h2>{icon("chev")}</summary>
-        <ul>
-          <li><a href="index.html#pierwsza-wizyta">Pierwsza wizyta</a></li>
-          <li><a href="kadra.html">Nasza kadra</a></li>
-          <li><a href="refundacja.html">Refundacja NFZ</a></li>
-          <li><a href="index.html#opinie">Opinie pacjentów</a></li>
-          <li><a href="o-nas.html">O nas</a></li>
-          <li><a href="blog.html">Poradniki</a></li>
-          <li><a href="https://spondylus-sklep.pl/" target="_blank" rel="noopener">Sklep internetowy<span class="sr-only"> (otwiera się w nowej karcie)</span></a></li>
-          <li><a href="rejestracja-online.html">Rejestracja online</a></li>
-        </ul></details>
-      </div>
-      <div>
-        <h2 class="f-title">Placówki</h2>
-        <ul class="footer__placowki">
-          <li><b><a href="placowka-szczecin-centrum.html">Szczecin, centrum</a></b><span class="otwarte" data-dni="1-5" data-od="9" data-do="18" hidden></span><span>al. Jana Pawła II 36</span><span class="f-godz">pon. do pt. 9:00 do 18:00, wew. 1</span><a class="f-dojazd" href="https://www.google.com/maps/dir/?api=1&amp;destination=al.+Jana+Pawła+II+36+Szczecin" target="_blank" rel="noopener">Dojazd</a></li>
-          <li><b><a href="placowka-szczecin-pogodno.html">Szczecin, Pogodno</a></b><span class="otwarte" data-dni="1-5" data-od="8" data-do="19" hidden></span><span>ul. Unii Lubelskiej 2B</span><span class="f-godz">pon. do pt. 8:00 do 19:00, wew. 2</span><a class="f-dojazd" href="https://www.google.com/maps/dir/?api=1&amp;destination=ul.+Unii+Lubelskiej+2B+Szczecin" target="_blank" rel="noopener">Dojazd</a></li>
-          <li><b><a href="placowka-koszalin.html">Koszalin</a></b><span class="otwarte" data-dni="1-5" data-od="9" data-do="18" hidden></span><span>ul. Jana Pawła II 21</span><span class="f-godz">pon. do pt. 9:00 do 18:00, wew. 4</span><a class="f-dojazd" href="https://www.google.com/maps/dir/?api=1&amp;destination=ul.+Jana+Pawła+II+21+Koszalin" target="_blank" rel="noopener">Dojazd</a></li>
-        </ul>
-        <a class="f-wszystkie" href="placowki.html">Godziny i dojazd do placówek</a>
-      </div>
-    </div>
-    <div class="footer__nfz"><img src="assets/img/nfz.png" alt="Narodowy Fundusz Zdrowia" width="142" height="57"><span>Mamy umowę z NFZ na zaopatrzenie w wyroby medyczne: wózki, wkładki, obuwie i sprzęt na zlecenie.</span></div>
-    <div class="footer__bottom">
-      <span class="footer__prawa"><span>© 2026 Spondylus Wojciech Wetoszka sp.k., <span class="nowrap">NIP 852-182-32-11</span></span><span>Projekt i wykonanie: <a href="https://codingmaks.com">codingmaks.com</a></span></span>
-      <span class="footer__linki"><a href="polityka-prywatnosci-i-plikow-cookies.html">Polityka prywatności i cookies</a><a href="regulamin-kart-podarunkowych.html">Regulamin kart podarunkowych</a><a href="regulamin-sportowych-pakietow-medycznych.html">Regulamin pakietów sportowych</a><button class="footer__cookies" type="button" data-cookies-open>Ustawienia cookies</button><a class="footer__fb" href="https://www.facebook.com/doktor.spondylus/" target="_blank" rel="noopener" aria-label="Spondylus na Facebooku">{icon("fb")}</a></span>
-    </div>
-  </div>
-</footer>
-<div class="booking" id="booking" aria-hidden="true">
-  <div class="booking__backdrop" data-book-close></div>
-  <div class="booking__box" role="dialog" aria-modal="true" aria-labelledby="booking-title">
-    <button class="booking__close" type="button" aria-label="Zamknij" data-book-close>{icon("close")}</button>
-    <h2 id="booking-title">Umów wizytę</h2>
-    <div class="booking__steps" aria-hidden="true"><i class="is-done"></i><i></i><i></i></div>
-    <div data-step="1">
-      <p style="margin-bottom:16px">Wybierz placówkę. Pokażemy kalendarz wolnych terminów tej placówki.</p>
-      <div class="options">
-        <button class="option" type="button" data-place="szczecin-jp">{icon("pin")}<div><b>Szczecin, al. Jana Pawła II 36</b><span>Centrum Medyczne, specjaliści</span></div>{icon("chev-right", "chev")}</button>
-        <button class="option" type="button" data-place="szczecin-ul">{icon("pin")}<div><b>Szczecin Pogodno, ul. Unii Lubelskiej 2B</b><span>Centrum Medyczne, specjaliści</span></div>{icon("chev-right", "chev")}</button>
-        <button class="option" type="button" data-place="koszalin">{icon("pin")}<div><b>Koszalin, ul. Jana Pawła II 21</b><span>Centrum Medyczne, specjaliści i usługi</span></div>{icon("chev-right", "chev")}</button>
-      </div>
-    </div>
-    <div data-step="2" hidden>
-      <button class="booking__back" type="button" data-back="1">{icon("arrow-left")}Zmień placówkę</button>
-      <p style="margin:10px 0 16px">Koszalin: czego szukasz?</p>
-      <div class="options">
-        <button class="option" type="button" data-place="koszalin-spec">{icon("stethoscope")}<div><b>Wizyta u specjalisty</b><span>Fizjoterapia, konsultacje lekarskie</span></div>{icon("chev-right", "chev")}</button>
-        <button class="option" type="button" data-place="koszalin-uslugi">{icon("sparkle")}<div><b>Usługa lub zabieg</b><span>Zabiegi i usługi dostępne w placówce</span></div>{icon("chev-right", "chev")}</button>
-      </div>
-    </div>
-    <div data-step="3" hidden>
-      <button class="booking__back" type="button" data-back="1">{icon("arrow-left")}Zmień placówkę</button>
-      <p style="margin:10px 0 14px" data-place-name></p>
-      <div class="booking__widget"><iframe title="Kalendarz wolnych terminów" loading="lazy" data-widget></iframe></div>
-      <div class="booking__alt">Wolisz telefonicznie? <a class="link-arrow" href="tel:+48665035035" data-place-tel>665 035 035</a></div>
-    </div>
-  </div>
-</div>
-<section class="a11y-panel" id="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title">
-  <h2 id="a11y-title">Dostępność <button type="button" aria-label="Zamknij ustawienia dostępności" data-a11y-close>{icon("close")}</button></h2>
-  <p>Dostosuj stronę do swoich potrzeb. Ustawienia zapamiętamy na tym urządzeniu.</p>
-  <div class="a11y-size" role="group" aria-label="Wielkość tekstu">
-    <button class="a11y-opt" type="button" aria-pressed="true" data-a11y-size="0">A</button>
-    <button class="a11y-opt" type="button" aria-pressed="false" data-a11y-size="1" style="font-size:17px">A+</button>
-    <button class="a11y-opt" type="button" aria-pressed="false" data-a11y-size="2" style="font-size:19px">A++</button>
-  </div>
-  <div class="a11y-grid">
-    <button class="a11y-opt" type="button" aria-pressed="false" data-a11y="contrast">{icon("contrast")}Wysoki kontrast</button>
-    <button class="a11y-opt" type="button" aria-pressed="false" data-a11y="links">{icon("link")}Podkreśl linki</button>
-    <button class="a11y-opt" type="button" aria-pressed="false" data-a11y="spacing">{icon("spacing")}Większe odstępy</button>
-    <button class="a11y-opt" type="button" aria-pressed="false" data-a11y="font">{icon("font")}Czytelna czcionka</button>
-    <button class="a11y-opt" type="button" aria-pressed="false" data-a11y="still">{icon("pause")}Zatrzymaj animacje</button>
-    <button class="a11y-opt" type="button" aria-pressed="false" data-a11y="cursor">{icon("cursor")}Duży kursor</button>
-  </div>
-  <button class="btn btn--ghost btn--sm a11y-reset" type="button" data-a11y-reset>Przywróć ustawienia domyślne</button>
-</section>
-<a class="tel-btn" href="tel:+48665035035" aria-label="Zadzwoń na infolinię 665 035 035">{ikona_telefonu()}</a>
-<div class="cookies" id="cookies" role="region" aria-label="Zgoda na pliki cookies" hidden>
-  <p>Używamy plików cookies do statystyk odwiedzin i reklam. Wymagane do działania strony zapisujemy zawsze, pozostałe tylko za Twoją zgodą. <a href="polityka-prywatnosci-i-plikow-cookies.html">Polityka prywatności</a></p>
-  <div class="cookies__akcje"><button class="btn btn--primary btn--sm" type="button" data-cookies-tak>Akceptuję</button><button class="btn btn--ghost btn--sm" type="button" data-cookies-nie>Tylko niezbędne</button></div>
-</div>
-<script src="assets/js/main.js?v={WERSJA}" defer></script>
-'''
-
+    """Stopka, baner zgód i skrypty z src/czesci/stopka.html."""
+    return (CZESCI / "stopka.html").read_text(encoding="utf-8").replace("{{WERSJA}}", WERSJA)
 
 def head(m, url, jsonld):
     """<head> strony: tytuł, opis, adres kanoniczny, Open Graph, dane strukturalne, zgody i pomiar (jak na starej stronie)."""
@@ -359,15 +176,13 @@ def head(m, url, jsonld):
 <link rel="preload" href="/assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v={WERSJA}">
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
-gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500}});
-try{{if(localStorage.getItem('spondylus-cookies')==='tak')gtag('consent','update',{{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'}});}}catch(e){{}}
-gtag('js',new Date());gtag('config','{GA4}');</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id={GA4}"></script>
-<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM}');</script>
+<link rel="stylesheet" href="/assets/css/refresh.css?v={WERSJA}">
+<link rel="stylesheet" href="/assets/css/catalog.css?v={WERSJA}">
+<link rel="stylesheet" href="/assets/css/consent.css?v={WERSJA}">
+<link rel="stylesheet" href="/assets/css/atkinson.css?v={WERSJA}">
+<script type="application/json" id="consent-config">{json.dumps({"ga4": GA4, "gtm": GTM, "preview": bool(PODGLAD)})}</script>
 {ld}</head>
-<body class="{m.get("body", "")}">
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'''
+<body class="{m.get("body", "")}">'''
 
 
 def przygotuj_zdjecia_objawow():
@@ -520,7 +335,9 @@ def etykiety_placowek(html):
         nazwa = re.sub(r"<[^>]+>", "", n.group(1))
         c = re.sub(r'(<a class="btn btn--ghost btn--sm" href="https://www\.google\.com/maps/dir/[^"]*" target="_blank" rel="noopener")>',
                    lambda x: x.group(1) + f' aria-label="Nawiguj do placówki {nazwa}">', c, count=1)
-        czesci[i] = c.replace('<a class="place__wiecej" ', f'<a class="place__wiecej" aria-label="Szczegóły placówki {nazwa}" ', 1)
+        if '<a class="place__wiecej" aria-label=' not in c:
+            c = c.replace('<a class="place__wiecej" ', f'<a class="place__wiecej" aria-label="Szczegóły placówki {nazwa}" ', 1)
+        czesci[i] = c
     return "".join(czesci)
 
 
@@ -568,6 +385,7 @@ def okruszki_ld(okruszki, url):
 
 def faq_ld(body):
     """Pytania i odpowiedzi z <details><summary> na stronie (to samo, co widzi pacjent)."""
+    body = re.sub(r'<span class="sr-only">[^<]*</span>', "", body)  # dopiski dla czytników („otwiera się w nowej karcie”)
     pary = re.findall(r"<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>", body, re.S)
     # tylko prawdziwe pytania (np. paragrafy regulaminu w akordeonie to nie FAQ)
     pary = [(q, a) for q, a in pary if re.sub(r"<[^>]+>", "", q).strip().endswith("?")]
@@ -688,7 +506,7 @@ def sprawdz_linki(wyniki):
 def na_podglad(html):
     html = re.sub(r'((?:href|src|action|data-src)=")/(?!/)', rf"\1{PODGLAD}/", html)
     html = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + re.sub(r'(^|,\s*)/(?!/)', rf"\1{PODGLAD}/", m.group(1)) + '"', html)
-    html = html.replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex, nofollow">')
+    html = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex, nofollow">', html, count=1)
     return html.replace("<body", '<body data-podglad="1"', 1)
 
 
@@ -746,6 +564,11 @@ def szablon_artykulu(m, body):
 
 
 PRZEKIEROWANIA = [
+    # profile usunięte w wersji klienta (4.12.2026), źródła w src/wycofane
+    ("agnieszka-popkowska-dietetyk", "/kadra/"),
+    ("kinga-mackowiak", "/kadra/"),
+    ("marta-rojewska-podolog", "/kadra/"),
+    ("weronika-kujawska", "/kadra/"),
     # trzy kopie rejestracji i podstrony rejestracji placówek → jedna strona
     ("rejestracja", "/rejestracja-online/"),
     ("rejestracja-wizyty", "/rejestracja-online/"),
@@ -1109,7 +932,9 @@ def build():
     ZNANE.update(adres(p) for p in stron)
 
     for url, m in wpisy:
-        body = szablon_artykulu(m, przetworz(m.pop("_body")))
+        body = przetworz(m.pop("_body"))
+        if not m.get("gotowe"):  # wpisy z wersji klienta (4.12.2026) mają szablon wpisu w treści
+            body = szablon_artykulu(m, body)
         wyniki[url] = strona(m, url, body)
         mapa[url] = (m.get("zmiana") or m["data"])[:10]
 

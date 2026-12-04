@@ -1,0 +1,532 @@
+/* Oferta i wyroby: wspólny, responsywny katalog. */
+.venue-photo { --entrance-position: 65% 55%; display: block; overflow: hidden; margin: 0; background: #eaf0e8; }
+.venue-photo[data-venue="szczecin-jp"] { --entrance-position: 45% 65%; }
+.venue-photo[data-venue="koszalin"] { --entrance-position: right center; }
+.venue-photo img, .home-location__photo.venue-photo img { display: block; width: 100%; object-fit: cover; object-position: var(--entrance-position); }
+.place__photo { aspect-ratio: 16 / 9; border-radius: 10px; }
+.place__photo img { height: 100%; }
+.venue-photo--detail { aspect-ratio: auto; border: 1px solid var(--line); border-radius: 16px; }
+.venue-photo--detail img { height: auto; aspect-ratio: 16 / 9; }
+.venue-photo--detail figcaption { padding: 14px 18px; font-size: 14px; line-height: 1.5; color: #355c41; background: #f1f6f2; }
+.place__photo:focus-visible { outline: 3px solid #276137; outline-offset: 4px; }
+.home-section[id] { scroll-margin-top: 100px; }
+.home-hero .home-eyebrow { font-size: 13px; letter-spacing: .045em; }
+.home-hero h1 { max-width: 20ch; font-size: clamp(38px, 3.8vw, 55px); }
+.home-needs small { font-size: 14px; }
+.home-needs > a { min-height: 140px; }
+.home-needs b { font-size: 17px; }
+.offer-tabs { display: flex; gap: 8px; border-bottom: 1px solid #b9cbbb; margin-bottom: 32px; }
+.offer-tabs[hidden], .offer-panel[hidden] { display: none; }
+.offer-tabs button { display: flex; align-items: center; gap: 16px; border: 0; border-bottom: 3px solid transparent; background: transparent; padding: 18px 24px; color: #536659; font: inherit; font-size: 20px; font-weight: 650; cursor: pointer; margin-bottom: -1px; border-radius: 8px 8px 0 0; }
+.offer-tabs button span { font-size: 14px; font-weight: 500; }
+.offer-tabs button[aria-selected="true"] { color: #205a31; border-color: #347d46; background: #e7efe3; }
+.offer-tabs button:hover { color: #205a31; background: #e7efe3; }
+.offer-tabs button:focus-visible, .catalog-card:focus-visible, .related-links a:focus-visible { outline: 3px solid #276137; outline-offset: 4px; }
+.offer-panel { scroll-margin-top: 115px; }
+.offer-panel__heading { margin: 24px 0; }
+[data-offer-tabs].is-enhanced .offer-panel__heading { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); }
+.catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.catalog-card { display: flex; align-items: flex-start; gap: 18px; padding: 28px 24px; color: #233b2a; background: #fff; border: 1px solid #d6e0d4; border-radius: 10px; transition: background .15s, border-color .15s; }
+.catalog-card:hover { background: #f9fcf7; border-color: #6a9971; }
+.catalog-card__icon { flex: 0 0 32px; padding-top: 2px; color: #397a45; }
+.catalog-card__icon svg { width: 28px; height: 28px; }
+.catalog-card h3 { font-size: 21px; line-height: 1.25; letter-spacing: -.02em; }
+.catalog-card p { margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #536659; }
+.catalog-card:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+.offer-more { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 26px; font-size: 16px; }
+.offer-more a { color: #276137; text-decoration: underline; text-underline-offset: 4px; }
+.related-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.related-links a { display: inline-flex; align-items: center; padding: 13px 18px; min-height: 48px; color: #275b34; background: white; border: 1px solid #b5c9b7; border-radius: 7px; font-size: 16px; font-weight: 550; }
+.related-links a:hover { background: #e7efe3; }
+.related-section h2 { font-size: clamp(27px, 3vw, 36px); }
+.program-insoles { display: flex; justify-content: space-between; align-items: center; gap: 32px; margin-top: 32px; padding: 28px 32px; background: #edf4e9; border-radius: 10px; }
+.program-insoles .home-eyebrow { margin-bottom: 8px; }
+.program-insoles p:not(.home-eyebrow) { margin-top: 12px; font-size: 16px; }
+.program-insoles .btn { flex: none; }
+.insoles-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.insoles-intro p:not(.home-eyebrow) { font-size: 18px; margin: 20px 0 28px; line-height: 1.65; }
+.insoles-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.insoles-photos figure { margin: 0; }
+.insoles-photos img { display: block; width: 100%; max-width: 300px; height: auto; border-radius: 12px; }
+.insoles-photos figcaption { margin-top: 12px; color: #536659; font-size: 14px; }
+.insoles-process { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.insoles-process li { border-top: 1px solid #b5c9b7; padding-top: 24px; }
+.insoles-process li > span { display: block; color: #397a45; font-size: 32px; font-weight: 500; margin-bottom: 18px; }
+.insoles-process h3 { font-size: 23px; line-height: 1.3; }
+.insoles-process p { font-size: 16px; margin-top: 14px; color: #536659; line-height: 1.65; }
+.insoles-prepare { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.insoles-prepare p { font-size: 17px; margin: 18px 0; }
+.equipment-guide { max-width: 960px; margin: 0 auto; border-top: 1px solid #c5d5c7; }
+.equipment-guide details { border-bottom: 1px solid #c5d5c7; }
+.equipment-guide summary { cursor: pointer; padding: 24px 12px; font-size: 22px; font-weight: 550; color: #294b31; line-height: 1.4; }
+.equipment-guide details[open] { background: #f4f7f3; }
+.equipment-guide details > div { padding: 0 24px 28px; }
+.equipment-guide p { font-size: 17px; margin-bottom: 20px; }
+.patient-page .home-refund h2 { font-size: 25px; }
+@media (max-width: 1050px) {
+  .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .insoles-intro { gap: 28px; }
+}
+@media (max-width: 760px) {
+  .home-hero .home-eyebrow { font-size: 12px; letter-spacing: .02em; }
+  .home-hero h1 { font-size: clamp(37px, 9.5vw, 52px); }
+  .home-needs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .home-needs > a { min-height: 164px; align-items: start; padding: 16px 13px; }
+  .home-needs b { font-size: 16px; line-height: 1.35; }
+  .home-needs small { font-size: 14px; line-height: 1.45; margin-top: 10px; }
+  .offer-tabs { gap: 0; margin-bottom: 20px; }
+  .offer-tabs button { flex: 1; justify-content: center; gap: 8px; padding: 16px 10px; font-size: 17px; line-height: 1.35; }
+  .offer-tabs button span { display: none; }
+  .catalog-grid { grid-template-columns: 1fr; gap: 12px; }
+  .catalog-card { padding: 22px 18px; gap: 16px; }
+  .catalog-card h3 { font-size: 21px; }
+  .catalog-card p { margin-top: 8px; }
+  .program-insoles { align-items: flex-start; flex-direction: column; padding: 24px; gap: 20px; }
+  .program-insoles .btn { white-space: normal; }
+  .insoles-intro, .insoles-prepare { grid-template-columns: 1fr; gap: 32px; }
+  .insoles-process { grid-template-columns: 1fr; gap: 22px; }
+  .insoles-process li { display: flex; gap: 20px; }
+  .insoles-process li > span { flex: 0 0 45px; font-size: 28px; }
+  .insoles-process h3 { font-size: 22px; }
+  .equipment-guide summary { font-size: 19px; padding: 22px 10px; }
+  .equipment-guide details > div { padding: 0 16px 24px; }
+  .related-links a { width: 100%; }
+}
+@media (max-width: 340px) { .home-needs { grid-template-columns: 1fr; } .home-needs > a { min-height: auto; } }
+@media (prefers-reduced-motion: reduce) { .catalog-card { transition: none; } }
+
+/* Droga pacjenta: oferta, finansowanie, wsparcie, miejsce i zespół. */
+.home-financing__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; list-style: none; padding: 0; margin: 0; }
+.home-financing__steps li { display: flex; align-items: flex-start; gap: 16px; border-top: 1px solid #c5d5c7; padding-top: 24px; }
+.home-financing__steps li > span { flex: 0 0 36px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: #e7efe3; color: #275b34; font-size: 18px; font-weight: 650; }
+.home-financing__steps h3 { font-size: 21px; line-height: 1.4; }
+.home-financing__steps p { font-size: 16px; color: #536659; line-height: 1.6; margin-top: 12px; }
+.home-financing__footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 28px; }
+.home-financing__footer p { font-size: 14px; color: #536659; }
+.home-financing__footer .btn { flex: none; white-space: normal; }
+#programy .home-programs p { font-size: 16px; }
+#programy .home-programs small { font-size: 14px; }
+#opinie .home-review-date { font-size: 14px; }
+.home-first-visit .home-patient-help { border-top: 0; margin-top: 0; padding-top: 0; }
+.home-first-visit .home-patient-help p:not(.home-eyebrow) { font-size: 16px; }
+@media (max-width: 760px) {
+  .home-financing__steps { grid-template-columns: 1fr; gap: 22px; }
+  .home-financing__steps li { padding-top: 20px; }
+  .home-financing__footer { align-items: flex-start; flex-direction: column; gap: 18px; }
+}
+
+/* Zdjęcia z sesji Spondylus, import 2.12.2026. */
+.home-hero__photo > img { object-position: 46% 30%; }
+.page-hero__media--foto { padding: 0; overflow: hidden; border-radius: var(--r-xl); background: var(--brand-50); }
+.page-hero__media--foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.galeria--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.profile__galeria { margin: 28px 0 8px; padding: 0; }
+.prose ul.profile__galeria > li { margin: 0; padding: 0; display: block; }
+.prose .profile__galeria img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; margin: 0; }
+.prose ul.profile__galeria > li::before { display: none; }
+.kontakt__foto { display: block; width: 100%; max-width: 520px; height: auto; border-radius: 12px; margin-top: 28px; }
+.session-gallery { margin: 0; min-width: 0; }
+.session-gallery figcaption { margin-top: 12px; font-size: 14px; color: #536659; }
+@media (max-width: 960px) { .page-hero__media--produkt.page-hero__media--foto { order: 0; max-width: none; aspect-ratio: 4 / 3; padding: 0; border-radius: 12px; justify-self: stretch; } }
+@media (max-width: 760px) { .galeria--3 { gap: 8px; } .home-hero__photo > img { object-position: 46% 30%; } }
+
+/* Uwagi do nawigacji, programów i doboru wkładek — 2.12.2026. */
+.site-nav { margin-left: 0; }
+.site-header__actions { margin-left: auto; }
+.home-hero .home-eyebrow { display: inline-block; color: #023a1d; background: #e8f0e9; border: 1px solid #023a1d; border-radius: 6px; padding: 8px 10px; }
+.home-shortcuts .home-shortcut__nfz { width: 52px; height: auto; flex: none; }
+#wizyty-domowe { scroll-margin-top: 100px; }
+.mobile-podiatry { border-block: 1px solid #d6e0d4; }
+.mobile-podiatry h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.2; }
+.mobile-podiatry .home-lead { max-width: 60ch; }
+.patient-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; list-style: none; padding: 0; margin: 0; }
+.patient-cards--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.patient-cards > li, .patient-cards > article { min-width: 0; padding: 28px; border: 1px solid #d6e0d4; border-radius: 10px; background: #fff; }
+.patient-cards h3 { font-size: 23px; line-height: 1.3; color: #233b2a; }
+.patient-cards p { font-size: 16px; line-height: 1.65; color: #536659; margin: 16px 0 0; }
+.patient-cards a { margin-top: 20px; }
+.insoles-audience { padding-top: 0; }
+.product-availability { font-size: 15px; line-height: 1.6; margin-top: 20px; }
+.product-availability a { font-weight: 650; text-decoration: underline; }
+@media (max-width: 1050px) { .patient-cards--four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .patient-cards { grid-template-columns: 1fr; gap: 16px; }
+  .patient-cards > li, .patient-cards > article { padding: 24px; }
+  .home-shortcuts .home-shortcut__nfz { width: 44px; }
+  .home-hero .home-eyebrow { font-size: 12px; }
+}
+
+/* Czytelna treść i kontakt na podstronach. */
+#formularz { scroll-margin-top: 104px; }
+.contact-help { margin-top: 20px; font-size: 16px; line-height: 1.65; }
+.contact-help a, .field__help a, .form-preview-note a { text-decoration: underline; text-underline-offset: 3px; }
+.field__help { margin-top: 8px; font-size: 14px; line-height: 1.5; color: #536659; }
+.form-preview-note { padding: 18px; margin-bottom: 24px; border: 1px solid #a9bfad; border-radius: 8px; background: #edf4ee; color: #244b2d; font-size: 16px; line-height: 1.6; }
+.form-preview-note p { margin: 8px 0 0; }
+.patient-cards--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.patient-cards button { margin-top: 20px; }
+.insoles-prepare .btn { max-width: 100%; white-space: normal; text-align: center; padding-block: 12px; }
+.insoles-page .btn { max-width: 100%; white-space: normal; text-align: center; }
+.insoles-page .patient-cards .home-eyebrow { margin-top: 0; margin-bottom: 12px; }
+.insoles-page .insoles-prepare h3 { font-size: 23px; line-height: 1.3; }
+.insoles-page .contact-help { font-size: 16px; }
+.insoles-jump { display: flex; flex-wrap: wrap; gap: 12px 24px; padding-top: 24px; margin-top: 32px; border-top: 1px solid var(--line); }
+.insoles-jump a { display: inline-flex; align-items: center; min-height: 44px; color: #275b34; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; }
+.insoles-jump a:focus-visible { outline: 3px solid #276137; outline-offset: 4px; }
+.home-faq summary:focus-visible { outline: 2px solid #276137; outline-offset: 4px; }
+.home-faq details p { font-size: 16px; line-height: 1.65; margin-bottom: 18px; }
+.home-faq details a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) { .patient-cards--three { grid-template-columns: 1fr; } }
+
+/* Sprzęt do opieki i zaopatrzenie stomijne — katalogi rozwijane, 3.12.2026. */
+.equipment-lead { margin-top: 18px; font-size: 17px; line-height: 1.65; color: var(--muted); }
+.equipment-trust-band { background: #edf4ee; border-block: 1px solid #d6e0d4; }
+.equipment-trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; list-style: none; padding: 22px 0; margin: 0; }
+.equipment-trust li { padding: 4px 18px; color: #275b34; font-size: 16px; font-weight: 650; line-height: 1.45; text-align: center; }
+.equipment-trust li + li { border-left: 1px solid #c5d5c7; }
+.equipment-categories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.equipment-categories--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.equipment-category { min-width: 0; padding: 28px; border: 1px solid #d6e0d4; border-radius: 12px; background: #fff; }
+.equipment-category h3 { font-size: 25px; line-height: 1.3; color: #233b2a; }
+.equipment-category > p { font-size: 16px; line-height: 1.65; color: #536659; margin: 16px 0 0; }
+.equipment-category > a { margin-top: 22px; }
+.equipment-types { margin-top: 20px; border-block: 1px solid #d6e0d4; }
+.equipment-types summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; list-style: none; min-height: 48px; padding: 14px 0; cursor: pointer; color: #275b34; font-size: 16px; font-weight: 650; line-height: 1.5; }
+.equipment-types summary::-webkit-details-marker { display: none; }
+.equipment-types summary::after { content: '+'; flex: none; font-size: 24px; font-weight: 500; line-height: 1; }
+.equipment-types[open] summary::after { content: '−'; }
+.equipment-types summary:focus-visible { outline: 2px solid #276137; outline-offset: 3px; border-radius: 3px; }
+.equipment-types__hide, .equipment-types[open] .equipment-types__show { display: none; }
+.equipment-types[open] .equipment-types__hide { display: inline; }
+.equipment-types ul { list-style: disc; margin: 0 0 20px; padding-left: 22px; }
+.equipment-types li { margin: 9px 0; font-size: 16px; line-height: 1.6; color: #42584a; }
+.equipment-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.equipment-actions .btn { max-width: 100%; white-space: normal; text-align: center; }
+.equipment-actions > a, .patient-cards .equipment-actions > a { margin-top: 0; }
+.equipment-page .contact-help { overflow-wrap: anywhere; }
+@media (max-width: 960px) { .equipment-categories--three { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .equipment-categories { grid-template-columns: 1fr; gap: 16px; }
+  .equipment-category { padding: 24px; }
+  .equipment-category h3 { font-size: 23px; }
+  .equipment-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 0; padding: 20px 0; }
+  .equipment-trust li { font-size: 14px; padding-inline: 12px; }
+  .equipment-trust li:nth-child(odd) { border-left: 0; }
+  .equipment-actions { align-items: stretch; }
+  .equipment-actions .btn { flex: 1 1 200px; justify-content: center; }
+}
+
+
+/* Product photos, 2026-12-03: real examples, readable captions, no cropped products. */
+.product-example { margin: 20px 0; min-width: 0; }
+.product-example > a { display: block; margin: 0; border-radius: 10px; }
+.product-example__image, .product-card__image, .catalog-card__photo, .venue-product-card__image { display: flex; align-items: center; justify-content: center; width: 100%; background: #fff; overflow: hidden; border-radius: 8px; }
+.product-example__image { height: 224px; padding: 12px; }
+.product-example__image img, .product-card__image img, .catalog-card__photo img, .venue-product-card__image img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.product-example figcaption { margin-top: 12px; color: #536659; font-size: 13px; line-height: 1.55; }
+.product-example figcaption a { display: inline; margin: 0; padding: 0; color: #275b34; font-size: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.product-example a:focus-visible, .zao-produkty--photos a:focus-visible { outline: 3px solid #276137; outline-offset: 4px; }
+.product-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+.product-gallery > .product-example { margin: 0; padding: 20px; border: 1px solid #d6e0d4; border-radius: 12px; background: #fff; }
+.product-gallery .product-example__image { height: 240px; }
+.zao-produkty--photos a { background: white; gap: 16px; }
+.zao-produkty--photos .product-card__image { height: 200px; padding: 10px; }
+.zao-produkty--photos em span { font-size: inherit; }
+.catalog-card--photo { display: flex; flex-direction: column; padding: 20px; gap: 20px; }
+.catalog-card__photo { height: 168px; padding: 10px; flex: none; }
+.catalog-card__example { display: block; margin-top: 16px; font-size: 12px; color: #536659; line-height: 1.5; }
+.catalog-card__example svg { width: 18px; height: 18px; vertical-align: middle; }
+.catalog-guidance { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.product-hero { justify-self: end; width: 100%; max-width: 440px; padding: 20px; border: 1px solid #d6e0d4; border-radius: 16px; background: white; }
+.product-hero > .product-example { margin: 0; }
+.product-hero .product-example__image { height: 260px; }
+.product-hero--pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.product-hero--pair .product-example__image { padding: 0; }
+.equipment-guide .equipment-guide__content { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 28px; align-items: start; }
+.equipment-guide__example .product-example { margin: 0; }
+.equipment-guide__example .product-example__image { height: 160px; }
+.equipment-guide__example .product-example figcaption { font-size: 12px; }
+.zao-oferta--photos .venue-product-card__image { height: 180px; padding: 10px; }
+.zao-oferta--photos .venue-product-card__image--scene { padding: 0; }
+.zao-oferta--photos .venue-product-card__image--scene img { width: 100%; height: 100%; object-fit: cover; }
+.zao-oferta--photos .venue-product-card__caption { font-size: 12px; line-height: 1.5; color: #536659; }
+.zao-oferta--photos a { grid-template-columns: 1fr; }
+.zao-oferta--photos a > * { grid-column: 1; }
+@media (max-width: 960px) {
+  .product-hero { justify-self: start; max-width: 480px; }
+  .equipment-guide .equipment-guide__content { grid-template-columns: minmax(0, 1fr) 180px; gap: 20px; }
+}
+@media (max-width: 600px) {
+  .product-gallery, .catalog-guidance { grid-template-columns: 1fr; }
+  .product-example__image, .product-gallery .product-example__image { height: 210px; }
+  .catalog-card--photo { flex-direction: row; align-items: flex-start; gap: 16px; padding: 18px; }
+  .catalog-card__photo { width: 100px; height: 136px; padding: 4px; }
+  .catalog-card--photo > div { min-width: 0; }
+  .catalog-card--photo h3 { font-size: 19px; }
+  .catalog-card--photo p { font-size: 14px; }
+  .catalog-card__example { font-size: 11px; }
+  .product-hero--pair { gap: 16px; padding: 16px; }
+  .product-hero--pair .product-example__image { height: 220px; }
+  .product-hero figcaption { font-size: 12px; }
+  .equipment-guide .equipment-guide__content { grid-template-columns: 1fr; }
+  .equipment-guide__example { max-width: 240px; }
+}
+
+
+/* Ortezy: cztery obszary ciała i szybki dostęp do refundacji. */
+.orthoses-offer-link { margin-top: 20px; }
+.orthoses-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.orthoses-page .product-example figcaption { overflow-wrap: anywhere; }
+.orthoses-shop-links { display: flex; flex-wrap: wrap; gap: 12px 18px; margin-top: 22px; font-size: 15px; line-height: 1.6; }
+.orthoses-shop-links > span { flex-basis: 100%; color: #536659; font-size: 14px; }
+.orthoses-shop-links a { color: #275b34; text-decoration: underline; text-underline-offset: 3px; }
+.orthoses-shop-links a:focus-visible { outline: 3px solid #276137; outline-offset: 4px; }
+.orthoses-preparation { margin-top: 36px; }
+.orthoses-preparation h3 { font-size: 23px; line-height: 1.35; }
+@media (max-width: 760px) {
+  .orthoses-examples { gap: 12px; }
+  .orthoses-examples .product-example__image { height: 180px; padding: 4px; }
+  .orthoses-shop-links a { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+
+/* Refundacja: dwie drogi startu i krótkie przejście do oferty wózków. */
+.refund-page .page-hero h1 { font-size: clamp(32px, 3.8vw, 52px); }
+.refund-page .page-hero__grid { align-items: center; }
+.refund-hero-help { margin-top: 20px; font-size: 16px; }
+.refund-hero-help a { color: #275b34; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.refund-page .cta-band p a { color: inherit; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.refund-page .section[id], .refund-ready { scroll-margin-top: 110px; }
+.refund-wheelchair-section { padding-top: 0; }
+.refund-wheelchair { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(240px, .75fr); gap: 40px; align-items: center; background: #edf4ee; border: 1px solid #d6e0d4; border-radius: 16px; padding: 36px; }
+.refund-wheelchair h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.2; }
+.refund-wheelchair p:not(.home-eyebrow) { margin-top: 18px; font-size: 17px; line-height: 1.65; }
+.refund-wheelchair__photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.refund-ready { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; padding-top: 32px; margin-top: 40px; border-top: 1px solid #c5d5c7; }
+.refund-ready h3 { font-size: 24px; line-height: 1.35; }
+.refund-ready p { margin-top: 16px; font-size: 17px; line-height: 1.65; }
+.refund-ready ul { padding-left: 22px; margin: 16px 0 0; }
+.refund-ready li { margin-top: 12px; font-size: 16px; line-height: 1.6; }
+@media (max-width: 860px) {
+  .refund-wheelchair, .refund-ready { grid-template-columns: 1fr; gap: 28px; }
+  .refund-wheelchair { padding: 24px; }
+  .refund-wheelchair__photo { max-width: 400px; }
+}
+/* Wkładki: najważniejsze informacje, schemat wyboru i krótsza droga do zapisu. */
+.insoles-page .home-section { padding-block: 36px 44px; }
+.insoles-page [id] { scroll-margin-top: 8px; }
+.insoles-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.insoles-page .insoles-hero h1 { font-size: clamp(36px, 4vw, 52px); max-width: 13ch; }
+.insoles-hero .page-hero__lead { font-size: 19px; max-width: 40ch; margin-top: 18px; }
+.insoles-hero .page-hero__cta { margin-top: 24px; gap: 10px; }
+.insoles-phone { display: inline-flex; gap: 8px; align-items: center; color: #275b34; font-size: 16px; padding-block: 12px; margin-top: 4px; text-decoration: underline; text-underline-offset: 3px; }
+.insoles-phone svg, .insoles-essentials a svg { width: 18px; height: 18px; flex: none; }
+.insoles-icon { color: #275b34; display: inline-flex; flex: none; }
+.insoles-icon svg { width: 28px; height: 28px; }
+.insoles-choice { margin: 0; padding: 22px; background: #f1f6ef; border: 1px solid #c8d9c6; border-radius: 16px; color: #233b2a; }
+.insoles-choice figcaption { font-size: 18px; font-weight: 650; margin-bottom: 14px; }
+.insoles-choice__start { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #fff; border: 1px solid #aec5ad; border-radius: 8px; }
+.insoles-choice__start strong { display: block; font-size: 19px; }
+.insoles-choice__start div > span { display: block; font-size: 14px; line-height: 1.5; color: #536659; margin-top: 2px; }
+.insoles-choice__condition { font-size: 13px; text-align: center; padding: 10px 0; margin: 0; }
+.insoles-choice__branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; position: relative; padding-top: 13px; }
+.insoles-choice__branches::before { content: ''; position: absolute; top: 0; left: 25%; width: 50%; height: 13px; border: 1px solid #759b77; border-bottom: 0; }
+.insoles-choice__branches::after { content: ''; position: absolute; top: -6px; left: 50%; height: 6px; border-left: 1px solid #759b77; }
+.insoles-choice__branches > a { display: grid; grid-template-columns: auto 1fr; gap: 6px 9px; align-content: start; padding: 14px; border: 1px solid #aec5ad; border-radius: 8px; background: #fff; }
+.insoles-choice__branches strong { font-size: 17px; align-self: center; }
+.insoles-choice__branches > a > span:last-child { grid-column: 1 / -1; color: #536659; font-size: 14px; line-height: 1.5; }
+.insoles-choice__branches > a:hover { border-color: #275b34; background: #e7efe3; }
+.insoles-choice__note { font-size: 13px; text-align: center; margin: 12px 0 0; }
+.insoles-essentials { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; border-top: 1px solid #d6e0d4; margin-top: 26px; padding-top: 24px; }
+.insoles-essentials > div { display: flex; align-items: flex-start; gap: 12px; }
+.insoles-essentials h2 { font-size: 18px; line-height: 1.3; }
+.insoles-essentials p { font-size: 14px; line-height: 1.5; margin: 6px 0 4px; color: #536659; }
+.insoles-essentials a { color: #275b34; text-decoration: underline; text-underline-offset: 3px; }
+.insoles-essentials div > a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; font-weight: 600; }
+.insoles-page .home-heading { margin-bottom: 22px; }
+.insoles-page .home-heading h2, .insoles-practical h2 { font-size: clamp(26px, 2.8vw, 36px); }
+.insoles-clinics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.insoles-clinics article { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 20px; border: 1px solid #d6e0d4; background: #fff; border-radius: 10px; }
+.insoles-clinics h3 { font-size: 19px; line-height: 1.3; }
+.insoles-clinics p { font-size: 16px; margin: 4px 0; }
+.insoles-clinics div > a { display: inline-flex; align-items: center; min-height: 36px; font-size: 14px; color: #275b34; text-decoration: underline; text-underline-offset: 3px; }
+.insoles-clinics .btn { padding: 11px 16px; min-height: 44px; }
+.insoles-page .insoles-booking .contact-help { font-size: 14px; margin-top: 16px; }
+.insoles-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.insoles-flow li { min-width: 0; position: relative; }
+.insoles-flow li:not(:last-child)::after { content: '→'; position: absolute; top: 12px; left: 82px; right: 0; color: #528258; border-bottom: 1px solid #aec5ad; text-align: right; line-height: 25px; }
+.insoles-flow__symbol { position: relative; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #eaf2e6; color: #275b34; margin-bottom: 18px; }
+.insoles-flow__symbol svg { width: 30px; height: 30px; }
+.insoles-flow__symbol b { display: grid; place-items: center; position: absolute; right: -6px; bottom: -3px; width: 24px; height: 24px; border-radius: 50%; background: #275b34; color: #fff; font-size: 13px; }
+.insoles-flow h3 { font-size: 19px; line-height: 1.3; }
+.insoles-flow p { font-size: 15px; color: #536659; line-height: 1.5; margin-top: 8px; }
+.insoles-detail { margin-top: 24px; }
+.insoles-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.insoles-options > article { min-width: 0; padding: 24px; background: #fff; border: 1px solid #d6e0d4; border-radius: 12px; }
+.insoles-option__heading { display: flex; align-items: center; gap: 12px; }
+.insoles-option__heading h3 { font-size: 23px; line-height: 1.3; }
+.insoles-options p { font-size: 16px; line-height: 1.6; margin: 16px 0; }
+.insoles-options .home-text-link { margin-top: 20px; }
+.insoles-options .btn { margin-top: 20px; }
+.insoles-own-photo { display: flex; gap: 16px; align-items: center; margin: 20px 0 4px; }
+.insoles-own-photo img { width: 154px; height: 154px; flex: none; border-radius: 8px; object-fit: cover; }
+.insoles-own-photo figcaption { font-size: 14px; line-height: 1.5; color: #536659; }
+.insoles-options .insoles-examples-label { font-size: 14px; margin-bottom: 12px; }
+.insoles-options .product-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.insoles-options .product-gallery > .product-example { padding: 10px; }
+.insoles-options .product-gallery .product-example__image { height: 132px; padding: 0; }
+.insoles-options .product-example figcaption { margin-top: 8px; font-size: 13px; }
+.insoles-practical { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
+.insoles-practical > div > p { font-size: 16px; margin-top: 16px; }
+.insoles-page .home-faq summary svg { flex: 0 0 18px; }
+.insoles-page .home-faq details { scroll-margin-top: 8px; }
+.insoles-page a:focus-visible, .insoles-page button:focus-visible { outline: 3px solid #276137; outline-offset: 4px; }
+@media (max-width: 1050px) {
+  .insoles-hero__grid { gap: 28px; }
+  .insoles-choice { padding: 16px; }
+  .insoles-choice__branches > a { grid-template-columns: 1fr; }
+  .insoles-choice__branches .insoles-icon { display: none; }
+}
+@media (max-width: 760px) {
+  .insoles-hero__grid, .insoles-options, .insoles-practical { grid-template-columns: 1fr; gap: 24px; }
+  .insoles-page .insoles-hero { padding-block: 20px 28px; }
+  .insoles-page .insoles-hero h1 { font-size: 36px; }
+  .insoles-hero .page-hero__lead { font-size: 17px; margin-top: 14px; }
+  .insoles-hero .page-hero__cta { margin-top: 18px; }
+  .insoles-hero .page-hero__cta > .btn { flex: 1 1 100%; padding-block: 12px; }
+  .insoles-phone { font-size: 15px; }
+  .insoles-choice { padding: 14px; }
+  .insoles-choice figcaption { font-size: 16px; margin-bottom: 10px; }
+  .insoles-choice__start { padding: 10px; gap: 10px; }
+  .insoles-choice__start strong { font-size: 17px; }
+  .insoles-choice__condition { font-size: 12px; padding: 8px 0; }
+  .insoles-choice__branches { gap: 10px; }
+  .insoles-choice__branches > a { padding: 10px; }
+  .insoles-choice__branches strong { font-size: 16px; }
+  .insoles-choice__branches > a > span:last-child { font-size: 13px; }
+  .insoles-choice__note { font-size: 12px; margin-top: 10px; }
+  .insoles-essentials { grid-template-columns: 1fr; gap: 14px; margin-top: 20px; padding-top: 20px; }
+  .insoles-essentials > div { gap: 12px; }
+  .insoles-essentials .insoles-icon svg { width: 24px; height: 24px; }
+  .insoles-essentials h2 { font-size: 17px; }
+  .insoles-essentials p { margin: 4px 0 0; }
+  .insoles-essentials div > a { min-height: 38px; }
+  .insoles-page .home-section { padding-block: 28px 32px; }
+  .insoles-clinics { grid-template-columns: 1fr; gap: 10px; }
+  .insoles-clinics article { flex-direction: row; align-items: center; gap: 10px; padding: 14px; }
+  .insoles-clinics article > div { min-width: 0; }
+  .insoles-clinics h3 { font-size: 16px; }
+  .insoles-clinics p { font-size: 14px; }
+  .insoles-clinics .btn { flex: 0 0 106px; padding: 10px; font-size: 14px; }
+  .insoles-flow { grid-template-columns: 1fr; gap: 20px; }
+  .insoles-flow li { display: flex; gap: 18px; align-items: flex-start; }
+  .insoles-flow__symbol { width: 46px; height: 46px; flex: 0 0 46px; margin: 0; }
+  .insoles-flow__symbol svg { width: 25px; height: 25px; }
+  .insoles-flow__symbol b { width: 20px; height: 20px; font-size: 12px; }
+  .insoles-flow li:not(:last-child)::after { content: ''; left: 23px; right: auto; top: 54px; bottom: -13px; border-left: 1px solid #aec5ad; border-bottom: 0; }
+  .insoles-flow h3 { font-size: 18px; }
+  .insoles-flow p { margin-top: 4px; }
+  .insoles-options > article { padding: 18px; }
+  .insoles-option__heading h3 { font-size: 22px; }
+  .insoles-own-photo img { width: 120px; height: 120px; }
+  .insoles-options .product-gallery .product-example__image { height: 120px; }
+}
+@media (max-width: 359px) {
+  .insoles-clinics article { flex-direction: column; align-items: stretch; }
+  .insoles-clinics .btn { flex-basis: auto; }
+  .insoles-own-photo { flex-direction: column; align-items: flex-start; }
+}
+
+
+/* Wheelchair categories and NFZ code lookup, 2026-12-04. */
+.wheelchair-code-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start; margin: 28px 0 20px; }
+.wheelchair-code-table { width: 100%; border-collapse: collapse; background: #fff; font-size: 15px; line-height: 1.5; }
+.wheelchair-code-table caption { color: #204e2b; text-align: left; font-size: 23px; font-weight: 700; padding-bottom: 14px; }
+.wheelchair-code-table th, .wheelchair-code-table td { text-align: left; padding: 14px 16px; border-bottom: 1px solid #d6e0d4; vertical-align: middle; }
+.wheelchair-code-table thead { background: #e4eee1; color: #234e2f; }
+.wheelchair-code-table tbody th { font-weight: 400; }
+.wheelchair-code-table tbody tr:nth-child(even) { background: #f7faf6; }
+.wheelchair-code-table td { width: 112px; }
+.nfz-code { display: inline-block; white-space: nowrap; color: #204e2b; font-weight: 700; font-variant-numeric: tabular-nums; }
+.wheelchair-code-note { max-width: 1000px; }
+.wheelchair-code-source { margin: 14px 0 24px; font-size: 13px; color: #536659; }
+.wheelchair-shop-categories { margin-top: 40px; padding-top: 28px; border-top: 1px solid #d6e0d4; }
+.wheelchair-shop-categories ul { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 18px 0; list-style: none; }
+.wheelchair-shop-categories a { display: inline-flex; gap: 10px; align-items: center; min-height: 44px; padding: 10px 16px; border: 1px solid #b9cbb7; border-radius: 8px; background: #fff; color: #204e2b; text-decoration: none; }
+.wheelchair-shop-categories a:hover { background: #e4eee1; }
+.wheelchair-shop-categories a:focus-visible { outline: 3px solid #276137; outline-offset: 3px; }
+@media (max-width: 720px) {
+  .wheelchair-code-grid { grid-template-columns: 1fr; gap: 28px; }
+  .wheelchair-code-table th, .wheelchair-code-table td { padding: 12px 10px; }
+  .wheelchair-code-table td { width: 94px; }
+  .wheelchair-code-table caption { font-size: 22px; }
+}
+
+
+/* Custom insoles: prominent made-to-measure offer with a readable native infographic. */
+.insoles-choice__branches > .insoles-choice__premium { grid-template-columns: 1fr; border: 2px solid #185434; background: #185434; color: #fff; box-shadow: 0 4px 14px rgb(24 84 52 / 14%); }
+.insoles-choice__branches > .insoles-choice__premium:hover { background: #113f27; border-color: #113f27; }
+.insoles-choice__premium strong { font-size: 19px; }
+.insoles-choice__branches > .insoles-choice__premium > span:last-child { color: #edf5ee; }
+.insoles-choice__badge { display: block; grid-column: 1 / -1; color: #f5dfac; font-size: 11px; font-weight: 700; letter-spacing: .04em; line-height: 1.4; text-transform: uppercase; }
+.insoles-options { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 28px; }
+.insoles-options > .insoles-option--premium { padding: 30px; border: 2px solid #276137; background: linear-gradient(145deg, #f3f8ed 0%, #fff 60%); box-shadow: 0 0 0 5px #e3eedb, 0 14px 32px rgb(30 78 43 / 9%); }
+.insoles-option--premium > h3 { font-size: clamp(26px, 2.5vw, 32px); line-height: 1.25; color: #143f27; margin: 16px 0 0; }
+.insoles-options .insoles-premium-badge { display: inline-flex; gap: 7px; align-items: center; padding: 6px 11px; margin: 0; border-radius: 6px; background: #185434; color: #f5dfac; font-size: 12px; line-height: 1.4; font-weight: 700; letter-spacing: .02em; }
+.insoles-premium-badge svg { width: 17px; height: 17px; flex: none; }
+.insoles-options .insoles-premium-lead { margin: 14px 0 20px; font-size: 17px; }
+.insoles-personal-fit { margin: 20px 0; }
+.insoles-personal-fit > figcaption { color: #204e2b; font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+.insoles-personal-fit ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0 0 18px; margin: 0; list-style: none; position: relative; }
+.insoles-personal-fit li { display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; min-width: 0; }
+.insoles-fit-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #e2eedb; color: #235931; }
+.insoles-fit-icon svg { width: 28px; height: 28px; }
+.insoles-personal-fit li strong { font-size: 15px; color: #204e2b; }
+.insoles-personal-fit li > span:last-child { font-size: 13px; line-height: 1.5; color: #536659; }
+.insoles-personal-fit ul::after { content: ''; position: absolute; bottom: 0; left: 16.66%; right: 16.66%; height: 10px; border: 1px solid #92b38b; border-top: 0; }
+.insoles-fit-result { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px; margin-top: 14px; border: 1px solid #bbcfb3; border-radius: 8px; background: #edf5e6; position: relative; }
+.insoles-fit-result::before { content: ''; position: absolute; top: -15px; left: 50%; height: 14px; border-left: 1px solid #92b38b; }
+.insoles-fit-result strong, .insoles-fit-result div > span { display: block; }
+.insoles-fit-result strong { color: #204e2b; font-size: 16px; }
+.insoles-fit-result div > span { color: #536659; font-size: 13px; line-height: 1.5; margin-top: 2px; }
+.insoles-option--premium .insoles-own-photo { border-top: 1px solid #d6e0d4; padding-top: 20px; margin-top: 24px; }
+.insoles-option--premium .insoles-own-photo img { width: 126px; height: 126px; }
+.insoles-option--premium .insoles-own-photo strong { display: block; color: #204e2b; margin-bottom: 4px; }
+.insoles-premium-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 20px; }
+.insoles-options .insoles-premium-actions > a { margin-top: 0; }
+.insoles-option--ready .product-gallery { margin-top: 16px; }
+.insoles-option--ready .btn { width: 100%; text-align: center; justify-content: center; }
+@media (max-width: 1050px) and (min-width: 761px) {
+  .insoles-options { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; }
+  .insoles-options > .insoles-option--premium { padding: 24px; }
+  .insoles-option--ready .product-gallery { gap: 8px; }
+}
+@media (max-width: 760px) {
+  .insoles-options { grid-template-columns: 1fr; gap: 26px; }
+  .insoles-options > .insoles-option--premium { padding: 20px; box-shadow: 0 0 0 4px #e3eedb, 0 8px 18px rgb(30 78 43 / 8%); }
+  .insoles-choice__premium strong { font-size: 17px; }
+  .insoles-choice__badge { font-size: 10px; }
+  .insoles-option--premium > h3 { font-size: 27px; }
+  .insoles-options .insoles-premium-lead { font-size: 16px; }
+  .insoles-personal-fit ul { grid-template-columns: 1fr; gap: 14px; padding-bottom: 0; }
+  .insoles-personal-fit li { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 2px 12px; text-align: left; align-items: center; }
+  .insoles-fit-icon { width: 42px; height: 42px; grid-row: span 2; }
+  .insoles-fit-icon svg { width: 25px; height: 25px; }
+  .insoles-personal-fit li > span:last-child { grid-column: 2; }
+  .insoles-personal-fit ul::after, .insoles-fit-result::before { content: none; }
+  .insoles-fit-result { justify-content: flex-start; margin-top: 16px; }
+  .insoles-option--premium .insoles-own-photo img { width: 96px; height: 112px; }
+  .insoles-option--premium .insoles-own-photo { gap: 12px; }
+  .insoles-premium-actions { align-items: stretch; flex-direction: column; gap: 14px; }
+  .insoles-premium-actions .btn { justify-content: center; }
+}
+@media (max-width: 359px) {
+  .insoles-choice__branches { grid-template-columns: 1fr; padding-top: 0; }
+  .insoles-choice__branches::before, .insoles-choice__branches::after { content: none; }
+}
+
+/* 4.12.2026, po przeniesieniu wersji klienta do repo: poprawki WCAG 2.2 AA (axe) */
+.home-contact .wrap h2 { color: #fff; }                         /* podstrony z klasą patient-page nadpisywały kolor nagłówka na ciemnym tle */
+.cta-band ~ .equipment-actions .home-text-link { color: #fff; text-decoration: underline; }   /* linki pod ciemnym pasem CTA (wyroby stomijne) */
+.home-person__initials span { color: #2f5a33; }                  /* kontrast 4,5:1 na jasnej zieleni */
+.home-text-link { min-height: 24px; }                            /* cel dotyku min. 24 px */
