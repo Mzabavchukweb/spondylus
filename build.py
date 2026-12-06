@@ -531,10 +531,47 @@ def zapisz(url, html):
     cel.write_text(html, encoding="utf-8")
 
 
+def _czysty(t):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", t).replace("&nbsp;", " ")).strip()
+
+
+def alty_seo(html, m):
+    """Uzupełnia puste alty zdjęć (SEO, Grafika Google): kafelki z tytułem, karty kadry, zdjęcie profilu.
+    Ilustracje (img.ilu) zostają ozdobnikami z pustym altem."""
+    # kafelek: <img alt=""> zaraz przed <span><b>Tytuł</b><small>Podpis</small>
+    def kafel(x):
+        alt = _czysty(x.group(3)) + (", " + _czysty(x.group(4)) if x.group(4) else "")
+        return x.group(1) + 'alt="' + esc(alt) + '"' + x.group(2)
+    html = re.sub(r'(<img\b(?![^>]*class="ilu)[^>]*?)alt=""([^>]*>\s*<span[^>]*>\s*<b>(.*?)</b>(?:\s*<small>(.*?)</small>)?)', kafel, html, flags=re.S)
+    # karta osoby: zdjęcie + rola + imię (kadra, placówki)
+    def karta(x):
+        art = x.group(0)
+        imie = re.search(r'class="spec__imie"[^>]*>(.*?)</h3>', art, re.S)
+        rola = re.search(r'class="spec__rola"[^>]*>(.*?)</p>', art, re.S)
+        if not imie: return art
+        alt = _czysty(imie.group(1)) + (", " + _czysty(rola.group(1)).lower() if rola else "") + ", Spondylus"
+        return re.sub(r'(<a class="spec__foto"[^>]*>\s*<img\b[^>]*?)alt=""', lambda y: y.group(1) + 'alt="' + esc(alt) + '"', art, count=1)
+    html = re.sub(r'<article class="spec\b.*?</article>', karta, html, flags=re.S)
+    # karta-link ze zdjęciem i nagłówkiem (blog, osoby na stronie głównej): alt z nagłówka karty
+    def link(x):
+        a = x.group(0)
+        if 'alt=""' not in a: return a
+        h = re.search(r'<h[23][^>]*>(.*?)</h[23]>', a, re.S)
+        if not h: return a
+        return re.sub(r'(<img\b(?![^>]*class="ilu)[^>]*?)alt=""', lambda y: y.group(1) + 'alt="' + esc(_czysty(h.group(1))) + '"', a, count=1)
+    html = re.sub(r'<a\b[^>]*>(?:(?!</a>).)*?</a>', link, html, flags=re.S)
+    # zdjęcie na profilu specjalisty: alt z H1 strony
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
+    nazwa = _czysty(h1.group(1)) if h1 else _czysty(m.get("h1", ""))
+    if nazwa:
+        html = re.sub(r'(<div class="profile__foto">\s*<img\b[^>]*?)alt=""', lambda y: y.group(1) + 'alt="' + esc(nazwa + ", Spondylus") + '"', html)
+    return html
+
+
 def strona(m, url, body):
     jsonld = dane_strukturalne(m, url, body)
     html = head(m, url, jsonld) + header(m.get("nav", "")) + '<main id="tresc">' + body + "</main>" + footer() + "\n</body>\n</html>\n"
-    html = twarde_spacje(etykiety_placowek(nowa_karta(html)))
+    html = twarde_spacje(etykiety_placowek(nowa_karta(alty_seo(html, m))))
     return adresy_absolutne(html)
 
 
@@ -1013,7 +1050,7 @@ def data_pl(iso):
 def lista_wpisow(wpisy):
     karty = []
     for url, m in wpisy:
-        img = (f'<span class="post__img"><img src="{m["og"]}" alt="" width="{m.get("og_w", 1200)}" height="{m.get("og_h", 630)}" loading="lazy"></span>'
+        img = (f'<span class="post__img"><img src="{m["og"]}" alt="{esc(m.get("og_alt") or m["h1"])}" width="{m.get("og_w", 1200)}" height="{m.get("og_h", 630)}" loading="lazy"></span>'
                if m.get("og") else "")
         karty.append(f'<a class="post" href="{url}">{img}<span class="post__meta">{data_pl(m["data"])}</span><h2>{m["h1"]}</h2><p>{m["desc"]}</p></a>')
     return '<div class="posts">' + "".join(karty) + "</div>"
