@@ -827,6 +827,14 @@ def szablon_artykulu(m, body):
 
 
 PRZEKIEROWANIA = [
+    # stare podstrony podologii z WordPressa (sitemap 6.12.2026) → strona Podologia
+    ("podologia/pielegnacja-i-leczenie/pedicure-medyczny", "/podologia/"),
+    ("podologia/pielegnacja-i-leczenie/usuwanie-odciskow", "/podologia/"),
+    ("podologia/pielegnacja-i-leczenie", "/podologia/"),
+    ("podologia/korekta-wrastajacych-paznokci", "/podologia/"),
+    ("podologia/diagnostyka/konsultacja-z-podologiem", "/podologia/"),
+    ("podologia/diagnostyka/badania-mykologiczne", "/podologia/"),
+    ("podologia/diagnostyka", "/podologia/"),
     # profile usunięte przez klienta (4.12.2026), źródła w src/wycofane
     ("agnieszka-popkowska-dietetyk", "/kadra/"),
     ("kinga-mackowiak", "/kadra/"),
