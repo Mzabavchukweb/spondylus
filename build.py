@@ -753,7 +753,22 @@ def alty_seo(html, m):
     def kafel(x):
         alt = _czysty(x.group(3)) + (", " + _czysty(x.group(4)) if x.group(4) else "")
         return x.group(1) + 'alt="' + esc(alt) + '"' + x.group(2)
-    html = re.sub(r'(<img\b(?![^>]*class="ilu)[^>]*?)alt=""([^>]*>\s*<span[^>]*>\s*<b>(.*?)</b>(?:\s*<small>(.*?)</small>)?)', kafel, html, flags=re.S)
+    html = re.sub(r'(<img\b(?![^>]*class="ilu)[^>]*?)alt=""([^>]*>\s*(?:</span>\s*)?<span[^>]*>\s*<b>(.*?)</b>(?:\s*<(?:small|span)>(.*?)</(?:small|span)>)?)', kafel, html, flags=re.S)
+    # karta osoby na stronie głównej: imię + rola
+    def osoba(x):
+        a = x.group(0)
+        im = re.search(r'class="osoba__imie"[^>]*>(.*?)</b>', a, re.S); rola = re.search(r'class="osoba__rola"[^>]*>(.*?)</span>', a, re.S)
+        if not im: return a
+        alt = _czysty(im.group(1)) + (", " + _czysty(rola.group(1)) if rola else "") + ", Spondylus"
+        return re.sub(r'(<img\b[^>]*?)alt=""', lambda y: y.group(1) + 'alt="' + esc(alt) + '"', a, count=1)
+    html = re.sub(r'<a class="osoba"[^>]*>.*?</a>', osoba, html, flags=re.S)
+    # mapa dojazdu w linku z aria-label
+    html = re.sub(r'(<a class="map[^"]*"[^>]*aria-label="Mapa dojazdu: ([^"]*?)(?:, otwiera Google Maps)?"[^>]*>\s*<img\b[^>]*?)alt=""', lambda y: y.group(1) + 'alt="' + esc("Mapa dojazdu do Spondylus: " + y.group(2)) + '"', html)
+    # logo programu obok nazwy programu
+    def program(x):
+        a = x.group(0); n = re.search(r'class="prog__nazwa"[^>]*>(.*?)</b>', a, re.S)
+        return re.sub(r'(<img class="prog__logo"[^>]*?)alt=""', lambda y: y.group(1) + 'alt="' + esc("Logo programu " + _czysty(n.group(1))) + '"', a) if n else a
+    html = re.sub(r'<a class="prog__karta"[^>]*>.*?</a>', program, html, flags=re.S)
     # karta osoby: zdjęcie + rola + imię (kadra, placówki)
     def karta(x):
         art = x.group(0)
