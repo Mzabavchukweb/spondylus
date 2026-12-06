@@ -5,14 +5,14 @@
 
 <section class="page-hero">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span class="crumbs__sep" aria-hidden="true">/</span><a href="/oferta/">Programy</a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page">Zdrowa Nóżka i&nbsp;Kręgosłup</span></nav>
+    {{okruszki}}
     <div class="page-hero__grid">
       <div>
-        <h1>Program Zdrowa Nóżka i&nbsp;Kręgosłup</h1>
-        <p class="page-hero__lead">Badania postawy i&nbsp;stóp dzieci w&nbsp;przedszkolach. Sprawdź przebieg badania, sposób zgłoszenia i&nbsp;możliwości omówienia wyników.</p>
-        <div class="page-hero__cta"><a class="btn btn--primary" href="#badanie">Jak przebiega badanie</a><a class="btn btn--ghost" href="tel:+48665035035"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>665 035 035</a></div>
+        <h1>Program Zdrowa Nóżka i Kręgosłup</h1>
+        <p class="page-hero__lead">Badania postawy i stóp dzieci w przedszkolach. Sprawdź przebieg badania, sposób zgłoszenia i możliwości omówienia wyników.</p>
+        <div class="page-hero__cta"><a class="btn btn--primary" href="#badanie">Jak przebiega badanie</a><a class="btn btn--ghost" href="tel:+48665035035">{{icon:phone}}665 035 035</a></div>
       </div>
-      <div class="page-hero__media page-hero__media--ilu" aria-hidden="true"><img class="ilu ilu--scena" src="/assets/img/ilu/scena-zdrowa-nozka.webp" alt="" width="960" height="761" loading="lazy"></div>
+      <div class="page-hero__media page-hero__media--ilu" aria-hidden="true">{{ilu:scena-zdrowa-nozka|ilu-program-dzieci}}</div>
     </div>
   </div>
 </section>
@@ -20,14 +20,14 @@
 <section class="section section--soft">
   <div class="wrap">
     <div class="head2">
-      <h2>Program w&nbsp;skrócie</h2>
-      <p>W&nbsp;dotychczasowych edycjach wykonaliśmy ponad 20 tysięcy badań. O&nbsp;termin i&nbsp;zakres kolejnej akcji zapytaj w&nbsp;przedszkolu lub w&nbsp;Spondylus.</p>
+      <h2>Program w skrócie</h2>
+      <p>W dotychczasowych edycjach wykonaliśmy ponad 20 tysięcy badań. O termin i zakres kolejnej akcji zapytaj w przedszkolu lub w Spondylus.</p>
     </div>
     <ul class="zao-oferta zao-oferta--4">
-      <li><img class="ilu" src="/assets/img/ilu/ikona-przedszkole.webp" alt="" width="256" height="256" loading="lazy"><h3 class="kafel__t">W&nbsp;przedszkolu</h3><span>Pojawiamy się w&nbsp;przedszkolach, do których uczęszczają Wasze dzieci. Nie angażujemy Waszego dodatkowego czasu.</span></li>
-      <li><img class="ilu" src="/assets/img/ilu/ikona-podoskop.webp" alt="" width="256" height="256" loading="lazy"><h3 class="kafel__t">Bezbolesne badanie</h3><span>Wykonywane w&nbsp;obecności opiekuna przedszkolnego, co pomaga dziecku poczuć się bezpieczniej.</span></li>
-      <li><img class="ilu" src="/assets/img/ilu/ikona-mata.webp" alt="" width="256" height="256" loading="lazy"><h3 class="kafel__t">Podoskop i&nbsp;mata pedobarograficzna</h3><span>Uzyskujemy dzięki nim obraz obciążeń na stopach małego pacjenta.</span></li>
-      <li><img class="ilu" src="/assets/img/ilu/ikona-wzrost.webp" alt="" width="256" height="256" loading="lazy"><h3 class="kafel__t">Ocena podologiczna i&nbsp;dietetyczna</h3><span>Zapytaj, czy bieżąca edycja obejmuje również ocenę paznokci, skóry stóp i&nbsp;masy ciała dziecka.</span></li>
+      <li>{{ilu:ikona-przedszkole|}}<h3 class="kafel__t">W przedszkolu</h3><span>Pojawiamy się w przedszkolach, do których uczęszczają Wasze dzieci. Nie angażujemy Waszego dodatkowego czasu.</span></li>
+      <li>{{ilu:ikona-podoskop|ilu-diagnoza}}<h3 class="kafel__t">Bezbolesne badanie</h3><span>Wykonywane w obecności opiekuna przedszkolnego, co pomaga dziecku poczuć się bezpieczniej.</span></li>
+      <li>{{ilu:ikona-mata|ilu-wkladka}}<h3 class="kafel__t">Podoskop i mata pedobarograficzna</h3><span>Uzyskujemy dzięki nim obraz obciążeń na stopach małego pacjenta.</span></li>
+      <li>{{ilu:ikona-wzrost|ilu-plan}}<h3 class="kafel__t">Ocena podologiczna i dietetyczna</h3><span>Zapytaj, czy bieżąca edycja obejmuje również ocenę paznokci, skóry stóp i masy ciała dziecka.</span></li>
     </ul>
   </div>
 </section>
@@ -35,8 +35,8 @@
 <section class="section">
   <div class="wrap wrap--tekst">
     <div class="prose">
-<p>Program prowadzimy w&nbsp;przedszkolach. Rodzice otrzymują informacje o&nbsp;możliwości udziału za pośrednictwem placówki. Zakres badania obejmuje ocenę stóp i&nbsp;postawy; o&nbsp;szczegóły bieżącej edycji, w&nbsp;tym ocenę podologiczną i&nbsp;dietetyczną, zapytaj przed zgłoszeniem dziecka.</p>
-<p>Jako Rodzic widzisz swoją pociechę na co dzień. Dostrzegasz najmniejsze szczegóły w&nbsp;jej rozwoju, niezależnie od wieku, i&nbsp;cieszysz się każdą przełomową chwilą. Wkładanie malutkich stóp do buzi, raczkowanie, pierwsze kroki, a&nbsp;z biegiem czasu inne aktywności – kto z&nbsp;nas jako Rodzic nie czerpał ogromnej radości z&nbsp;tych wydarzeń w&nbsp;życiu naszego dziecka?</p>
+<p>Program prowadzimy w przedszkolach. Rodzice otrzymują informacje o możliwości udziału za pośrednictwem placówki. Zakres badania obejmuje ocenę stóp i postawy; o szczegóły bieżącej edycji, w tym ocenę podologiczną i dietetyczną, zapytaj przed zgłoszeniem dziecka.</p>
+<p>Jako Rodzic widzisz swoją pociechę na co dzień. Dostrzegasz najmniejsze szczegóły w jej rozwoju, niezależnie od wieku, i cieszysz się każdą przełomową chwilą. Wkładanie malutkich stóp do buzi, raczkowanie, pierwsze kroki, a z biegiem czasu inne aktywności – kto z nas jako Rodzic nie czerpał ogromnej radości z tych wydarzeń w życiu naszego dziecka?</p>
     </div>
   </div>
 </section>
@@ -44,32 +44,32 @@
 <section class="section section--soft">
   <div class="wrap">
     <div class="head2">
-      <h2>Rozwój stóp i&nbsp;postawy — co warto wiedzieć?</h2>
-      <p>Wygląd stóp i&nbsp;sposób poruszania się zmieniają się wraz z&nbsp;rozwojem. Liczą się wiek dziecka, jego sprawność i&nbsp;ewentualne dolegliwości.</p>
+      <h2>Rozwój stóp i postawy — co warto wiedzieć?</h2>
+      <p>Wygląd stóp i sposób poruszania się zmieniają się wraz z rozwojem. Liczą się wiek dziecka, jego sprawność i ewentualne dolegliwości.</p>
     </div>
     <ol class="etapy">
       <li>
-        <div class="etapy__ilu" aria-hidden="true"><img class="ilu ilu--scena" src="/assets/img/ilu/scena-etap-niemowle.webp" alt="" width="960" height="943" loading="lazy"></div>
+        <div class="etapy__ilu" aria-hidden="true">{{ilu:scena-etap-niemowle|img:assets/img/uslugi/zdrowa-nozka-i-kregoslup/rozw-j-dziecka-1.webp}}</div>
         <h3 class="etapy__kiedy">Rozwój jest indywidualny</h3>
-        <p>U&nbsp;małych dzieci łuk stopy często jest mało widoczny. Rozwija się stopniowo, a&nbsp;wysokość łuku może różnić się między dziećmi.</p>
+        <p>U małych dzieci łuk stopy często jest mało widoczny. Rozwija się stopniowo, a wysokość łuku może różnić się między dziećmi.</p>
       </li>
       <li>
-        <div class="etapy__ilu" aria-hidden="true"><img class="ilu ilu--scena" src="/assets/img/ilu/scena-etap-stopa-plaska.webp" alt="" width="960" height="783" loading="lazy"></div>
-        <h3 class="etapy__kiedy">Wygląd i&nbsp;funkcja</h3>
-        <p>Sam wygląd stopy nie rozstrzyga o&nbsp;potrzebie leczenia. Znaczenie ma również to, czy dziecko chodzi i&nbsp;biega swobodnie oraz czy występują ból lub sztywność.</p>
+        <div class="etapy__ilu" aria-hidden="true">{{ilu:scena-etap-stopa-plaska|img:assets/img/uslugi/zdrowa-nozka-i-kregoslup/rozw-j-dziecka-2.webp}}</div>
+        <h3 class="etapy__kiedy">Wygląd i funkcja</h3>
+        <p>Sam wygląd stopy nie rozstrzyga o potrzebie leczenia. Znaczenie ma również to, czy dziecko chodzi i biega swobodnie oraz czy występują ból lub sztywność.</p>
       </li>
       <li>
-        <div class="etapy__ilu" aria-hidden="true"><img class="ilu ilu--scena" src="/assets/img/ilu/scena-etap-stopa-luk.webp" alt="" width="960" height="763" loading="lazy"></div>
+        <div class="etapy__ilu" aria-hidden="true">{{ilu:scena-etap-stopa-luk|img:assets/img/uslugi/zdrowa-nozka-i-kregoslup/rozw-j-dziecka-3.webp}}</div>
         <h3 class="etapy__kiedy">Codzienna aktywność</h3>
-        <p>Zwróć uwagę, czy dziecko uczestniczy w&nbsp;zabawie i&nbsp;ruchu bez dolegliwości. Ból ograniczający aktywność warto omówić ze specjalistą.</p>
+        <p>Zwróć uwagę, czy dziecko uczestniczy w zabawie i ruchu bez dolegliwości. Ból ograniczający aktywność warto omówić ze specjalistą.</p>
       </li>
       <li>
-        <div class="etapy__ilu" aria-hidden="true"><img class="ilu ilu--scena" src="/assets/img/ilu/scena-etap-miednica.webp" alt="" width="763" height="960" loading="lazy"></div>
+        <div class="etapy__ilu" aria-hidden="true">{{ilu:scena-etap-miednica|img:assets/img/uslugi/zdrowa-nozka-i-kregoslup/rozw-j-dziecka-4.webp}}</div>
         <h3 class="etapy__kiedy">Obserwacja zmian</h3>
-        <p>Podczas konsultacji powiedz o&nbsp;zauważonych zmianach, utykaniu, sztywności albo wyraźnej różnicy między stopami. Specjalista oceni, czy potrzebne są dalsze działania.</p>
+        <p>Podczas konsultacji powiedz o zauważonych zmianach, utykaniu, sztywności albo wyraźnej różnicy między stopami. Specjalista oceni, czy potrzebne są dalsze działania.</p>
       </li>
     </ol>
-    <p class="etapy__stopka">Każdy Rodzic z&nbsp;niecierpliwością czeka na pierwsze kroki, a&nbsp;gdy już nadejdą, towarzyszą im pierwsze pytania: jakie obuwie powinno nosić nasze dziecko? Czy na pewno prawidłowo stawia stopy? Dlaczego chodzi na palcach? Dlatego w&nbsp;tym okresie rozwoju, któremu towarzyszy taka ilość istotnych zmian, obserwacja dziecka jest bardzo istotna. Przyglądajmy się bacznie sposobowi poruszania, ułożeniu stóp, kolan, zwracajmy uwagę na symetrię ciała małego człowieka.</p>
+    <p class="etapy__stopka">Każdy Rodzic z niecierpliwością czeka na pierwsze kroki, a gdy już nadejdą, towarzyszą im pierwsze pytania: jakie obuwie powinno nosić nasze dziecko? Czy na pewno prawidłowo stawia stopy? Dlaczego chodzi na palcach? Dlatego w tym okresie rozwoju, któremu towarzyszy taka ilość istotnych zmian, obserwacja dziecka jest bardzo istotna. Przyglądajmy się bacznie sposobowi poruszania, ułożeniu stóp, kolan, zwracajmy uwagę na symetrię ciała małego człowieka.</p>
   </div>
 </section>
 
@@ -77,13 +77,13 @@
   <div class="wrap zao-refund">
     <div>
       <h2>Co powinno zaniepokoić Rodzica</h2>
-      <p>Ból, sztywność, utykanie lub trudności z&nbsp;codzienną aktywnością warto omówić z&nbsp;lekarzem lub fizjoterapeutą. Sama różnica w&nbsp;wyglądzie stóp nie jest jeszcze rozpoznaniem wady — potrzebna jest ocena w&nbsp;kontekście rozwoju i&nbsp;dolegliwości dziecka.</p>
-      <p>Badanie pozwala omówić obserwacje rodzica i&nbsp;ustalić, czy potrzebna jest dalsza konsultacja, obserwacja czy indywidualne zalecenia. Sam wynik badania nie oznacza automatycznie konieczności stosowania wkładek.</p>
+      <p>Ból, sztywność, utykanie lub trudności z codzienną aktywnością warto omówić z lekarzem lub fizjoterapeutą. Sama różnica w wyglądzie stóp nie jest jeszcze rozpoznaniem wady — potrzebna jest ocena w kontekście rozwoju i dolegliwości dziecka.</p>
+      <p>Badanie pozwala omówić obserwacje rodzica i ustalić, czy potrzebna jest dalsza konsultacja, obserwacja czy indywidualne zalecenia. Sam wynik badania nie oznacza automatycznie konieczności stosowania wkładek.</p>
     </div>
     <ul class="sygnaly">
       <li><h3 class="kafel__t">Dolegliwości bólowe</h3><span>Bóle kolan, stóp, kręgosłupa zgłaszane przez maluszka.</span></li>
-      <li><h3 class="kafel__t">Ścieranie butów</h3><span>Czy jest symetryczne, a&nbsp;jeżeli nie, to po której stronie występuje największe starcie: po stronie bocznej czy przyśrodkowej?</span></li>
-      <li><h3 class="kafel__t">Sposób poruszania</h3><span>Ułożenie stóp i&nbsp;kolan, symetria ciała, chodzenie na palcach.</span></li>
+      <li><h3 class="kafel__t">Ścieranie butów</h3><span>Czy jest symetryczne, a jeżeli nie, to po której stronie występuje największe starcie: po stronie bocznej czy przyśrodkowej?</span></li>
+      <li><h3 class="kafel__t">Sposób poruszania</h3><span>Ułożenie stóp i kolan, symetria ciała, chodzenie na palcach.</span></li>
     </ul>
   </div>
 </section>
@@ -92,32 +92,55 @@
   <div class="wrap">
     <div class="head2">
       <h2>Jak przebiega badanie</h2>
-      <p>Spokojne badanie w&nbsp;znanym dziecku miejscu, z&nbsp;obecnością opiekuna przedszkolnego.</p>
+      <p>Spokojne badanie w znanym dziecku miejscu, z obecnością opiekuna przedszkolnego.</p>
     </div>
     <div class="badanie">
       <div class="prose">
-<p>Badanie jest bezbolesne i&nbsp;wykonywane w&nbsp;obecności opiekuna przedszkolnego, co pomaga ograniczyć niepokój dziecka. Podczas badania oceniamy i&nbsp;poszukujemy ewentualnych nieprawidłowości w&nbsp;obszarze stóp, kolan, miednicy, kręgosłupa i&nbsp;obręczy barkowej. Wykorzystujemy do tego narzędzia diagnostyczne, m.in. takie jak podoskop i&nbsp;cyfrowa mata pedobarograficzna. Uzyskujemy dzięki temu obraz obciążeń na stopach małego pacjenta.</p>
-<p>Jeśli bieżąca edycja obejmuje ocenę podologiczną, przyglądamy się paznokciom i&nbsp;zmianom skórnym w&nbsp;obrębie stóp. Zakres ewentualnej oceny dietetycznej oraz sposób przekazania wyników rodzicom potwierdzamy przy ustalaniu udziału przedszkola. W&nbsp;razie potrzeby wskazujemy dalszy sposób postępowania.</p>
+<p>Badanie jest bezbolesne i wykonywane w obecności opiekuna przedszkolnego, co pomaga ograniczyć niepokój dziecka. Podczas badania oceniamy i poszukujemy ewentualnych nieprawidłowości w obszarze stóp, kolan, miednicy, kręgosłupa i obręczy barkowej. Wykorzystujemy do tego narzędzia diagnostyczne, m.in. takie jak podoskop i cyfrowa mata pedobarograficzna. Uzyskujemy dzięki temu obraz obciążeń na stopach małego pacjenta.</p>
+<p>Jeśli bieżąca edycja obejmuje ocenę podologiczną, przyglądamy się paznokciom i zmianom skórnym w obrębie stóp. Zakres ewentualnej oceny dietetycznej oraz sposób przekazania wyników rodzicom potwierdzamy przy ustalaniu udziału przedszkola. W razie potrzeby wskazujemy dalszy sposób postępowania.</p>
       </div>
       <ul class="galeria">
-        <li><img src="/assets/img/uslugi/zdrowa-nozka-i-kregoslup/zdrowa-n-ka-1.webp" alt="Fizjoterapeutka ocenia chód dziecka" width="800" height="800" loading="lazy"></li>
-        <li><img src="/assets/img/uslugi/zdrowa-nozka-i-kregoslup/zdrowa-n-ka-2.webp" alt="Badanie stóp dziecka na podoskopie" width="800" height="800" loading="lazy"></li>
-        <li><img src="/assets/img/uslugi/zdrowa-nozka-i-kregoslup/zdrowa-n-ka-3.webp" alt="Dobór wkładki ortopedycznej" width="800" height="800" loading="lazy"></li>
-        <li><img src="/assets/img/uslugi/zdrowa-nozka-i-kregoslup/zdrowa-n-ka-4.webp" alt="Wkładka ortopedyczna w dłoni specjalisty" width="800" height="800" loading="lazy"></li>
+        <li><img src="assets/img/uslugi/zdrowa-nozka-i-kregoslup/zdrowa-n-ka-1.webp" alt="Fizjoterapeutka ocenia chód dziecka" width="800" height="800" loading="lazy"></li>
+        <li><img src="assets/img/uslugi/zdrowa-nozka-i-kregoslup/zdrowa-n-ka-2.webp" alt="Badanie stóp dziecka na podoskopie" width="800" height="800" loading="lazy"></li>
+        <li><img src="assets/img/uslugi/zdrowa-nozka-i-kregoslup/zdrowa-n-ka-3.webp" alt="Dobór wkładki ortopedycznej" width="800" height="800" loading="lazy"></li>
+        <li><img src="assets/img/uslugi/zdrowa-nozka-i-kregoslup/zdrowa-n-ka-4.webp" alt="Wkładka ortopedyczna w dłoni specjalisty" width="800" height="800" loading="lazy"></li>
       </ul>
     </div>
-    <p class="etapy__stopka">Po otrzymaniu wyników zanotuj pytania, które chcesz omówić podczas konsultacji. Informacje ogólne o&nbsp;rozwoju stóp dziecka znajdziesz także w <a href="https://www.nhs.uk/conditions/flat-feet/" target="_blank" rel="noopener">materiale NHS o&nbsp;płaskostopiu (w&nbsp;języku angielskim)<span class="sr-only"> (otwiera się w&nbsp;nowej karcie)</span></a>.</p>
+    <p class="etapy__stopka">Po otrzymaniu wyników zanotuj pytania, które chcesz omówić podczas konsultacji. Informacje ogólne o rozwoju stóp dziecka znajdziesz także w <a href="https://www.nhs.uk/conditions/flat-feet/" target="_blank" rel="noopener">materiale NHS o płaskostopiu (w języku angielskim)<span class="sr-only"> (otwiera się w nowej karcie)</span></a>.</p>
   </div>
 </section>
 
-<section class="home-section" id="zgloszenie"><div class="wrap"><div class="home-heading"><div><h2>Jak zgłosić udział lub umówić konsultację?</h2></div></div><div class="patient-cards"><article><h3>Dla rodziców</h3><p>Zapytaj w&nbsp;przedszkolu, czy planowana jest akcja badań i&nbsp;jak przekazać zgłoszenie. Jeśli chcesz omówić wyniki lub obserwacje dotyczące dziecka poza akcją przedszkolną, wybierz indywidualną konsultację w&nbsp;placówce.</p><p><button class="btn btn--primary" type="button" data-book>Umów konsultację dziecka</button></p></article><article><h3>Dla przedszkoli</h3><p>Skontaktuj się z&nbsp;nami, aby zapytać o&nbsp;możliwość organizacji badań. Podaj nazwę i&nbsp;miejscowość przedszkola, przybliżoną liczbę oraz wiek dzieci, a&nbsp;także kontakt do osoby koordynującej.</p><div class="home-actions"><a class="btn btn--primary" href="/kontakt/#formularz">Zapytaj o&nbsp;badania w&nbsp;przedszkolu</a><a class="home-text-link" href="mailto:doktor@spondylus.pl">Napisz e-mail</a></div></article></div></div></section>
+<section class="section" id="zgloszenie">
+  <div class="wrap">
+    <div class="head2">
+      <h2>Jak zgłosić udział lub umówić konsultację?</h2>
+    </div>
+    <ul class="zao-info zao-info--2">
+      <li><h3>Dla rodziców</h3><p>Zapytaj w przedszkolu, czy planowana jest akcja badań i jak przekazać zgłoszenie. Jeśli chcesz omówić wyniki lub obserwacje dotyczące dziecka poza akcją przedszkolną, wybierz indywidualną konsultację w placówce.</p><div class="page-hero__cta"><button class="btn btn--primary" type="button" data-book>{{icon:calendar}}Umów konsultację dziecka</button></div></li>
+      <li><h3>Dla przedszkoli</h3><p>Skontaktuj się z nami, aby zapytać o możliwość organizacji badań. Podaj nazwę i miejscowość przedszkola, przybliżoną liczbę oraz wiek dzieci, a także kontakt do osoby koordynującej.</p><div class="page-hero__cta"><a class="btn btn--primary" href="kontakt.html#formularz">Zapytaj o badania w przedszkolu</a><a class="btn btn--ghost" href="mailto:doktor@spondylus.pl">{{icon:mail}}Napisz e-mail</a></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--soft" id="powiazane-wyroby">
+  <div class="wrap">
+    <div class="head2">
+      <div><span class="kicker">Wsparcie poza gabinetem</span><h2>Co po badaniu stóp i postawy?</h2></div>
+      <p>Dobór wyrobów zależy od indywidualnych potrzeb i zaleceń specjalisty. Poznaj powiązane usługi oraz grupy produktów.</p>
+    </div>
+    <ul class="obszary obszary--3">
+      <li><a href="zakres-uslug-diagnostycznych.html">{{ilu:kolo-diagnostyka|}}<h3>Indywidualna diagnostyka</h3><span class="obszary__wiecej">Zobacz {{icon:arrow}}</span></a></li>
+      <li><a href="wkladki-ortopedyczne.html">{{ilu:wkladka|}}<h3>Badanie i dobór wkładek</h3><span class="obszary__wiecej">Zobacz {{icon:arrow}}</span></a></li>
+      <li><a href="obuwie-zdrowotne.html">{{ilu:obuwie|}}<h3>Obuwie zdrowotne</h3><span class="obszary__wiecej">Zobacz {{icon:arrow}}</span></a></li>
+    </ul>
+  </div>
+</section>
+
 <section style="padding-bottom:0">
   <div class="wrap">
     <div class="cta-band">
-      <div><h2>Masz pytania o&nbsp;badanie dziecka?</h2><p>Rejestracja pomoże ustalić, czy potrzebujesz informacji o&nbsp;programie, czy indywidualnej konsultacji w&nbsp;placówce.</p></div>
-      <div class="cta-band__actions"><a class="btn btn--light" href="tel:+48665035035"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>665 035 035</a><button class="btn btn--outline-light" type="button" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button></div>
+      <div><h2>Masz pytania o badanie dziecka?</h2><p>Rejestracja pomoże ustalić, czy potrzebujesz informacji o programie, czy indywidualnej konsultacji w placówce.</p></div>
+      <div class="cta-band__actions"><a class="btn btn--light" href="tel:+48665035035">{{icon:phone}}665 035 035</a><button class="btn btn--outline-light" type="button" data-book>{{icon:calendar}}Umów wizytę</button></div>
     </div>
   </div>
 </section>
-
-<section class="home-section home-section--soft related-section" id="powiazane-wyroby"><div class="wrap"><div class="home-heading"><div><p class="home-eyebrow">Wsparcie poza gabinetem</p><h2>Co po badaniu stóp i&nbsp;postawy?</h2></div><p>Dobór wyrobów zależy od indywidualnych potrzeb i&nbsp;zaleceń specjalisty. Poznaj powiązane usługi oraz grupy produktów.</p></div><div class="related-links"><a href="/zakres-uslug-diagnostycznych/">Indywidualna diagnostyka</a><a href="/wkladki-ortopedyczne/">Badanie i&nbsp;dobór wkładek</a><a href="/obuwie-zdrowotne/">Obuwie zdrowotne</a></div></div></section>

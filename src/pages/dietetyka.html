@@ -5,14 +5,14 @@
 
 <section class="page-hero">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span class="crumbs__sep" aria-hidden="true">/</span><a href="/oferta/">Oferta</a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page">Dietetyka</span></nav>
+    {{okruszki}}
     <div class="page-hero__grid">
       <div>
-        <h1>Dietetyka kliniczna w&nbsp;Szczecinie</h1>
-        <p class="page-hero__lead">Indywidualne porady żywieniowe i&nbsp;plany dietetyczne dopasowane do stanu zdrowia, terapii i&nbsp;celów.</p>
-        <div class="page-hero__cta"><a class="btn btn--primary" href="tel:+48665035035"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Zapytaj o&nbsp;konsultację</a><a class="btn btn--ghost" href="/kontakt/#formularz">Napisz do rejestracji</a></div>
+        <h1>Dietetyka kliniczna w Szczecinie</h1>
+        <p class="page-hero__lead">Indywidualne porady żywieniowe i plany dietetyczne dopasowane do stanu zdrowia, terapii i celów.</p>
+        <div class="page-hero__cta"><a class="btn btn--primary" href="tel:+48665035035">{{icon:phone}}Zapytaj o konsultację</a><a class="btn btn--ghost" href="kontakt.html#formularz">Napisz do rejestracji</a></div>
       </div>
-      <div class="page-hero__media page-hero__media--ilu" aria-hidden="true"><img class="ilu ilu--scena" src="/assets/img/ilu/scena-dietetyka.webp" alt="" width="960" height="752" loading="lazy"></div>
+      <div class="page-hero__media page-hero__media--ilu" aria-hidden="true">{{ilu:scena-dietetyka|ilu-kolo-dietetyka}}</div>
     </div>
   </div>
 </section>
@@ -21,11 +21,11 @@
   <div class="wrap zao-refund">
     <div>
       <h2>Dieta jako część terapii</h2>
-      <p>Konsultacja dietetyczna pozwala omówić żywienie w&nbsp;kontekście leczenia, codziennej aktywności i&nbsp;treningów. Aktualny zakres konsultacji, osobę prowadzącą oraz miejsce przyjęć potwierdzisz w&nbsp;rejestracji.</p>
+      <p>Konsultacja dietetyczna pozwala omówić żywienie w kontekście leczenia, codziennej aktywności i treningów. Aktualny zakres konsultacji, osobę prowadzącą oraz miejsce przyjęć potwierdzisz w rejestracji.</p>
     </div>
     <div class="prose">
-<p>Podczas konsultacji omawiamy sposób żywienia w&nbsp;kontekście zdrowia, prowadzonego leczenia, codziennych zajęć i&nbsp;aktywności. Zalecenia powinny być możliwe do zastosowania w&nbsp;Twoim rytmie dnia.</p>
-<p>Osoby aktywne mogą porozmawiać o&nbsp;dopasowaniu posiłków do treningów. W&nbsp;przypadku chorób i&nbsp;trwającej terapii dietetyk uwzględnia dokumentację oraz dotychczasowe zalecenia lekarskie.</p>
+<p>Podczas konsultacji omawiamy sposób żywienia w kontekście zdrowia, prowadzonego leczenia, codziennych zajęć i aktywności. Zalecenia powinny być możliwe do zastosowania w Twoim rytmie dnia.</p>
+<p>Osoby aktywne mogą porozmawiać o dopasowaniu posiłków do treningów. W przypadku chorób i trwającej terapii dietetyk uwzględnia dokumentację oraz dotychczasowe zalecenia lekarskie.</p>
     </div>
   </div>
 </section>
@@ -34,36 +34,61 @@
   <div class="wrap">
     <div class="head2">
       <h2>Zakres usług dietetycznych</h2>
-      <p>Zapytaj o&nbsp;konsultację, analizę składu ciała lub przygotowanie jadłospisu. Przed zapisem potwierdź, co obejmuje wybrana usługa i&nbsp;jaka jest jej cena.</p>
+      <p>Zapytaj o konsultację, analizę składu ciała lub przygotowanie jadłospisu. Przed zapisem potwierdź, co obejmuje wybrana usługa i jaka jest jej cena.</p>
     </div>
     <ul class="metody">
-      <li><img class="ilu" src="/assets/img/ilu/ikona-sklad-ciala.webp" alt="" width="256" height="256" loading="lazy">
+      <li>{{ilu:ikona-sklad-ciala|}}
         <h3>Analiza składu ciała</h3>
-        <p>Pomiar wzrostu i&nbsp;składu ciała oraz omówienie wyników. Zakres analizy może obejmować:</p>
-        <ul><li>masa ciała i&nbsp;BMI</li><li>zawartość tkanki tłuszczowej (kg i&nbsp;%)</li><li>poziom wisceralnej tkanki tłuszczowej</li><li>zawartość wody w&nbsp;organizmie</li><li>masa tkanki beztłuszczowej</li></ul>
+        <p>Pomiar wzrostu i składu ciała oraz omówienie wyników. Zakres analizy może obejmować:</p>
+        <ul><li>masa ciała i BMI</li><li>zawartość tkanki tłuszczowej (kg i %)</li><li>poziom wisceralnej tkanki tłuszczowej</li><li>zawartość wody w organizmie</li><li>masa tkanki beztłuszczowej</li></ul>
       </li>
-      <li><img class="ilu" src="/assets/img/ilu/ikona-notatnik.webp" alt="" width="256" height="256" loading="lazy">
+      <li>{{ilu:ikona-notatnik|}}
         <h3>Konsultacja dietetyczna</h3>
-        <p>Rozmowa o&nbsp;nawykach żywieniowych, stanie zdrowia i&nbsp;posiadanych wynikach badań. Przed zapisem ustal:</p>
-        <ul><li>czy konsultacja obejmuje pomiar składu ciała</li><li>czy w&nbsp;cenie jest jadłospis i&nbsp;na jaki okres</li><li>jaką formę mają zalecenia oraz czy przewidziano dalszy kontakt</li></ul>
-        <p>Jeśli konsultacja dotyczy dziecka, podaj jego wiek i&nbsp;cel wizyty. Rejestracja potwierdzi możliwość zapisu oraz właściwy zakres konsultacji.</p>
+        <p>Rozmowa o nawykach żywieniowych, stanie zdrowia i posiadanych wynikach badań. Przed zapisem ustal:</p>
+        <ul><li>czy konsultacja obejmuje pomiar składu ciała</li><li>czy w cenie jest jadłospis i na jaki okres</li><li>jaką formę mają zalecenia oraz czy przewidziano dalszy kontakt</li></ul>
+        <p>Jeśli konsultacja dotyczy dziecka, podaj jego wiek i cel wizyty. Rejestracja potwierdzi możliwość zapisu oraz właściwy zakres konsultacji.</p>
       </li>
-      <li><img class="ilu" src="/assets/img/ilu/ikona-jadlospis.webp" alt="" width="256" height="256" loading="lazy">
+      <li>{{ilu:ikona-jadlospis|}}
         <h3>14-dniowy jadłospis</h3>
-        <p>Jadłospis powinien uwzględniać potrzeby zdrowotne, preferencje i&nbsp;rytm dnia. Przed zamówieniem zapytaj, jakie informacje i&nbsp;zalecenia trzeba przekazać.</p>
-        <p>Potwierdź termin przygotowania, cenę i&nbsp;możliwość omówienia jadłospisu. Jeśli dopiero ustalasz potrzeby, zapytaj, czy warto zacząć od konsultacji.</p>
+        <p>Jadłospis powinien uwzględniać potrzeby zdrowotne, preferencje i rytm dnia. Przed zamówieniem zapytaj, jakie informacje i zalecenia trzeba przekazać.</p>
+        <p>Potwierdź termin przygotowania, cenę i możliwość omówienia jadłospisu. Jeśli dopiero ustalasz potrzeby, zapytaj, czy warto zacząć od konsultacji.</p>
       </li>
     </ul>
   </div>
 </section>
 
-<section class="home-section"><div class="wrap insoles-prepare"><div><h2>Pierwsza konsultacja: od czego zacząć?</h2><p>Opowiedz o&nbsp;tym, czego potrzebujesz: uporządkowania posiłków, wsparcia przy zalecanej diecie, żywienia przy aktywności fizycznej albo edukacji żywieniowej dziecka. Wspólnie omówicie cel oraz rozwiązania dopasowane do codziennych możliwości.</p><p>Przygotuj przykładowy dzień jedzenia i&nbsp;picia, godziny pracy lub nauki, informacje o&nbsp;treningach, preferencjach oraz produktach, których nie tolerujesz.</p></div><div><h2>Co zabrać i&nbsp;o co zapytać?</h2><p>Weź posiadane wyniki badań, zalecenia od lekarza i&nbsp;listę przyjmowanych leków oraz suplementów. Nie wykonuj dodatkowych badań wyłącznie na podstawie opisu strony — ich potrzebę omów ze specjalistą.</p><p>Przed pomiarem składu ciała zapytaj rejestrację o&nbsp;sposób przygotowania. Przy zapisie potwierdź zakres wybranej usługi, cenę i&nbsp;to, czy obejmuje jadłospis oraz dalszy kontakt.</p></div></div></section>
-<section class="home-section home-section--soft"><div class="wrap"><div class="home-heading"><div><h2>Konsultacja czy sam jadłospis?</h2></div><p>Jeśli dopiero ustalasz potrzeby, konsultacja daje przestrzeń na wywiad i&nbsp;omówienie zaleceń. Przy zamawianiu jadłospisu warto wcześniej potwierdzić, jakie informacje są potrzebne do jego przygotowania.</p></div><div class="home-actions"><a class="btn btn--primary" href="/kontakt/#formularz">Zapytaj o&nbsp;zakres konsultacji</a><a class="home-text-link" href="mailto:doktor@spondylus.pl">Napisz do rejestracji</a></div></div></section>
+<section class="section">
+  <div class="wrap zao-refund">
+    <div>
+      <h2>Pierwsza konsultacja: od czego zacząć?</h2>
+      <p>Opowiedz o tym, czego potrzebujesz: uporządkowania posiłków, wsparcia przy zalecanej diecie, żywienia przy aktywności fizycznej albo edukacji żywieniowej dziecka. Wspólnie omówicie cel oraz rozwiązania dopasowane do codziennych możliwości.</p>
+      <p>Przygotuj przykładowy dzień jedzenia i picia, godziny pracy lub nauki, informacje o treningach, preferencjach oraz produktach, których nie tolerujesz.</p>
+    </div>
+    <div>
+      <h2>Co zabrać i o co zapytać?</h2>
+      <p>Weź posiadane wyniki badań, zalecenia od lekarza i listę przyjmowanych leków oraz suplementów. Nie wykonuj dodatkowych badań wyłącznie na podstawie opisu strony — ich potrzebę omów ze specjalistą.</p>
+      <p>Przed pomiarem składu ciała zapytaj rejestrację o sposób przygotowania. Przy zapisie potwierdź zakres wybranej usługi, cenę i to, czy obejmuje jadłospis oraz dalszy kontakt.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="wrap zao-refund">
+    <div>
+      <h2>Konsultacja czy sam jadłospis?</h2>
+    </div>
+    <div>
+      <p>Jeśli dopiero ustalasz potrzeby, konsultacja daje przestrzeń na wywiad i omówienie zaleceń. Przy zamawianiu jadłospisu warto wcześniej potwierdzić, jakie informacje są potrzebne do jego przygotowania.</p>
+      <div class="page-hero__cta"><a class="btn btn--primary" href="kontakt.html#formularz">Zapytaj o zakres konsultacji</a><a class="btn btn--ghost" href="mailto:doktor@spondylus.pl">{{icon:mail}}Napisz do rejestracji</a></div>
+    </div>
+  </div>
+</section>
+
 <section style="padding-bottom:0">
   <div class="wrap">
     <div class="cta-band">
-      <div><h2>Umów wizytę</h2><p>Rejestracja potwierdzi dostępność konsultacji dietetycznej w&nbsp;Szczecinie, jej zakres i&nbsp;termin.</p></div>
-      <div class="cta-band__actions"><a class="btn btn--light" href="tel:+48665035035"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>665 035 035</a><a class="btn btn--outline-light" href="/kontakt/#formularz">Napisz do rejestracji</a></div>
+      <div><h2>Umów wizytę</h2><p>Rejestracja potwierdzi dostępność konsultacji dietetycznej w Szczecinie, jej zakres i termin.</p></div>
+      <div class="cta-band__actions"><a class="btn btn--light" href="tel:+48665035035">{{icon:phone}}665 035 035</a><a class="btn btn--outline-light" href="kontakt.html#formularz">{{icon:mail}}Napisz do rejestracji</a></div>
     </div>
   </div>
 </section>

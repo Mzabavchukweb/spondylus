@@ -4,82 +4,27 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const ruchOgr = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Dwie zakładki katalogu; bez JS obie sekcje pozostają dostępne. */
-  $$('[data-offer-tabs]').forEach(root => {
-    const tabs = $$('[role="tab"]', root);
-    const activate = (tab, focus = false) => {
-      tabs.forEach(t => {
-        const active = t === tab;
-        t.setAttribute('aria-selected', String(active));
-        t.tabIndex = active ? 0 : -1;
-        const panel = document.getElementById(t.getAttribute('aria-controls'));
-        panel.hidden = !active;
-        panel.setAttribute('role', 'tabpanel');
-        panel.setAttribute('aria-labelledby', t.id);
-        panel.tabIndex = 0;
-      });
-      if (focus) tab.focus();
-    };
-    const fromHash = () => {
-      const target = location.hash.slice(1);
-      const tab = tabs.find(t => t.getAttribute('aria-controls') === target);
-      if (tab) activate(tab);
-    };
-    tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => activate(tab));
-      tab.addEventListener('keydown', e => {
-        const next = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i + tabs.length - 1) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
-        if (next !== null) { e.preventDefault(); activate(tabs[next], true); }
-      });
-    });
-    $('[role="tablist"]', root).hidden = false;
-    root.classList.add('is-enhanced');
-    activate(tabs[0]);
-    fromHash();
-    window.addEventListener('hashchange', fromHash);
-    document.addEventListener('click', e => {
-      const link = e.target.closest('a[href^="#"]');
-      if (!link) return;
-      const tab = tabs.find(t => '#' + t.getAttribute('aria-controls') === link.getAttribute('href'));
-      if (tab) activate(tab);
-    });
-  });
-
   /* Nagłówek: linia pod spodem po przewinięciu */
   const header = $('#header');
   const onScroll = () => header && header.classList.toggle('is-scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* Menu główne: przyciski ujawniają zwykłe listy linków. */
-  const menuButtons = $$('[data-menu]');
-  const closeMenus = () => menuButtons.forEach(b => {
-    b.setAttribute('aria-expanded', 'false');
-    document.getElementById(b.getAttribute('aria-controls')).hidden = true;
-  });
-  menuButtons.forEach(b => {
-    const panel = document.getElementById(b.getAttribute('aria-controls'));
-    b.addEventListener('click', () => {
-      const open = b.getAttribute('aria-expanded') !== 'true';
-      closeMenus(); b.setAttribute('aria-expanded', String(open)); panel.hidden = !open;
-    });
-    b.addEventListener('keydown', e => {
-      if (e.key === 'ArrowDown') { e.preventDefault(); closeMenus(); b.setAttribute('aria-expanded', 'true'); panel.hidden = false; $('a', panel).focus(); }
-    });
-  });
-  document.addEventListener('click', e => { if (!e.target.closest('.site-nav__group')) closeMenus(); });
-  document.addEventListener('focusin', e => { if (!e.target.closest('.site-nav__group')) closeMenus(); });
-  document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape') return;
-    const open = menuButtons.find(b => b.getAttribute('aria-expanded') === 'true');
-    if (open) { closeMenus(); open.focus(); }
-  });
+  /* Menu: rozwijane panele (Oferta medyczna, Wyroby medyczne, Dla pacjenta) */
+  const megaBtns = document.querySelectorAll('[data-mega]');
+  if (megaBtns.length) {
+    const zamknij = (oprocz) => megaBtns.forEach((b) => { if (b === oprocz) return; b.setAttribute('aria-expanded', 'false'); const p = document.getElementById(b.dataset.mega); if (p) p.classList.remove('is-open'); });
+    megaBtns.forEach((b) => b.addEventListener('click', () => {
+      const p = document.getElementById(b.dataset.mega); const o = !p.classList.contains('is-open');
+      zamknij(b); p.classList.toggle('is-open', o); b.setAttribute('aria-expanded', String(o));
+    }));
+    document.addEventListener('click', (e) => { if (!e.target.closest('.mega, [data-mega]')) zamknij(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zamknij(); });
+  }
 
   /* Menu mobilne */
   const drawer = $('#drawer');
   let drawerOd = null;
   const drawerSet = (o) => {
-    drawer.inert = !o;
-    $$('[data-drawer-open]').forEach(b => b.setAttribute('aria-expanded', String(o)));
     drawer.classList.toggle('is-open', o); drawer.setAttribute('aria-hidden', String(!o)); document.body.style.overflow = o ? 'hidden' : '';
     if (o) { drawerOd = document.activeElement; setTimeout(() => { const z = $('[data-drawer-close].burger', drawer) || $('a, button', drawer); z && z.focus(); }, 50); }
     else if (drawerOd) { drawerOd.focus(); drawerOd = null; }
@@ -88,16 +33,13 @@
   $$('[data-drawer-close]').forEach(b => b.addEventListener('click', () => drawerSet(false)));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) drawerSet(false); });
 
-  drawer.addEventListener('click', e => { if (e.target.closest('a[href], [data-a11y-open]')) drawerSet(false); });
-  matchMedia('(min-width: 1181px)').addEventListener('change', e => { if (e.matches && drawer.classList.contains('is-open')) drawerSet(false); });
-
   /* WCAG 2.1.2 / 2.4.3: Tab nie wychodzi z otwartego okna modalnego (menu na telefonie, rejestracja) */
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Tab') return;
     const okno = [...document.querySelectorAll('.drawer.is-open [role="dialog"], .booking.is-open [role="dialog"]')].pop();
     if (!okno) return;
-    const el = [...okno.querySelectorAll('a[href], summary, button:not([disabled]), iframe, input, select, textarea, [tabindex]:not([tabindex="-1"])')]
-      .filter(x => x.getClientRects().length && !x.closest('[hidden], [inert]'));
+    const el = [...okno.querySelectorAll('a[href], button:not([disabled]), iframe, input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+      .filter(x => x.offsetParent !== null && !x.closest('[hidden]'));
     if (!el.length) return;
     const [pierwszy, ostatni] = [el[0], el[el.length - 1]];
     if (e.shiftKey && document.activeElement === pierwszy) { e.preventDefault(); ostatni.focus(); }
@@ -105,77 +47,43 @@
     else if (!okno.contains(document.activeElement)) { e.preventDefault(); pierwszy.focus(); }
   });
 
-  /* Dawny wybór miasta nie wpływa już na placówki, zespół ani rejestrację. */
-  try { sessionStorage.removeItem('spondylus-city'); } catch (_) {}
-
-  /* Sześć podanych widgetów i bezpośrednie kalendarze osób. */
-  const bookingConfig = JSON.parse($('#booking-data').textContent);
-  const venues = bookingConfig.venues;
+  /* Rejestracja online: prawdziwe kalendarze ProAssist dla każdej placówki */
+  const PLACOWKI = {
+    'szczecin-jp': { nazwa: 'Szczecin, al. Jana Pawła II 36', wew: 'wew. 1', url: 'https://system.proassist.pl/widget/venue/view/ps-c618-rtj24/ps-v1212-y3d5s' },
+    'szczecin-ul': { nazwa: 'Szczecin Pogodno, ul. Unii Lubelskiej 2B', wew: 'wew. 2', url: 'https://system.proassist.pl/widget/venue/view/ps-c618-rtj24/ps-v2043-5gi56' },
+    'koszalin-spec': { nazwa: 'Koszalin, ul. Jana Pawła II 21, specjaliści', wew: 'wew. 4', url: 'https://system.proassist.pl/widget/venue/view/ps-c618-rtj24/ps-v1322-4ojyp' },
+    'koszalin-uslugi': { nazwa: 'Koszalin, ul. Jana Pawła II 21, usługi', wew: 'wew. 4', url: 'https://system.proassist.pl/widget/services/venue/view/ps-c618-rtj24/ps-v1322-4ojyp/' },
+  };
   const booking = $('#booking');
   if (booking) {
-    let previousFocus, selectedVenue;
-    const frame = $('[data-widget]', booking);
-    const title = $('#booking-title');
-    const step = n => {
+    const krok = (n) => {
       $$('[data-step]', booking).forEach(s => { s.hidden = s.dataset.step !== String(n); });
       $$('.booking__steps i', booking).forEach((i, k) => i.classList.toggle('is-done', k < n));
-      booking.classList.toggle('has-widget', n === 3);
-      if (n !== 3) frame.removeAttribute('src');
-      title.textContent = n === 1 ? 'Wybierz placówkę' : n === 2 ? 'Jak chcesz umówić wizytę?' : 'Wybierz termin wizyty';
-      title.focus();
     };
-    const chooseVenue = key => {
-      selectedVenue = key;
-      $('[data-selected-place]', booking).textContent = venues[key].name;
-      step(2);
-    };
-    const showWidget = (url, label, venueKeys, person = false) => {
-      $('[data-place-name]', booking).textContent = label;
-      const details = venueKeys.map(key => venues[key].name).join(' / ');
-      $('[data-widget-context]', booking).textContent = person ? details : 'Wybierz usługę lub osobę, a następnie wolny termin.';
-      const tel = $('[data-place-tel]', booking);
-      tel.textContent = `665 035 035${venueKeys.length === 1 ? `, wew. ${venues[venueKeys[0]].extension}` : ''}`;
-      $('[data-widget-link]', booking).href = url;
-      $('[data-back="2"]', booking).hidden = person;
-      frame.title = `Rejestracja ProAssist: ${label}`;
-      frame.src = url;
-      step(3);
-    };
-    const chooseMode = mode => showWidget(venues[selectedVenue][mode], `${venues[selectedVenue].name} · ${mode === 'services' ? 'usługi' : 'specjaliści'}`, [selectedVenue]);
-    const open = trigger => {
-      previousFocus = drawer.classList.contains('is-open') ? drawerOd : document.activeElement;
+    let poprzedni;
+    const otworz = (miejsce) => {
+      poprzedni = document.activeElement;
       drawerSet(false);
-      booking.inert = false;
       booking.classList.add('is-open'); booking.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
-      let key = trigger.dataset.book, mode = trigger.dataset.bookMode;
-      if (key === 'koszalin-spec' || key === 'koszalin-uslugi') { mode = key === 'koszalin-spec' ? 'specialists' : 'services'; key = 'koszalin'; }
-      const person = bookingConfig.people[trigger.dataset.person];
-      if (person) { selectedVenue = null; showWidget(person.url, person.name, person.venues, true); }
-      else if (venues[key]) { chooseVenue(key); if (['services', 'specialists'].includes(mode)) chooseMode(mode); }
-      else { selectedVenue = null; step(1); }
+      if (miejsce && (PLACOWKI[miejsce] || miejsce === 'koszalin')) wybierz(miejsce); else krok(1);
+      setTimeout(() => $('.booking__close', booking).focus(), 50);
     };
-    const close = () => {
-      frame.removeAttribute('src'); booking.classList.remove('is-open'); booking.setAttribute('aria-hidden', 'true'); booking.inert = true;
-      document.body.style.overflow = ''; if (previousFocus?.isConnected) previousFocus.focus();
+    const zamknij = () => { booking.classList.remove('is-open'); booking.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; poprzedni && poprzedni.focus(); };
+    const wybierz = (id) => {
+      if (id === 'koszalin') return krok(2);
+      const p = PLACOWKI[id];
+      $('[data-place-name]', booking).innerHTML = `<b>${p.nazwa}</b>. Wybierz specjalistę lub usługę i wolny termin.`;
+      const f = $('[data-widget]', booking); if (f.src !== p.url) f.src = p.url;
+      const tel = $('[data-place-tel]', booking); tel.textContent = `665 035 035, ${p.wew}`;
+      krok(3);
     };
-    document.addEventListener('click', e => {
-      const trigger = e.target.closest('[data-book], [data-person]');
-      if (trigger) { e.preventDefault(); open(trigger); return; }
-      if (e.target.closest('[data-book-close]')) close();
-      const place = e.target.closest('[data-place]'); if (place) chooseVenue(place.dataset.place);
-      const mode = e.target.closest('[data-mode]'); if (mode) chooseMode(mode.dataset.mode);
-      const back = e.target.closest('[data-back]'); if (back) step(Number(back.dataset.back));
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-book]'); if (b) { e.preventDefault(); otworz(b.dataset.book); }
+      if (e.target.closest('[data-book-close]')) zamknij();
+      const pl = e.target.closest('[data-place]'); if (pl) wybierz(pl.dataset.place);
+      const back = e.target.closest('[data-back]'); if (back) krok(Number(back.dataset.back));
     });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && booking.classList.contains('is-open')) close(); });
-  }
-
-  /* Cennik zachowuje komplet tabel również bez JavaScriptu. */
-  const priceSelect = $('#price-venue');
-  if (priceSelect) {
-    $('[data-price-selector]').hidden = false;
-    const showPrices = () => $$('[data-price-panel]').forEach(panel => { panel.hidden = panel.dataset.pricePanel !== priceSelect.value; });
-    priceSelect.addEventListener('change', showPrices);
-    showPrices();
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && booking.classList.contains('is-open')) zamknij(); });
   }
 
   /* Kręgi w hero: po wejściu na stronę przesunięte warstwy układają się w jedną oś */
@@ -246,7 +154,7 @@
       const j = await r.json();
       if (!r.ok || !j.ok) throw new Error(j.blad || 'błąd');
       f.classList.add('is-sent'); f.reset();
-      window.SpondylusConsent?.track('generate_lead', { form: 'kontakt' });
+      gtag && gtag('event', 'generate_lead', { form: 'kontakt' });
     } catch (err) {
       blad.textContent = 'Nie udało się wysłać wiadomości. Zadzwoń: 665 035 035 albo napisz na doktor@spondylus.pl.';
       blad.hidden = false;
@@ -266,6 +174,7 @@
     html.classList.remove('a11y-txt-1', 'a11y-txt-2');
     if (st.size) html.classList.add('a11y-txt-' + st.size);
     ['contrast', 'links', 'spacing', 'font', 'still', 'cursor'].forEach(k => html.classList.toggle('a11y-' + k, !!st[k]));
+    if (st.font && !$('#atkinson')) { const l = document.createElement('link'); l.id = 'atkinson'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap'; document.head.appendChild(l); }
     $$('[data-a11y-size]').forEach(b => b.setAttribute('aria-pressed', String(String(st.size || 0) === b.dataset.a11ySize)));
     $$('[data-a11y]').forEach(b => b.setAttribute('aria-pressed', String(!!st[b.dataset.a11y])));
   };
@@ -345,5 +254,21 @@
     ustawStatus(); setInterval(ustawStatus, 60000);
   }
 
-  /* Privacy controls and vendor loading are isolated in consent.js (Basic Consent Mode). */
+  /* Zgoda na cookies (Consent Mode v2): pomiar i reklamy dopiero po zgodzie */
+  const baner = $('#cookies');
+  if (baner) {
+    const ZGODA = { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' };
+    const BRAK = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' };
+    let zapisana = null; try { zapisana = localStorage.getItem('spondylus-cookies'); } catch (e) {}
+    const pokazBaner = (o) => { baner.hidden = !o; };
+    const zapisz = (tak) => {
+      try { localStorage.setItem('spondylus-cookies', tak ? 'tak' : 'nie'); } catch (e) {}
+      window.gtag && gtag('consent', 'update', tak ? ZGODA : BRAK);
+      pokazBaner(false);
+    };
+    if (!zapisana) pokazBaner(true);
+    $('[data-cookies-tak]', baner).addEventListener('click', () => zapisz(true));
+    $('[data-cookies-nie]', baner).addEventListener('click', () => zapisz(false));
+    $$('[data-cookies-open]').forEach(b => b.addEventListener('click', () => pokazBaner(true)));
+  }
 })();

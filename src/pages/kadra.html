@@ -3,12 +3,12 @@
 <!-- nav: kadra -->
 <!-- okruszki: Nasza kadra -->
 
-<section class="page-hero">
-  
+<section class="page-hero" data-why>
+  {{why:1|Pełna lista zespołu w jednym miejscu|Nie ma strony z listą kadry. Nazwiska są tylko w rozwijanym menu, a pozycje „Fizjoterapeuci”, „Lekarze” prowadzą na stronę główną.|Strona zespołu ze zdjęciami, specjalizacjami, placówkami i filtrem: fizjoterapia, lekarze, uroda.|Pacjent porównuje specjalistów i wybiera osobę oraz placówkę, zamiast dzwonić z pytaniem „kto się tym zajmuje”.}}
   <div class="wrap">
-    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page">Nasza kadra</span></nav>
+    <nav class="crumbs" aria-label="Okruszki"><a href="index.html">Strona główna</a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page">Nasza kadra</span></nav>
     <h1 class="reveal" style="max-width:16ch">Specjaliści, którzy pracują razem</h1>
-    <p class="page-hero__lead reveal">Fizjoterapeuci i&nbsp;lekarze: ortopeda, neurolog i&nbsp;neurochirurg. Przy trudniejszych przypadkach konsultują pacjenta wspólnie.</p>
+    <p class="page-hero__lead reveal">Fizjoterapeuci i lekarze: ortopeda, neurolog i neurochirurg. Przy trudniejszych przypadkach konsultują pacjenta wspólnie.</p>
   </div>
 </section>
 
@@ -18,154 +18,171 @@
       <button class="chip" type="button" aria-pressed="true" data-filter="wszyscy">Wszyscy</button>
       <button class="chip" type="button" aria-pressed="false" data-filter="fizjo">Fizjoterapia</button>
       <button class="chip" type="button" aria-pressed="false" data-filter="lekarz">Lekarze</button>
-      <button class="chip" type="button" aria-pressed="false" data-filter="uroda">Uroda i&nbsp;pielęgnacja</button>
+      <button class="chip" type="button" aria-pressed="false" data-filter="uroda">Uroda i pielęgnacja</button>
     </div>
     <h2 class="sr-only">Lista specjalistów</h2>
     <div class="team-grid spec-grid">
       <article class="spec" data-group="fizjo">
-        <a class="spec__foto" href="/dominika-izykowicz/" tabindex="-1" aria-hidden="true"><img class="portrait-natural" src="/assets/img/portrety/dominika-izykowicz.webp" alt="" loading="lazy" width="800" height="800"></a>
+        <a class="spec__foto" href="dominika-izykowicz.html" tabindex="-1" aria-hidden="true">{{portret:dominika-izykowicz}}</a>
         <div class="spec__body">
           <p class="spec__rola">Fizjoterapeutka</p>
-          <h3 class="spec__imie"><a href="/dominika-izykowicz/">Dominika Iżykowicz</a></h3>
-          <p class="spec__opis">Fizjoterapia aparatu ruchu, diagnostyka aparatu żucia, terapia stawu skroniowo-żuchwowego oraz masaż liftingujący twarzy z&nbsp;modelowaniem.</p>
+          <h3 class="spec__imie"><a href="dominika-izykowicz.html">Dominika Iżykowicz</a></h3>
+          <p class="spec__opis">Fizjoterapia aparatu ruchu, diagnostyka aparatu żucia, terapia stawu skroniowo-żuchwowego oraz masaż liftingujący twarzy z modelowaniem.</p>
           <ul class="spec__tagi" aria-label="Obszary pracy"><li>Aparat ruchu</li><li>Staw skroniowo-żuchwowy</li><li>Masaż twarzy</li></ul>
-          <p class="spec__miejsce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Szczecin, al. Jana Pawła II 36</p>
-          <a class="btn btn--ghost btn--sm" href="https://system.proassist.pl/widget/specialist/view/specialist/ps-u10401-96k23?layout=extended&amp;embed=static" data-person="dominika-izykowicz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</a>
+          <p class="spec__miejsce">{{icon:pin}}Szczecin, al. Jana Pawła II 36</p>
+          <a class="btn btn--ghost btn--sm" href="https://system.proassist.pl/widget/specialist/view/specialist/ps-u10401-96k23?layout=extended&amp;embed=static" data-book="szczecin-jp">{{icon:calendar}}Umów wizytę</a>
         </div>
       </article>
-
-      <article class="spec" data-group="fizjo"><a class="spec__foto home-person__initials" href="/michal-pyrzowski/" tabindex="-1" aria-hidden="true">MP<span>Fizjoterapia</span></a><div class="spec__body"><p class="spec__rola">Fizjoterapeuta</p><h3 class="spec__imie"><a href="/michal-pyrzowski/">Michał Pyrzowski</a></h3><p class="spec__opis">Fizjoterapia pacjentów ortopedycznych, rehabilitacja po urazach i&nbsp;operacjach oraz praca z&nbsp;dziećmi z&nbsp;wadami postawy.</p><p class="spec__miejsce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Szczecin, centrum</p><button class="btn btn--ghost btn--sm" type="button" data-person="michal-pyrzowski">Umów wizytę</button></div></article>
-      <article class="spec" data-group="fizjo"><a class="spec__foto" href="/joanna-ligocka/" tabindex="-1" aria-hidden="true"><img class="portrait-natural" src="/assets/img/portrety/joanna-ligocka.webp" alt="" loading="lazy" width="200" height="200"></a><div class="spec__body"><p class="spec__rola">Fizjoterapeutka</p><h3 class="spec__imie"><a href="/joanna-ligocka/">Joanna Ligocka</a></h3><p class="spec__opis">Postawa i&nbsp;stopy, wkładki oraz obuwie ortopedyczne, rehabilitacja po urazach.</p><p class="spec__miejsce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Koszalin</p><a class="btn btn--ghost btn--sm" href="https://system.proassist.pl/widget/specialist/view/specialist/ps-u5949-sdkv4?layout=extended&amp;embed=static" data-person="joanna-ligocka">Umów wizytę</a></div></article>
       <article class="spec" data-group="fizjo">
-        <a class="spec__foto" href="/tomasz-gnus/" tabindex="-1" aria-hidden="true"><img class="is-szablon" src="/assets/img/portrety/tomasz-gnus.webp" alt="" loading="lazy" width="600" height="750"></a>
+        <a class="spec__foto spec__foto--brak" href="michal-pyrzowski.html" tabindex="-1" aria-hidden="true">{{ilu:kolo-rehabilitacja|}}</a>
         <div class="spec__body">
           <p class="spec__rola">Fizjoterapeuta</p>
-          <h3 class="spec__imie"><a href="/tomasz-gnus/">Tomasz Gnus</a></h3>
-          <p class="spec__opis">Ponad 20 lat pracy z&nbsp;pacjentami po operacjach, urazach i&nbsp;z bólem kręgosłupa.</p>
-          <ul class="spec__tagi" aria-label="Pomaga przy"><li>Po operacjach</li><li>Urazy i&nbsp;kontuzje</li><li>Kręgosłup</li></ul>
-          <p class="spec__miejsce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Szczecin Pogodno</p>
-          <button class="btn btn--ghost btn--sm" type="button" data-person="tomasz-gnus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button>
+          <h3 class="spec__imie"><a href="michal-pyrzowski.html">Michał Pyrzowski</a></h3>
+          <p class="spec__opis">Fizjoterapia pacjentów ortopedycznych, rehabilitacja po urazach i operacjach oraz praca z dziećmi z wadami postawy.</p>
+          <p class="spec__miejsce">{{icon:pin}}Szczecin, centrum</p>
+          <button class="btn btn--ghost btn--sm" type="button" data-book="szczecin-jp">{{icon:calendar}}Umów wizytę</button>
         </div>
       </article>
       <article class="spec" data-group="fizjo">
-        <a class="spec__foto" href="/magdalena-salabon/" tabindex="-1" aria-hidden="true"><img class="is-szablon" src="/assets/img/portrety/magdalena-salabon.webp" alt="" loading="lazy" width="600" height="750"></a>
-        <div class="spec__body">
-          <p class="spec__rola">Fizjoterapeutka dzieci i&nbsp;młodzieży</p>
-          <h3 class="spec__imie"><a href="/magdalena-salabon/">Magdalena Sałabon</a></h3>
-          <p class="spec__opis">Dzieci i&nbsp;młodzież z&nbsp;wadami postawy, wadami stóp i&nbsp;skrzywieniem kręgosłupa. Pomaga też przy obrzękach.</p>
-          <ul class="spec__tagi" aria-label="Pomaga przy"><li>Wady postawy</li><li>Skrzywienie kręgosłupa</li><li>Obrzęki</li></ul>
-          <p class="spec__miejsce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Szczecin, al. Jana Pawła II 36</p>
-          <button class="btn btn--ghost btn--sm" type="button" data-person="magdalena-salabon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button>
-        </div>
-      </article>
-      <article class="spec" data-group="fizjo">
-        <a class="spec__foto" href="/gabriela-majorczyk/" tabindex="-1" aria-hidden="true"><img class="is-szablon" src="/assets/img/portrety/gabriela-majorczyk.webp" alt="" loading="lazy" width="600" height="750"></a>
+        <a class="spec__foto" href="joanna-ligocka.html" tabindex="-1" aria-hidden="true">{{portret:joanna-ligocka}}</a>
         <div class="spec__body">
           <p class="spec__rola">Fizjoterapeutka</p>
-          <h3 class="spec__imie"><a href="/gabriela-majorczyk/">Gabriela Majorczyk</a></h3>
-          <p class="spec__opis">Bóle kręgosłupa, zawroty głowy i&nbsp;napięcia w&nbsp;ciele. Dorośli i&nbsp;dzieci od 8 lat.</p>
+          <h3 class="spec__imie"><a href="joanna-ligocka.html">Joanna Ligocka</a></h3>
+          <p class="spec__opis">Postawa i stopy, wkładki oraz obuwie ortopedyczne, rehabilitacja po urazach.</p>
+          <p class="spec__miejsce">{{icon:pin}}Koszalin</p>
+          <a class="btn btn--ghost btn--sm" href="https://system.proassist.pl/widget/specialist/view/specialist/ps-u5949-sdkv4?layout=extended&amp;embed=static" data-book="koszalin-spec">{{icon:calendar}}Umów wizytę</a>
+        </div>
+      </article>
+      <article class="spec" data-group="fizjo">
+        <a class="spec__foto" href="tomasz-gnus.html" tabindex="-1" aria-hidden="true">{{portret:tomasz-gnus}}</a>
+        <div class="spec__body">
+          <p class="spec__rola">Fizjoterapeuta</p>
+          <h3 class="spec__imie"><a href="tomasz-gnus.html">Tomasz Gnus</a></h3>
+          <p class="spec__opis">Ponad 20 lat pracy z pacjentami po operacjach, urazach i z bólem kręgosłupa.</p>
+          <ul class="spec__tagi" aria-label="Pomaga przy"><li>Po operacjach</li><li>Urazy i kontuzje</li><li>Kręgosłup</li></ul>
+          <p class="spec__miejsce">{{icon:pin}}Szczecin Pogodno</p>
+          <button class="btn btn--ghost btn--sm" type="button" data-book="szczecin-ul">{{icon:calendar}}Umów wizytę</button>
+        </div>
+      </article>
+      <article class="spec" data-group="fizjo">
+        <a class="spec__foto" href="magdalena-salabon.html" tabindex="-1" aria-hidden="true">{{portret:magdalena-salabon}}</a>
+        <div class="spec__body">
+          <p class="spec__rola">Fizjoterapeutka dzieci i młodzieży</p>
+          <h3 class="spec__imie"><a href="magdalena-salabon.html">Magdalena Sałabon</a></h3>
+          <p class="spec__opis">Dzieci i młodzież z wadami postawy, wadami stóp i skrzywieniem kręgosłupa. Pomaga też przy obrzękach.</p>
+          <ul class="spec__tagi" aria-label="Pomaga przy"><li>Wady postawy</li><li>Skrzywienie kręgosłupa</li><li>Obrzęki</li></ul>
+          <p class="spec__miejsce">{{icon:pin}}Szczecin, al. Jana Pawła II 36</p>
+          <button class="btn btn--ghost btn--sm" type="button" data-book="szczecin-jp">{{icon:calendar}}Umów wizytę</button>
+        </div>
+      </article>
+      <article class="spec" data-group="fizjo">
+        <a class="spec__foto" href="gabriela-majorczyk.html" tabindex="-1" aria-hidden="true">{{portret:gabriela-majorczyk}}</a>
+        <div class="spec__body">
+          <p class="spec__rola">Fizjoterapeutka</p>
+          <h3 class="spec__imie"><a href="gabriela-majorczyk.html">Gabriela Majorczyk</a></h3>
+          <p class="spec__opis">Bóle kręgosłupa, zawroty głowy i napięcia w ciele. Dorośli i dzieci od 8 lat.</p>
           <ul class="spec__tagi" aria-label="Pomaga przy"><li>Kręgosłup</li><li>Zawroty głowy</li><li>Dyskopatia</li></ul>
-          <p class="spec__miejsce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Szczecin, al. Jana Pawła II 36</p>
-          <button class="btn btn--ghost btn--sm" type="button" data-person="gabriela-majorczyk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button>
+          <p class="spec__miejsce">{{icon:pin}}Szczecin, al. Jana Pawła II 36</p>
+          <button class="btn btn--ghost btn--sm" type="button" data-book="szczecin-jp">{{icon:calendar}}Umów wizytę</button>
         </div>
       </article>
       <article class="spec" data-group="fizjo">
-        <a class="spec__foto" href="/tomasz-zdeb-fizjoterapeuta/" tabindex="-1" aria-hidden="true"><img class="is-szablon" src="/assets/img/portrety/tomasz-zdeb.webp" alt="" loading="lazy" width="600" height="750"></a>
+        <a class="spec__foto" href="tomasz-zdeb-fizjoterapeuta.html" tabindex="-1" aria-hidden="true">{{portret:tomasz-zdeb}}</a>
         <div class="spec__body">
           <p class="spec__rola">Fizjoterapeuta</p>
-          <h3 class="spec__imie"><a href="/tomasz-zdeb-fizjoterapeuta/">Tomasz Zdeb</a></h3>
-          <p class="spec__opis">Powrót do sprawności po operacjach i&nbsp;urazach oraz przy problemach neurologicznych.</p>
+          <h3 class="spec__imie"><a href="tomasz-zdeb-fizjoterapeuta.html">Tomasz Zdeb</a></h3>
+          <p class="spec__opis">Powrót do sprawności po operacjach i urazach oraz przy problemach neurologicznych.</p>
           <ul class="spec__tagi" aria-label="Pomaga przy"><li>Po operacjach</li><li>Urazy stawów</li><li>Kręgosłup</li></ul>
-          <p class="spec__miejsce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Szczecin Pogodno</p>
-          <button class="btn btn--ghost btn--sm" type="button" data-person="tomasz-zdeb-fizjoterapeuta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button>
+          <p class="spec__miejsce">{{icon:pin}}Szczecin Pogodno</p>
+          <button class="btn btn--ghost btn--sm" type="button" data-book="szczecin-ul">{{icon:calendar}}Umów wizytę</button>
         </div>
       </article>
       <article class="spec" data-group="fizjo">
-        <a class="spec__foto spec__foto--brak" href="/rafal-perkowski/" tabindex="-1" aria-hidden="true"><img class="ilu" src="/assets/img/ilu/kolo-rehabilitacja.webp" alt="" width="256" height="256" loading="lazy"></a>
+        <a class="spec__foto spec__foto--brak" href="rafal-perkowski.html" tabindex="-1" aria-hidden="true">{{ilu:kolo-rehabilitacja|}}</a>
         <div class="spec__body">
           <p class="spec__rola">Fizjoterapeuta</p>
-          <h3 class="spec__imie"><a href="/rafal-perkowski/">Rafał Perkowski</a></h3>
-          <p class="spec__opis">Terapia połączona z&nbsp;ćwiczeniami. Kursy PNF, terapii manualnej, tapingu i&nbsp;treningu medycznego kolana.</p>
+          <h3 class="spec__imie"><a href="rafal-perkowski.html">Rafał Perkowski</a></h3>
+          <p class="spec__opis">Terapia połączona z ćwiczeniami. Kursy PNF, terapii manualnej, tapingu i treningu medycznego kolana.</p>
           <ul class="spec__tagi" aria-label="Pomaga przy"><li>Terapia manualna</li><li>Kolano</li><li>Ćwiczenia</li></ul>
-          <p class="spec__miejsce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Koszalin</p>
-          <button class="btn btn--ghost btn--sm" type="button" data-person="rafal-perkowski"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button>
+          <p class="spec__miejsce">{{icon:pin}}Koszalin</p>
+          <button class="btn btn--ghost btn--sm" type="button" data-book="koszalin-spec">{{icon:calendar}}Umów wizytę</button>
         </div>
       </article>
       <article class="spec" data-group="lekarz">
-        <a class="spec__foto" href="/adam-kaminski/" tabindex="-1" aria-hidden="true"><img class="is-szablon" src="/assets/img/portrety/adam-kaminski.webp" alt="" loading="lazy" width="600" height="750"></a>
+        <a class="spec__foto" href="adam-kaminski.html" tabindex="-1" aria-hidden="true">{{portret:adam-kaminski}}</a>
         <div class="spec__body">
           <p class="spec__rola">Ortopeda, dr hab. n. med.</p>
-          <h3 class="spec__imie"><a href="/adam-kaminski/">Adam Kamiński</a></h3>
-          <p class="spec__opis">Konsultacje dla dorosłych i&nbsp;dzieci, szczególnie ortopedia dziecięca.</p>
+          <h3 class="spec__imie"><a href="adam-kaminski.html">Adam Kamiński</a></h3>
+          <p class="spec__opis">Konsultacje dla dorosłych i dzieci, szczególnie ortopedia dziecięca.</p>
           <ul class="spec__tagi" aria-label="Pomaga przy"><li>Ortopedia dziecięca</li><li>Wady postawy</li><li>Urazy</li></ul>
-          <p class="spec__miejsce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Szczecin Pogodno</p>
-          <button class="btn btn--ghost btn--sm" type="button" data-person="adam-kaminski"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button>
+          <p class="spec__miejsce">{{icon:pin}}Szczecin Pogodno</p>
+          <button class="btn btn--ghost btn--sm" type="button" data-book="szczecin-ul">{{icon:calendar}}Umów wizytę</button>
         </div>
       </article>
       <article class="spec" data-group="lekarz">
-        <a class="spec__foto spec__foto--brak" href="/dawid-pacek/" tabindex="-1" aria-hidden="true"><img class="ilu" src="/assets/img/ilu/kolo-lekarze.webp" alt="" width="256" height="256" loading="lazy"></a>
+        <a class="spec__foto spec__foto--brak" href="dawid-pacek.html" tabindex="-1" aria-hidden="true">{{ilu:kolo-lekarze|}}</a>
         <div class="spec__body">
           <p class="spec__rola">Ortopeda, dr n. med.</p>
-          <h3 class="spec__imie"><a href="/dawid-pacek/">Dawid Pacek</a></h3>
-          <p class="spec__opis">Konsultacje ortopedyczne dla dorosłych: schorzenia stawów, następstwa urazów, stopa i&nbsp;staw skokowy.</p>
-          <ul class="spec__tagi" aria-label="Pomaga przy"><li>Stawy</li><li>Urazy</li><li>Stopa i&nbsp;staw skokowy</li></ul>
-          <p class="spec__miejsce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Szczecin Pogodno</p>
-          <button class="btn btn--ghost btn--sm" type="button" data-person="dawid-pacek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button>
+          <h3 class="spec__imie"><a href="dawid-pacek.html">Dawid Pacek</a></h3>
+          <p class="spec__opis">Konsultacje ortopedyczne dla dorosłych: schorzenia stawów, następstwa urazów, stopa i staw skokowy.</p>
+          <ul class="spec__tagi" aria-label="Pomaga przy"><li>Stawy</li><li>Urazy</li><li>Stopa i staw skokowy</li></ul>
+          <p class="spec__miejsce">{{icon:pin}}Szczecin Pogodno</p>
+          <button class="btn btn--ghost btn--sm" type="button" data-book="szczecin-ul">{{icon:calendar}}Umów wizytę</button>
         </div>
       </article>
       <article class="spec" data-group="lekarz">
-        <a class="spec__foto spec__foto--brak" href="/rafal-przybylski/" tabindex="-1" aria-hidden="true"><img class="ilu" src="/assets/img/ilu/kolo-lekarze.webp" alt="" width="256" height="256" loading="lazy"></a>
+        <a class="spec__foto spec__foto--brak" href="rafal-przybylski.html" tabindex="-1" aria-hidden="true">{{ilu:kolo-lekarze|}}</a>
         <div class="spec__body">
           <p class="spec__rola">Ortopeda, dr n. med.</p>
-          <h3 class="spec__imie"><a href="/rafal-przybylski/">Rafał Przybylski</a></h3>
-          <p class="spec__opis">Diagnostyka i&nbsp;leczenie schorzeń narządu ruchu, doświadczenie w&nbsp;chirurgii biodra i&nbsp;kolana.</p>
+          <h3 class="spec__imie"><a href="rafal-przybylski.html">Rafał Przybylski</a></h3>
+          <p class="spec__opis">Diagnostyka i leczenie schorzeń narządu ruchu, doświadczenie w chirurgii biodra i kolana.</p>
           <ul class="spec__tagi" aria-label="Pomaga przy"><li>Biodro</li><li>Kolano</li><li>Narząd ruchu</li></ul>
-          <p class="spec__miejsce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Szczecin Pogodno</p>
-          <button class="btn btn--ghost btn--sm" type="button" data-person="rafal-przybylski"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button>
+          <p class="spec__miejsce">{{icon:pin}}Szczecin Pogodno</p>
+          <button class="btn btn--ghost btn--sm" type="button" data-book="szczecin-ul">{{icon:calendar}}Umów wizytę</button>
         </div>
       </article>
       <article class="spec" data-group="lekarz">
-        <a class="spec__foto" href="/tomasz-dudzik/" tabindex="-1" aria-hidden="true"><img class="is-szablon" src="/assets/img/portrety/tomasz-dudzik.webp" alt="" loading="lazy" width="600" height="750"></a>
+        <a class="spec__foto" href="tomasz-dudzik.html" tabindex="-1" aria-hidden="true">{{portret:tomasz-dudzik}}</a>
         <div class="spec__body">
           <p class="spec__rola">Neurolog, dr n. med.</p>
-          <h3 class="spec__imie"><a href="/tomasz-dudzik/">Tomasz Dudzik</a></h3>
-          <p class="spec__opis">Dorośli z&nbsp;bólami i&nbsp;zawrotami głowy, drętwieniem rąk lub nóg, zaburzeniami równowagi.</p>
+          <h3 class="spec__imie"><a href="tomasz-dudzik.html">Tomasz Dudzik</a></h3>
+          <p class="spec__opis">Dorośli z bólami i zawrotami głowy, drętwieniem rąk lub nóg, zaburzeniami równowagi.</p>
           <ul class="spec__tagi" aria-label="Pomaga przy"><li>Bóle głowy</li><li>Drętwienie</li><li>Zawroty głowy</li></ul>
-          <p class="spec__miejsce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Szczecin Pogodno</p>
-          <button class="btn btn--ghost btn--sm" type="button" data-person="tomasz-dudzik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button>
+          <p class="spec__miejsce">{{icon:pin}}Szczecin Pogodno</p>
+          <button class="btn btn--ghost btn--sm" type="button" data-book="szczecin-ul">{{icon:calendar}}Umów wizytę</button>
         </div>
       </article>
       <article class="spec" data-group="lekarz">
-        <a class="spec__foto" href="/piotr-salapa/" tabindex="-1" aria-hidden="true"><img class="is-szablon" src="/assets/img/portrety/piotr-salapa.webp" alt="" loading="lazy" width="600" height="750"></a>
+        <a class="spec__foto" href="piotr-salapa.html" tabindex="-1" aria-hidden="true">{{portret:piotr-salapa}}</a>
         <div class="spec__body">
           <p class="spec__rola">Neurochirurg, dr n. med.</p>
-          <h3 class="spec__imie"><a href="/piotr-salapa/">Piotr Sałapa</a></h3>
-          <p class="spec__opis">Choroby i&nbsp;urazy kręgosłupa. Omawia wyniki rezonansu, tomografii i&nbsp;RTG.</p>
+          <h3 class="spec__imie"><a href="piotr-salapa.html">Piotr Sałapa</a></h3>
+          <p class="spec__opis">Choroby i urazy kręgosłupa. Omawia wyniki rezonansu, tomografii i RTG.</p>
           <ul class="spec__tagi" aria-label="Pomaga przy"><li>Kręgosłup</li><li>Rwa kulszowa</li><li>Drętwienie</li></ul>
-          <p class="spec__miejsce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Szczecin Pogodno</p>
-          <button class="btn btn--ghost btn--sm" type="button" data-person="piotr-salapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button>
+          <p class="spec__miejsce">{{icon:pin}}Szczecin Pogodno</p>
+          <button class="btn btn--ghost btn--sm" type="button" data-book="szczecin-ul">{{icon:calendar}}Umów wizytę</button>
         </div>
       </article>
       <article class="spec" data-group="uroda">
-        <a class="spec__foto" href="/marika-wachowiak-podolog/" tabindex="-1" aria-hidden="true"><img src="/assets/img/kadra/marika-wachowiak-podolog.webp" alt="" loading="lazy" width="600" height="600"></a>
+        <a class="spec__foto" href="marika-wachowiak-podolog.html" tabindex="-1" aria-hidden="true"><img src="assets/img/kadra/marika-wachowiak-podolog.webp" alt="" loading="lazy" width="600" height="600"></a>
         <div class="spec__body">
           <p class="spec__rola">Podolog, kosmetolog</p>
-          <h3 class="spec__imie"><a href="/marika-wachowiak-podolog/">Marika Wachowiak</a></h3>
-          <p class="spec__opis">Pedicure medyczny, usuwanie modzeli i&nbsp;odcisków, korekcja wrastających paznokci klamrami ortonyksyjnymi.</p>
+          <h3 class="spec__imie"><a href="marika-wachowiak-podolog.html">Marika Wachowiak</a></h3>
+          <p class="spec__opis">Pedicure medyczny, usuwanie modzeli i odcisków, korekcja wrastających paznokci klamrami ortonyksyjnymi.</p>
           <ul class="spec__tagi" aria-label="Pomaga przy"><li>Wrastające paznokcie</li><li>Odciski</li><li>Pedicure medyczny</li></ul>
-          <p class="spec__miejsce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Szczecin Pogodno</p>
-          <button class="btn btn--ghost btn--sm" type="button" data-person="marika-wachowiak-podolog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button>
+          <p class="spec__miejsce">{{icon:pin}}Szczecin Pogodno</p>
+          <button class="btn btn--ghost btn--sm" type="button" data-book="szczecin-ul">{{icon:calendar}}Umów wizytę</button>
         </div>
       </article>
       <article class="spec" data-group="uroda">
-        <a class="spec__foto" href="/olga-veremiienko/" tabindex="-1" aria-hidden="true"><img class="is-szablon" src="/assets/img/portrety/olga-veremiienko.webp" alt="" loading="lazy" width="600" height="750"></a>
+        <a class="spec__foto" href="olga-veremiienko.html" tabindex="-1" aria-hidden="true">{{portret:olga-veremiienko}}</a>
         <div class="spec__body">
-          <p class="spec__rola">Stylistka paznokci i&nbsp;brwi</p>
-          <h3 class="spec__imie"><a href="/olga-veremiienko/">Olga Veremiienko</a></h3>
-          <p class="spec__opis">Manicure, pedicure i&nbsp;stylizacja brwi oraz rzęs w&nbsp;placówce w&nbsp;Koszalinie.</p>
-          <ul class="spec__tagi" aria-label="Pomaga przy"><li>Manicure</li><li>Pedicure</li><li>Brwi i&nbsp;rzęsy</li></ul>
-          <p class="spec__miejsce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Koszalin</p>
-          <a class="btn btn--ghost btn--sm" href="tel:+48665035035"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Zapytaj o&nbsp;termin</a>
+          <p class="spec__rola">Stylistka paznokci i brwi</p>
+          <h3 class="spec__imie"><a href="olga-veremiienko.html">Olga Veremiienko</a></h3>
+          <p class="spec__opis">Manicure, pedicure i stylizacja brwi oraz rzęs w placówce w Koszalinie.</p>
+          <ul class="spec__tagi" aria-label="Pomaga przy"><li>Manicure</li><li>Pedicure</li><li>Brwi i rzęsy</li></ul>
+          <p class="spec__miejsce">{{icon:pin}}Koszalin</p>
+          <a class="btn btn--ghost btn--sm" href="tel:+48665035035">{{icon:phone}}Zapytaj o termin</a>
         </div>
       </article>
     </div>
@@ -176,8 +193,8 @@
   <div class="wrap">
     <div class="cta-band">
       <div class="vert-deco" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div><h2>Nie wiesz, do kogo się zapisać?</h2><p>Zadzwoń na infolinię. Rejestracja dobierze specjalistę do Twojego problemu i&nbsp;najbliższy termin.</p></div>
-      <div class="cta-band__actions"><a class="btn btn--light" href="tel:+48665035035"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>665 035 035</a><button class="btn btn--outline-light" type="button" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button></div>
+      <div><h2>Nie wiesz, do kogo się zapisać?</h2><p>Zadzwoń na infolinię. Rejestracja dobierze specjalistę do Twojego problemu i najbliższy termin.</p></div>
+      <div class="cta-band__actions"><a class="btn btn--light" href="tel:+48665035035">{{icon:phone}}665 035 035</a><button class="btn btn--outline-light" type="button" data-book>{{icon:calendar}}Umów wizytę</button></div>
     </div>
   </div>
 </section>

@@ -5,29 +5,40 @@
 
 <section class="page-hero">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span class="crumbs__sep" aria-hidden="true">/</span><a href="/oferta/">Oferta</a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page">Podologia</span></nav>
+    {{okruszki}}
     <div class="page-hero__grid">
       <div>
-        <h1>Podologia w&nbsp;Szczecinie</h1>
-        <p class="page-hero__lead">Pielęgnacja stóp, opracowanie odcisków i&nbsp;korekcja wrastających paznokci. Przyjmujemy w&nbsp;gabinecie, a&nbsp;w ramach usługi Mobilny Podolog dojeżdżamy do pacjentów na terenie Szczecina.</p>
-        <div class="page-hero__cta"><button class="btn btn--primary" type="button" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button><a class="btn btn--ghost" href="#wizyty-domowe">Podolog z&nbsp;dojazdem do domu</a></div>
+        <h1>Podologia w Szczecinie</h1>
+        <p class="page-hero__lead">Pielęgnacja stóp, opracowanie odcisków i korekcja wrastających paznokci. Przyjmujemy w gabinecie, a w ramach usługi Mobilny Podolog dojeżdżamy do pacjentów na terenie Szczecina.</p>
+        <div class="page-hero__cta"><button class="btn btn--primary" type="button" data-book>{{icon:calendar}}Umów wizytę</button><a class="btn btn--ghost" href="#wizyty-domowe">{{icon:home}}Podolog z dojazdem do domu</a></div>
       </div>
-      <div class="page-hero__media page-hero__media--ilu" aria-hidden="true"><img class="ilu ilu--scena" src="/assets/img/ilu/scena-podologia.webp" alt="" width="960" height="782" loading="lazy"></div>
+      <div class="page-hero__media page-hero__media--ilu" aria-hidden="true">{{ilu:scena-podologia|ilu-kolo-podologia}}</div>
     </div>
   </div>
 </section>
 
-<section class="home-section home-section--soft mobile-podiatry" id="wizyty-domowe"><div class="wrap support-intro"><div><p class="home-eyebrow">Wizyty domowe · Szczecin</p><h2>Mobilny Podolog — zadbaj o&nbsp;stopy bez wychodzenia z&nbsp;domu</h2><p class="home-lead">Masz trudność z&nbsp;dotarciem do gabinetu? Podolog przyjeżdża z&nbsp;wyposażeniem do miejsca pobytu pacjenta. To rozwiązanie m.in. dla osób starszych, leżących i&nbsp;mających trudności z&nbsp;poruszaniem się.</p><p>Zakres zabiegu, dostępny termin i&nbsp;możliwość dojazdu ustalisz pod dedykowanym numerem.</p><div class="home-actions"><a class="btn btn--primary" href="tel:+48609442071"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>609 442 071</a><a class="btn btn--ghost" href="/mobilny-podolog/">Poznaj wizyty domowe</a></div></div><img class="support-intro__logo" src="/assets/img/program-mobilny-podolog.webp" width="348" height="348" alt="Logo Mobilny Podolog" loading="lazy"></div></section>
+<section class="section section--soft" id="wizyty-domowe">
+  <div class="wrap zao-refund">
+    <div>
+      <span class="kicker">Wizyty domowe · Szczecin</span>
+      <h2>Mobilny Podolog — zadbaj o stopy bez wychodzenia z domu</h2>
+      <p>Masz trudność z dotarciem do gabinetu? Podolog przyjeżdża z wyposażeniem do miejsca pobytu pacjenta. To rozwiązanie m.in. dla osób starszych, leżących i mających trudności z poruszaniem się.</p>
+      <p>Zakres zabiegu, dostępny termin i możliwość dojazdu ustalisz pod dedykowanym numerem.</p>
+      <div class="page-hero__cta"><a class="btn btn--primary" href="tel:+48609442071">{{icon:phone}}609 442 071</a><a class="btn btn--ghost" href="mobilny-podolog.html">Poznaj wizyty domowe</a></div>
+    </div>
+    <div class="program__logo"><img src="assets/img/program-mobilny-podolog.webp" width="348" height="348" alt="Logo Mobilny Podolog" loading="lazy"></div>
+  </div>
+</section>
 
 <section class="section">
   <div class="wrap zao-refund">
     <div>
       <h2>Stopy, na których opiera się cały aparat ruchu</h2>
-      <p>Podologia to dziedzina medycyny skupiająca uwagę na stopach człowieka. To kluczowa część naszego ciała, na której opieramy cały aparat ruchu, i&nbsp;dlatego powinniśmy wykazywać szczególną dbałość o&nbsp;stopy.</p>
+      <p>Podologia to dziedzina medycyny skupiająca uwagę na stopach człowieka. To kluczowa część naszego ciała, na której opieramy cały aparat ruchu, i dlatego powinniśmy wykazywać szczególną dbałość o stopy.</p>
     </div>
     <div class="prose">
-<p>Posiadamy wieloletnie doświadczenie w&nbsp;pielęgnacji stóp, diagnozowaniu i&nbsp;leczeniu chorób stóp. Każdy gabinet podologiczny naszej firmy wyposażony jest w&nbsp;urządzenia i&nbsp;narzędzia pozwalające kompleksowo zajmować się problemami w&nbsp;obrębie stóp, a&nbsp;nasi specjaliści wciąż poszerzają kompetencje, uczestnicząc w&nbsp;specjalistycznych szkoleniach.</p>
-<p>Nad złożonymi przypadkami pracujemy w&nbsp;interdyscyplinarnych zespołach medycznych: tam, gdzie jest to niezbędne, do zespołu podologicznego włączani są specjaliści z&nbsp;zakresu fizjoterapii, chirurgii, dermatologii i&nbsp;diabetologii. Takie podejście pozwala rozwiązać nawet najbardziej złożony problem.</p>
+<p>Posiadamy wieloletnie doświadczenie w pielęgnacji stóp, diagnozowaniu i leczeniu chorób stóp. Każdy gabinet podologiczny naszej firmy wyposażony jest w urządzenia i narzędzia pozwalające kompleksowo zajmować się problemami w obrębie stóp, a nasi specjaliści wciąż poszerzają kompetencje, uczestnicząc w specjalistycznych szkoleniach.</p>
+<p>Nad złożonymi przypadkami pracujemy w interdyscyplinarnych zespołach medycznych: tam, gdzie jest to niezbędne, do zespołu podologicznego włączani są specjaliści z zakresu fizjoterapii, chirurgii, dermatologii i diabetologii. Takie podejście pozwala rozwiązać nawet najbardziej złożony problem.</p>
     </div>
   </div>
 </section>
@@ -36,47 +47,62 @@
   <div class="wrap">
     <div class="head2">
       <h2>Zakres usług podologicznych</h2>
-      <p>Usługi podologiczne w&nbsp;naszej firmie realizowane są w&nbsp;kilku obszarach.</p>
+      <p>Usługi podologiczne w naszej firmie realizowane są w kilku obszarach.</p>
     </div>
     <ul class="metody metody--2">
-      <li><img class="ilu" src="/assets/img/ilu/ikona-pilnik.webp" alt="" width="256" height="256" loading="lazy">
+      <li>{{ilu:ikona-pilnik|}}
         <h3>Pielęgnacja stóp</h3>
-        <p>Dbanie o&nbsp;stopy to nie tylko aspekt estetyczny, ale również działanie profilaktyczne, które w&nbsp;wielu przypadkach pozwala zapobiegać rozwijaniu się chorób. W&nbsp;ramach pedicure medycznego nasi specjaliści:</p>
-        <ul><li>usuwają odciski, modzele i&nbsp;hiperkeratozy</li><li>pielęgnują pękające pięty</li><li>likwidują zrogowacenia pojawiające się na stopach</li></ul>
-        <p>Analizują też możliwe przyczyny dolegliwości, bo ich źródłem mogą być przeciążenia w&nbsp;obrębie stopy. Każdy niepokojący przypadek jest na bieżąco diagnozowany, a&nbsp;do konsultacji zapraszani są inni specjaliści.</p>
+        <p>Dbanie o stopy to nie tylko aspekt estetyczny, ale również działanie profilaktyczne, które w wielu przypadkach pozwala zapobiegać rozwijaniu się chorób. W ramach pedicure medycznego nasi specjaliści:</p>
+        <ul><li>usuwają odciski, modzele i hiperkeratozy</li><li>pielęgnują pękające pięty</li><li>likwidują zrogowacenia pojawiające się na stopach</li></ul>
+        <p>Analizują też możliwe przyczyny dolegliwości, bo ich źródłem mogą być przeciążenia w obrębie stopy. Każdy niepokojący przypadek jest na bieżąco diagnozowany, a do konsultacji zapraszani są inni specjaliści.</p>
       </li>
-      <li><img class="ilu" src="/assets/img/ilu/ikona-klamra.webp" alt="" width="256" height="256" loading="lazy">
+      <li>{{ilu:ikona-klamra|}}
         <h3>Korekcja wrastających paznokci</h3>
-        <p>Wrastanie paznokci wynika z&nbsp;niewłaściwej pielęgnacji, uwarunkowań genetycznych lub źle dobranego obuwia i&nbsp;występuje niezależnie od wieku, najczęściej na paluchu. Dobór metody wymaga doświadczenia i&nbsp;właściwej diagnozy przyczyny. Pracujemy metodami:</p>
+        <p>Wrastanie paznokci wynika z niewłaściwej pielęgnacji, uwarunkowań genetycznych lub źle dobranego obuwia i występuje niezależnie od wieku, najczęściej na paluchu. Dobór metody wymaga doświadczenia i właściwej diagnozy przyczyny. Pracujemy metodami:</p>
         <ul><li>metoda Arkady, realizowana m.in. przez instruktorów tej metody edukujących innych specjalistów</li><li>klamry ortonyksyjne</li><li>tamponady</li></ul>
-        <p>W&nbsp;przypadkach złożonych interdyscyplinarny zespół z&nbsp;lekarzem chirurgii realizuje zabiegi plastyki wałów okołopaznokciowych.</p>
+        <p>W przypadkach złożonych interdyscyplinarny zespół z lekarzem chirurgii realizuje zabiegi plastyki wałów okołopaznokciowych.</p>
       </li>
-      <li><img class="ilu" src="/assets/img/ilu/ikona-plaster.webp" alt="" width="256" height="256" loading="lazy">
+      <li>{{ilu:ikona-plaster|}}
         <h3>Leczenie zmian skórnych</h3>
-        <p>Problemy skórne w&nbsp;obrębie stóp mogą mieć podłoże chorobowe, dlatego standardową procedurą jest diagnostyka laboratoryjna oraz dermatoskopia. Nasi specjaliści leczą:</p>
-        <ul><li>brodawki wirusowe, metodami farmakologicznymi i&nbsp;elektrokoagulacją</li><li>grzybice</li><li>zakażenia bakteryjne</li></ul>
+        <p>Problemy skórne w obrębie stóp mogą mieć podłoże chorobowe, dlatego standardową procedurą jest diagnostyka laboratoryjna oraz dermatoskopia. Nasi specjaliści leczą:</p>
+        <ul><li>brodawki wirusowe, metodami farmakologicznymi i elektrokoagulacją</li><li>grzybice</li><li>zakażenia bakteryjne</li></ul>
       </li>
-      <li><img class="ilu" src="/assets/img/ilu/ikona-stopa-lupa.webp" alt="" width="256" height="256" loading="lazy">
+      <li>{{ilu:ikona-stopa-lupa|}}
         <h3>Pielęgnacja stopy cukrzycowej</h3>
-        <p>Zespół stopy cukrzycowej to jedno z&nbsp;najgroźniejszych powikłań cukrzycy, a&nbsp;zaniedbania mogą prowadzić nawet do amputacji kończyny. Realizujemy usługi pielęgnacyjne w&nbsp;zakresie stopy cukrzycowej i&nbsp;oceniamy ryzyko schorzeń diabetologicznych:</p>
+        <p>Zespół stopy cukrzycowej to jedno z najgroźniejszych powikłań cukrzycy, a zaniedbania mogą prowadzić nawet do amputacji kończyny. Realizujemy usługi pielęgnacyjne w zakresie stopy cukrzycowej i oceniamy ryzyko schorzeń diabetologicznych:</p>
         <ul><li>badanie czucia</li><li>pomiar wskaźnika kostka-ramię (ABI)</li></ul>
       </li>
     </ul>
     <ul class="galeria galeria--4">
-      <li><img src="/assets/img/uslugi/podologia/podologia-1.webp" alt="Podolożka podczas zabiegu na stopie" width="800" height="800" loading="lazy"></li>
-      <li><img src="/assets/img/uslugi/podologia/podologia-2.webp" alt="Opracowanie paznokcia frezarką podologiczną" width="800" height="800" loading="lazy"></li>
-      <li><img src="/assets/img/uslugi/podologia/podologia-3.webp" alt="Podolożka pracuje przy lampie z lupą" width="800" height="800" loading="lazy"></li>
-      <li><img src="/assets/img/uslugi/podologia/podologia-4.webp" alt="Zabieg podologiczny w gabinecie" width="800" height="800" loading="lazy"></li>
+      <li><img src="assets/img/uslugi/podologia/podologia-1.webp" alt="Podolożka podczas zabiegu na stopie" width="800" height="800" loading="lazy"></li>
+      <li><img src="assets/img/uslugi/podologia/podologia-2.webp" alt="Opracowanie paznokcia frezarką podologiczną" width="800" height="800" loading="lazy"></li>
+      <li><img src="assets/img/uslugi/podologia/podologia-3.webp" alt="Podolożka pracuje przy lampie z lupą" width="800" height="800" loading="lazy"></li>
+      <li><img src="assets/img/uslugi/podologia/podologia-4.webp" alt="Zabieg podologiczny w gabinecie" width="800" height="800" loading="lazy"></li>
     </ul>
   </div>
 </section>
 
-<section class="home-section"><div class="wrap insoles-prepare"><div><h2>Jak przygotować się do wizyty podologicznej?</h2><p>Przy rezerwacji opisz główny problem: bolesne miejsce na stopie, paznokieć, zmianę skórną albo potrzebę pielęgnacji. Poinformuj o&nbsp;cukrzycy, problemach z&nbsp;krążeniem, stosowanych lekach i&nbsp;dotychczasowym leczeniu — te informacje mają znaczenie dla planowania wizyty.</p><p>Zabierz posiadane wyniki badań i&nbsp;zalecenia. Jeśli planowane jest pobranie materiału do badania, wcześniej zapytaj o&nbsp;przygotowanie; może różnić się od przygotowania do zwykłego zabiegu pielęgnacyjnego.</p></div><div><h2>Gabinet czy wizyta domowa?</h2><p>Jeżeli możesz dotrzeć do placówki, wybierz termin wizyty w&nbsp;gabinecie. W&nbsp;przypadku trudności z&nbsp;poruszaniem się sprawdź usługę Mobilny Podolog w&nbsp;Szczecinie. Możliwość wykonania danego zabiegu i&nbsp;dojazdu ustalisz telefonicznie.</p><p>Przy zapisie do gabinetu potwierdź rodzaj usługi i&nbsp;miejsce przyjęć. Jeśli nie wiesz, jak nazwać problem, opisz go rejestracji własnymi słowami.</p><div class="home-actions"><a class="btn btn--ghost" href="/kontakt/#formularz">Zapytaj o&nbsp;wizytę w&nbsp;gabinecie</a><a class="home-text-link" href="/mobilny-podolog/">Wizyty domowe w&nbsp;Szczecinie</a></div></div></div></section>
+<section class="section">
+  <div class="wrap zao-refund">
+    <div>
+      <h2>Jak przygotować się do wizyty podologicznej?</h2>
+      <p>Przy rezerwacji opisz główny problem: bolesne miejsce na stopie, paznokieć, zmianę skórną albo potrzebę pielęgnacji. Poinformuj o cukrzycy, problemach z krążeniem, stosowanych lekach i dotychczasowym leczeniu — te informacje mają znaczenie dla planowania wizyty.</p>
+      <p>Zabierz posiadane wyniki badań i zalecenia. Jeśli planowane jest pobranie materiału do badania, wcześniej zapytaj o przygotowanie; może różnić się od przygotowania do zwykłego zabiegu pielęgnacyjnego.</p>
+    </div>
+    <div>
+      <h2>Gabinet czy wizyta domowa?</h2>
+      <p>Jeżeli możesz dotrzeć do placówki, wybierz termin wizyty w gabinecie. W przypadku trudności z poruszaniem się sprawdź usługę Mobilny Podolog w Szczecinie. Możliwość wykonania danego zabiegu i dojazdu ustalisz telefonicznie.</p>
+      <p>Przy zapisie do gabinetu potwierdź rodzaj usługi i miejsce przyjęć. Jeśli nie wiesz, jak nazwać problem, opisz go rejestracji własnymi słowami.</p>
+      <div class="page-hero__cta"><a class="btn btn--ghost" href="kontakt.html#formularz">Zapytaj o wizytę w gabinecie</a><a class="btn btn--ghost" href="mobilny-podolog.html">{{icon:home}}Wizyty domowe w Szczecinie</a></div>
+    </div>
+  </div>
+</section>
+
 <section style="padding-bottom:0">
   <div class="wrap">
     <div class="cta-band">
-      <div><h2>Umów wizytę</h2><p>Rejestracja potwierdzi rodzaj usługi podologicznej, miejsce przyjęć i&nbsp;dostępny termin.</p></div>
-      <div class="cta-band__actions"><a class="btn btn--light" href="tel:+48665035035"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>665 035 035</a><button class="btn btn--outline-light" type="button" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button></div>
+      <div><h2>Umów wizytę</h2><p>Rejestracja potwierdzi rodzaj usługi podologicznej, miejsce przyjęć i dostępny termin.</p></div>
+      <div class="cta-band__actions"><a class="btn btn--light" href="tel:+48665035035">{{icon:phone}}665 035 035</a><button class="btn btn--outline-light" type="button" data-book>{{icon:calendar}}Umów wizytę</button></div>
     </div>
   </div>
 </section>

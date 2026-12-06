@@ -1,21 +1,89 @@
 <!-- title: Pierwsza wizyta: przygotowanie i zapis | Spondylus -->
 <!-- desc: Pierwsza wizyta w Spondylus: sprawdź, jak wybrać placówkę, umówić termin i przygotować dokumenty. Poznaj przebieg wizyty w Szczecinie i Koszalinie. -->
+<!-- nav: pacjent -->
 <!-- okruszki: Pierwsza wizyta -->
-<!-- nav:  -->
-<!-- body: patient-page -->
 
-<section class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page">Pierwsza wizyta</span></nav><p class="home-eyebrow">Dla pacjenta</p><h1>Pierwsza wizyta w&nbsp;Spondylus</h1><p class="home-lead">Od wyboru placówki do planu terapii. Przygotuj się spokojnie — rejestracja pomoże Ci dobrać usługę i&nbsp;termin.</p><div class="home-actions"><button class="btn btn--primary" type="button" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button><a class="btn btn--ghost" href="tel:+48665035035"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>665 035 035</a></div></div></section>
-<section class="home-section"><div class="wrap"><h2 class="sr-only">Jak wygląda wizyta</h2><ol class="patient-steps">
-<li><h3>Zapis</h3><p>Wybierz placówkę, specjalistę lub usługę w&nbsp;rejestracji online. Jeśli nie wiesz, od czego zacząć, zadzwoń. Przy zapisie zapytaj też o&nbsp;cenę i&nbsp;przygotowanie do konkretnej wizyty.</p></li>
-<li><h3>Przygotowanie</h3><p>Zabierz posiadane wyniki badań (RTG, USG, rezonans), wypisy ze szpitala, zalecenia lekarza i&nbsp;listę przyjmowanych leków. Na fizjoterapię przygotuj wygodny strój.</p></li>
-<li><h3>Badanie i&nbsp;plan</h3><p>Specjalista porozmawia z&nbsp;Tobą o&nbsp;problemie, zapozna się z&nbsp;dokumentacją i&nbsp;przeprowadzi badanie odpowiednie do rodzaju wizyty. Następnie omówi proponowane postępowanie.</p></li>
-<li><h3>Terapia i&nbsp;kontrola</h3><p>Plan dalszych wizyt i&nbsp;ćwiczeń ustalisz ze specjalistą. Na kolejnych spotkaniach oceni on efekty i, w&nbsp;razie potrzeby, dostosuje terapię.</p></li>
-</ol><div class="patient-note"><p><b>Potrzebujesz zmienić termin?</b> Skontaktuj się z&nbsp;rejestracją jak najwcześniej. Zgodnie z&nbsp;informacją o&nbsp;zapisach termin zmienisz albo odwołasz najpóźniej 24 godziny przed wizytą.</p><p>Sprawdź adres przed wyjazdem: <a href="/placowki/">nasze placówki, godziny otwarcia i&nbsp;dojazd</a>.</p></div></div></section>
+<section class="page-hero">
+  <div class="wrap">
+    {{okruszki}}
+    <div class="page-hero__grid">
+      <div>
+        <h1>Pierwsza wizyta w&nbsp;Spondylus</h1>
+        <p class="page-hero__lead">Od wyboru placówki do planu terapii. Przygotuj się spokojnie — rejestracja pomoże Ci dobrać usługę i&nbsp;termin.</p>
+        <div class="page-hero__cta"><button class="btn btn--primary" type="button" data-book>{{icon:calendar}}Umów wizytę</button><a class="btn btn--ghost" href="tel:+48665035035">{{icon:phone}}665 035 035</a></div>
+      </div>
+      <div class="page-hero__media page-hero__media--ilu" aria-hidden="true">{{ilu:termin|}}</div>
+    </div>
+  </div>
+</section>
 
-<section class="home-section home-section--soft"><div class="wrap"><div class="home-heading"><div><h2>Przygotowanie zależy od rodzaju wizyty</h2></div><p>Nie każda wizyta wymaga tych samych dokumentów lub przygotowania. Sprawdź poniższe wskazówki i&nbsp;szczegóły swojej usługi.</p></div><div class="patient-cards">
-<article><h3>Fizjoterapia i&nbsp;konsultacja lekarska</h3><p>Przygotuj informację, od kiedy występuje problem, co nasila dolegliwości i&nbsp;jakie leczenie było dotąd prowadzone. Zabierz posiadaną dokumentację, zalecenia po operacji oraz listę leków. Na fizjoterapię wybierz ubranie, które umożliwia swobodny ruch.</p><a class="home-text-link" href="/rehabilitacja-2/">Jak wygląda fizjoterapia</a></article>
-<article><h3>Badanie stóp i&nbsp;dobór wkładek</h3><p>Zabierz obuwie, w&nbsp;którym najczęściej chodzisz lub planujesz używać wkładek. Jeśli masz już wkładki, przynieś dotychczasową parę. Opowiedz, czy problem pojawia się na co dzień, w&nbsp;pracy czy podczas sportu.</p><a class="home-text-link" href="/wkladki-ortopedyczne/">Badanie i&nbsp;dobór wkładek</a></article>
-<article><h3>Wizyta z&nbsp;dzieckiem</h3><p>Przy zapisie podaj wiek dziecka i&nbsp;cel konsultacji. Przyjdź z&nbsp;posiadanymi zaleceniami i&nbsp;wynikami badań. Przed wizytą potwierdź w&nbsp;rejestracji, jakie dokumenty oraz obecność opiekuna są potrzebne w&nbsp;Twojej sytuacji.</p><a class="home-text-link" href="/zakres-uslug-diagnostycznych/">Diagnostyka postawy i&nbsp;stóp</a></article>
-<article><h3>Dobór wyrobu medycznego</h3><p>Zakup sprzętu nie zawsze wymaga rezerwacji wizyty medycznej. Zadzwoń i&nbsp;opowiedz, czego potrzebujesz. Jeśli masz zlecenie lub zalecenie specjalisty, przygotuj je do rozmowy i&nbsp;potwierdź właściwą placówkę.</p><a class="home-text-link" href="/dobierz-sprzet/">Dobierz sprzęt do swoich potrzeb</a></article>
-</div></div></section>
-<section class="home-section"><div class="wrap insoles-prepare"><div><h2>Przed wyjściem z&nbsp;domu</h2><p>Sprawdź adres w&nbsp;potwierdzeniu rezerwacji — Spondylus ma dwie placówki w&nbsp;Szczecinie i&nbsp;jedną w&nbsp;Koszalinie. Na stronach placówek znajdziesz zdjęcie wejścia, godziny otwarcia i&nbsp;nawigację.</p><p>Jeśli potrzebujesz pomocy przy dotarciu do gabinetu, opisz swoje potrzeby rejestracji przed przyjazdem. Ustalimy możliwości w&nbsp;wybranej lokalizacji.</p><a class="btn btn--ghost" href="/placowki/">Sprawdź placówki i&nbsp;dojazd</a></div><div><h2>Pytania przed pierwszą wizytą</h2><div class="home-faq"><details><summary>Czy przed wizytą muszę zrobić nowe badania? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Zabierz wyniki, które już masz. Zakres ewentualnych dodatkowych badań zależy od problemu i&nbsp;decyzji specjalisty. Nie zlecaj ich wyłącznie na podstawie ogólnego opisu strony.</p></details><details><summary>Gdzie sprawdzę koszt konsultacji? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Sprawdź <a href="/cennik/">cennik dla wybranej placówki</a> oraz opis usługi w&nbsp;kalendarzu. Jeśli zakres lub cena budzą wątpliwości, potwierdź je przy zapisie.</p></details><details><summary>Nie wiem, którą usługę wybrać. Co zrobić? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Zadzwoń do rejestracji albo <a href="/kontakt/#formularz">opisz, jakiej pomocy szukasz</a>. Pomoc w&nbsp;wyborze rodzaju wizyty nie zastępuje konsultacji i&nbsp;rozpoznania problemu przez specjalistę.</p></details></div></div></div></section>
+<section class="section section--soft proc-jasny">
+  <div class="wrap">
+    <div class="proc-head">
+      <h2>Jak wygląda wizyta</h2>
+    </div>
+    <ol class="proc">
+      <li><span class="proc__nr">01</span>{{ilu:zapis|}}<h3>Zapis</h3><p>Wybierz placówkę, specjalistę lub usługę w&nbsp;rejestracji online. Jeśli nie wiesz, od czego zacząć, zadzwoń. Przy zapisie zapytaj też o&nbsp;cenę i&nbsp;przygotowanie do konkretnej wizyty.</p></li>
+      <li><span class="proc__nr">02</span>{{ilu:dokumenty|}}<h3>Przygotowanie</h3><p>Zabierz posiadane wyniki badań (RTG, USG, rezonans), wypisy ze szpitala, zalecenia lekarza i&nbsp;listę przyjmowanych leków. Na fizjoterapię przygotuj wygodny strój.</p></li>
+      <li><span class="proc__nr">03</span>{{ilu:diagnoza|}}<h3>Badanie i&nbsp;plan</h3><p>Specjalista porozmawia z&nbsp;Tobą o&nbsp;problemie, zapozna się z&nbsp;dokumentacją i&nbsp;przeprowadzi badanie odpowiednie do rodzaju wizyty. Następnie omówi proponowane postępowanie.</p></li>
+      <li><span class="proc__nr">04</span>{{ilu:kontrola|}}<h3>Terapia i&nbsp;kontrola</h3><p>Plan dalszych wizyt i&nbsp;ćwiczeń ustalisz ze specjalistą. Na kolejnych spotkaniach oceni on efekty i, w&nbsp;razie potrzeby, dostosuje terapię.</p></li>
+    </ol>
+    <p class="proc-stopka">{{icon:clock}}<span><b>Potrzebujesz zmienić termin?</b> Skontaktuj się z&nbsp;rejestracją jak najwcześniej. Zgodnie z&nbsp;informacją o&nbsp;zapisach termin zmienisz albo odwołasz najpóźniej 24 godziny przed wizytą.</span></p>
+    <p class="proc-stopka">{{icon:pin}}<span>Sprawdź adres przed wyjazdem: <a href="placowki.html">nasze placówki, godziny otwarcia i&nbsp;dojazd</a>.</span></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head2">
+      <h2>Przygotowanie zależy od rodzaju wizyty</h2>
+      <p>Nie każda wizyta wymaga tych samych dokumentów lub przygotowania. Sprawdź poniższe wskazówki i&nbsp;szczegóły swojej usługi.</p>
+    </div>
+    <ul class="obszary">
+      <li><a href="rehabilitacja-2.html">{{ilu:terapia|}}<h3>Fizjoterapia i&nbsp;konsultacja lekarska</h3><p>Przygotuj informację, od kiedy występuje problem, co nasila dolegliwości i&nbsp;jakie leczenie było dotąd prowadzone. Zabierz posiadaną dokumentację, zalecenia po operacji oraz listę leków. Na fizjoterapię wybierz ubranie, które umożliwia swobodny ruch.</p><span class="obszary__wiecej">Jak wygląda fizjoterapia {{icon:arrow}}</span></a></li>
+      <li><a href="wkladki-ortopedyczne.html">{{ilu:ikona-podoskop|}}<h3>Badanie stóp i&nbsp;dobór wkładek</h3><p>Zabierz obuwie, w&nbsp;którym najczęściej chodzisz lub planujesz używać wkładek. Jeśli masz już wkładki, przynieś dotychczasową parę. Opowiedz, czy problem pojawia się na co dzień, w&nbsp;pracy czy podczas sportu.</p><span class="obszary__wiecej">Badanie i&nbsp;dobór wkładek {{icon:arrow}}</span></a></li>
+      <li><a href="zakres-uslug-diagnostycznych.html">{{ilu:program-dzieci|}}<h3>Wizyta z&nbsp;dzieckiem</h3><p>Przy zapisie podaj wiek dziecka i&nbsp;cel konsultacji. Przyjdź z&nbsp;posiadanymi zaleceniami i&nbsp;wynikami badań. Przed wizytą potwierdź w&nbsp;rejestracji, jakie dokumenty oraz obecność opiekuna są potrzebne w&nbsp;Twojej sytuacji.</p><span class="obszary__wiecej">Diagnostyka postawy i&nbsp;stóp {{icon:arrow}}</span></a></li>
+      <li><a href="dobierz-sprzet.html">{{ilu:sprzet|}}<h3>Dobór wyrobu medycznego</h3><p>Zakup sprzętu nie zawsze wymaga rezerwacji wizyty medycznej. Zadzwoń i&nbsp;opowiedz, czego potrzebujesz. Jeśli masz zlecenie lub zalecenie specjalisty, przygotuj je do rozmowy i&nbsp;potwierdź właściwą placówkę.</p><span class="obszary__wiecej">Dobierz sprzęt do swoich potrzeb {{icon:arrow}}</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="wrap zao-refund">
+    <div>
+      <h2>Przed wyjściem z&nbsp;domu</h2>
+      <p>Sprawdź adres w&nbsp;potwierdzeniu rezerwacji — Spondylus ma dwie placówki w&nbsp;Szczecinie i&nbsp;jedną w&nbsp;Koszalinie. Na stronach placówek znajdziesz zdjęcie wejścia, godziny otwarcia i&nbsp;nawigację.</p>
+    </div>
+    <div>
+      <p>Jeśli potrzebujesz pomocy przy dotarciu do gabinetu, opisz swoje potrzeby rejestracji przed przyjazdem. Ustalimy możliwości w&nbsp;wybranej lokalizacji.</p>
+      <div class="page-hero__cta"><a class="btn btn--ghost" href="placowki.html">{{icon:map}}Sprawdź placówki i&nbsp;dojazd</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap faq">
+    <div class="faq__intro">
+      <h2>Pytania przed pierwszą wizytą</h2>
+      <div class="faq__kontakt">
+        <span>Nie ma tu Twojego pytania?</span>
+        <a class="faq__tel" href="tel:+48665035035">{{icon:phone}}665 035 035</a>
+        <small>Jedna infolinia dla wszystkich placówek</small>
+      </div>
+    </div>
+    <div class="faq__lista">
+      <details class="acc faq__item"><summary><span class="faq__q">Czy przed wizytą muszę zrobić nowe badania?</span><span class="faq__ikona" aria-hidden="true"></span></summary><div class="acc__body"><p>Zabierz wyniki, które już masz. Zakres ewentualnych dodatkowych badań zależy od problemu i&nbsp;decyzji specjalisty. Nie zlecaj ich wyłącznie na podstawie ogólnego opisu strony.</p></div></details>
+      <details class="acc faq__item"><summary><span class="faq__q">Gdzie sprawdzę koszt konsultacji?</span><span class="faq__ikona" aria-hidden="true"></span></summary><div class="acc__body"><p>Sprawdź <a href="cennik.html">cennik dla wybranej placówki</a> oraz opis usługi w&nbsp;kalendarzu. Jeśli zakres lub cena budzą wątpliwości, potwierdź je przy zapisie.</p></div></details>
+      <details class="acc faq__item"><summary><span class="faq__q">Nie wiem, którą usługę wybrać. Co zrobić?</span><span class="faq__ikona" aria-hidden="true"></span></summary><div class="acc__body"><p>Zadzwoń do rejestracji albo <a href="kontakt.html#formularz">opisz, jakiej pomocy szukasz</a>. Pomoc w&nbsp;wyborze rodzaju wizyty nie zastępuje konsultacji i&nbsp;rozpoznania problemu przez specjalistę.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="cta-band">
+      <div><h2>Umów wizytę</h2><p>Rejestracja dobierze specjalistę i najbliższy termin w Szczecinie lub Koszalinie.</p></div>
+      <div class="cta-band__actions"><a class="btn btn--light" href="tel:+48665035035">{{icon:phone}}665 035 035</a><button class="btn btn--outline-light" type="button" data-book>{{icon:calendar}}Umów wizytę</button></div>
+    </div>
+  </div>
+</section>

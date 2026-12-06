@@ -2844,3 +2844,153 @@ a.dzis__nazwa { color: var(--brand-600); text-decoration: none; }
 .dzis__linki p { margin: 0; }
 .dzis__linki a { font-weight: 600; color: var(--brand-600); }
 @media (max-width: 760px) { .dzis { grid-template-columns: 1fr; } .dzis__linki { flex-direction: column; } }
+
+/* 1.12.2026: sekcja główna pod zdjęcie z sesji (_DSC0150, rozmowa przy biurku): twarz w środku jasnej części,
+   miękkie przejście w biel, ocena Google na ciemnym tle koszulki pacjenta */
+@media (min-width: 961px) {
+  .os__media { width: 54vw; }
+  .os__media > img { object-position: 46% 30%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.55) 14%, #000 34%); mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.55) 14%, #000 34%); }
+}
+@media (min-width: 961px) and (max-width: 1279px) { .os__media > img { object-position: 40% 30%; } }
+@media (max-width: 960px) { .os__media > img { object-position: 46% 28%; } }
+
+/* 1.12.2026: zdjęcia z sesji na podstronach */
+.page-hero__media--foto { padding: 0; overflow: hidden; border-radius: var(--r-xl); background: var(--brand-50); }
+.page-hero__media--foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.galeria--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.profile__galeria { margin: 28px 0 8px; padding: 0; }
+.prose ul.profile__galeria > li { margin: 0; padding: 0; display: block; }
+.prose .profile__galeria img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; margin: 0; }
+.prose ul.profile__galeria > li::before { display: none; }
+.kontakt__foto { display: block; width: 100%; max-width: 520px; height: auto; border-radius: 12px; margin-top: 28px; }
+@media (max-width: 960px) { .page-hero__media--produkt.page-hero__media--foto { order: 0; max-width: none; aspect-ratio: 4 / 3; padding: 0; border-radius: 12px; justify-self: stretch; } }
+@media (max-width: 760px) { .galeria--3 { gap: 8px; } }
+
+/* 1.12.2026 audyt UI: min. 14 px dla drobnego tekstu, 16 px akapitów na telefonie, cele dotyku 44 px, długość linii w profilach */
+.topbar, .topbar a, .topbar__right, .topbar__right * { font-size: 14px; }
+.footer__etykieta, .footer__prawa, .footer__prawa a, .footer__linki a, .otwarte, .faq__kontakt small, .crumbs, .crumbs a, .crumbs span, .person__role { font-size: 14px; }
+.profile .prose > p, .profile .prose > ul:not(.galeria) { max-width: 36em; }
+@media (max-width: 760px) {
+  .ti-tekst, .process p, li > p, .footer__marka p, .zao-mala, .spec__opis, .proc-jasny .proc p, .nfz__kroki p, .spec-grid .spec__opis, .nfz2 p, .obszary p, .onas-placowki p, .etapy li p, .dzis li p { font-size: 16px; }
+}
+.os__ocena-m, .ti-wiecej, .place__wiecej, .f-wszystkie, .zao-info__link { min-height: 44px; display: inline-flex; align-items: center; }
+.footer__mail { display: inline-flex; align-items: center; min-height: 44px; }
+.footer__linki a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer__fb { min-width: 44px; min-height: 44px; }
+.dzis__nazwa { display: inline-flex; align-items: center; min-height: 44px; }
+
+.wpis .prose, .wrap--tekst > .prose { max-width: 680px; margin-inline: auto; }
+.etapy__stopka, .metody--pakiety li > p { max-width: 680px; }
+
+/* Menu po zmianie układu (4.12.2026, układ pozycji od klienta, wygląd nasz): trzy panele, linki O nas i Kontakt w górnym pasku */
+.topbar__linki { display: flex; gap: 18px; }
+.topbar__linki a { color: inherit; text-decoration: none; }
+.topbar__linki a:hover, .topbar__linki a[aria-current] { text-decoration: underline; text-underline-offset: 3px; }
+.mega__aside .link-arrow { margin-top: auto; font-weight: 600; }
+.d-grupa summary { list-style: none; cursor: pointer; }
+.d-grupa summary::-webkit-details-marker { display: none; }
+.d-grupa summary svg { transition: transform .25s var(--ease); }
+.d-grupa[open] summary svg { transform: rotate(180deg); }
+.d-grupa__lista { display: grid; padding: 4px 0 10px 12px; border-bottom: 1px solid var(--line); }
+.d-grupa__lista a { padding: 11px 4px; color: var(--ink); text-decoration: none; font-size: 16px; }
+/* nowe menu jest dłuższe: górny pasek pokazuje O nas i Kontakt, numer infolinii w nagłówku chowa się wcześniej */
+@media (min-width: 961px) { .topbar__right > div.topbar__linki { display: flex; } }
+@media (max-width: 1520px) { .header__phone { display: none; } }
+@media (max-width: 1340px) and (min-width: 1181px) { .nav a, .nav button { padding-inline: 10px; } .header .wrap { gap: 18px; } }
+/* teksty klienta na stronie głównej (4.12.2026) w naszych komponentach */
+.place__opis { margin: 8px 0 4px; font-size: 15px; color: var(--muted); line-height: 1.5; }
+.nfz2__uwaga { margin: 0 0 14px; font-size: 15px; color: var(--muted); }
+.osoba__inicjaly { display: grid; place-items: center; width: 100%; height: 100%; font-size: 44px; font-weight: 700; color: var(--brand-600); background: var(--brand-50); }
+.objawy__nie .link-arrow { font-size: 17px; }
+@media (min-width: 961px) { .objawy:has(> .objaw:nth-child(6):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } .objawy:has(> .objaw:nth-child(6):last-child) .objaw img { aspect-ratio: 16 / 9; object-fit: cover; } }
+
+/* === teksty klienta w naszym wyglądzie: grupa kadra (4.12.2026) === */
+/* === Grupa „kadra” (treści klienta 12.2026) =========================== */
+
+/* Zdjęcie witryny placówki w nagłówku z podpisem
+   (placowka-koszalin, placowka-szczecin-centrum, placowka-szczecin-pogodno) */
+.page-hero__media--foto { position: relative; }
+.page-hero__media--foto figcaption { position: absolute; left: 12px; bottom: 12px; padding: 7px 12px; border-radius: 6px; background: rgba(255, 255, 255, .92); color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.2; }
+
+/* Podpowiedź pod polem formularza i klauzula administratora danych (kontakt) */
+.field__help { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+/* Kafelki strefy zaopatrzenia ze zdjęciem produktu zamiast ikony (placowka-koszalin) */
+.zao-oferta__foto { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; padding: 12px; border-radius: 8px; background: var(--bg-soft); }
+.zao-oferta__foto--scena { object-fit: cover; padding: 0; }
+.zao-oferta--foto small { font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+@media (max-width: 640px) {
+  .zao-oferta--foto.zao-oferta--linki a { grid-template-columns: 96px minmax(0, 1fr); }
+  .zao-oferta--foto .zao-oferta__foto { grid-row: 1 / span 3; padding: 6px; }
+  .zao-oferta--foto.zao-oferta--linki small { grid-column: 2; }
+}
+
+/* === teksty klienta w naszym wyglądzie: grupa nowe (4.12.2026) === */
+/* ===== Grupa „nowe” (cennik, dobierz-sprzet, wkladki-i-obuwie): brakujące reguły w stylu naszego design systemu ===== */
+
+/* cennik.html: skróty do cenników placówek (linki-chipy zamiast ich <select>) */
+.cennik-placowki .chip { color: var(--ink); text-decoration: none; }
+.cennik-placowki .chip:hover { border-color: var(--brand-600); }
+.cennik-placowki svg { width: 16px; height: 16px; flex: none; color: var(--brand-600); }
+
+/* cennik.html: tabela usług w trzech kolumnach (Usługa, Czas, Cena) na bazie .prose table */
+.prose.cennik th[scope="row"] { width: 62%; }
+.prose.cennik thead th { font-size: 14px; font-weight: 600; color: var(--muted); padding-block: 12px; }
+.prose.cennik td { white-space: nowrap; }
+.prose.cennik td:last-child, .prose.cennik thead th:last-child { text-align: right; }
+@media (max-width: 640px) {
+  .prose.cennik thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .prose.cennik tr:nth-child(even) { background: #fff; }
+  .prose.cennik td { display: inline-block; width: auto; }
+  .prose.cennik td:last-child { text-align: left; }
+}
+
+/* dobierz-sprzet.html, wkladki-i-obuwie.html: zdjęcie przykładowego produktu w karcie .metody (produkty na białym tle, bez kadrowania) */
+.metody .produkt-foto { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; border-radius: var(--r-md); background: #fff; }
+.metody h3 a { color: var(--ink); text-decoration: none; }
+.metody h3 a:hover { color: var(--brand-600); }
+
+/* === teksty klienta w naszym wyglądzie: grupa wyroby (4.12.2026) === */
+/* ==========================================================================
+   Grupa „wyroby”: brakujące drobne elementy naszego design systemu.
+   Strony: lozka-rehabilitacyjne, obuwie-zdrowotne, ortezy-i-stabilizatory,
+   produkty-chlonne, refundacja, wkladki-ortopedyczne, wozki-inwalidzkie,
+   wyroby-uciskowe, zaopatrzenie-medyczne, zaopatrzenie-stomijne.
+   ========================================================================== */
+
+/* Zdjęcie przykładowego produktu (packshot ze sklepu): całe, na białym tle, bez kadrowania.
+   Użycie: <span class="zao-foto"><img …></span> albo <a class="zao-foto" href="…"><img …></a>
+   (wszystkie strony z kartami kategorii i przykładowymi produktami) */
+.zao-foto { display: grid; place-items: center; aspect-ratio: 4 / 3; padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.zao-foto img { width: 100%; height: 100%; object-fit: contain; }
+/* Siatka zdjęć produktów z podpisami (obuwie-zdrowotne, produkty-chlonne, wkladki-ortopedyczne, wozki-inwalidzkie) */
+.zao-fotki { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.zao-fotki figure { margin: 0; display: grid; gap: 10px; align-content: start; }
+.zao-fotki figcaption { font-size: 15px; line-height: 1.5; color: var(--text); }
+.zao-fotki figcaption b { display: block; color: var(--ink); }
+
+/* Odstęp bloku pod siatką kart w tej samej sekcji: notka, ramka, kolejna siatka (wszystkie strony grupy) */
+.zao-pod { margin-top: clamp(20px, 3vw, 32px); }
+
+/* Pas zaufania pod hero (.zaufanie) z czterema hasłami (lozka-rehabilitacyjne, ortezy-i-stabilizatory,
+   refundacja, wyroby-uciskowe, zaopatrzenie-stomijne) */
+@media (min-width: 861px) { .zaufanie__lista--4 { grid-template-columns: repeat(4, minmax(0, auto)); } }
+
+/* Tabela kodów NFZ (wozki-inwalidzkie) */
+.zao-tabela { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 16px; line-height: 1.45; }
+.zao-tabela caption { caption-side: top; text-align: left; padding-bottom: 12px; font-size: 19px; font-weight: 700; color: var(--ink); }
+.zao-tabela th, .zao-tabela td { padding: 12px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+.zao-tabela thead th { border-top: 0; background: var(--bg-soft); font-size: 14px; font-weight: 600; color: var(--muted); }
+.zao-tabela tbody th { font-weight: 500; color: var(--text); }
+.zao-tabela td { white-space: nowrap; font-weight: 700; color: var(--brand-600); }
+@media (max-width: 640px) { .zao-tabela th, .zao-tabela td { padding: 10px 12px; font-size: 15px; } }
+
+/* Ramka pomocy (.zao-karta) z nagłówkiem, tekstem i przyciskami: odstępy między elementami
+   (ortezy-i-stabilizatory, wyroby-uciskowe, zaopatrzenie-stomijne, wkladki-ortopedyczne, refundacja) */
+.zao-karta > * + * { margin-top: 12px; }
+.zao-karta h3 { font-size: 21px; }
+.zao-karta .nfz2__cta { margin-top: 18px; }
+
+/* Link w tekście pasa CTA (ciemne tło): biały i podkreślony, żeby był czytelny (refundacja, zaopatrzenie-stomijne) */
+.cta-band p a { color: #fff; text-decoration: underline; }

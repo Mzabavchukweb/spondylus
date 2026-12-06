@@ -5,21 +5,30 @@
 
 <section class="page-hero">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span class="crumbs__sep" aria-hidden="true">/</span><a href="/zaopatrzenie-medyczne/">Wyroby medyczne</a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page">Produkty chłonne i&nbsp;pielęgnacyjne</span></nav>
+    {{okruszki}}
     <div class="page-hero__grid page-hero__grid--produkt">
       <div>
         <h1>Produkty chłonne i&nbsp;pielęgnacyjne</h1>
         <p class="page-hero__lead">Pieluchomajtki, wkłady, podkłady i&nbsp;produkty do pielęgnacji skóry. Pomożemy porównać warianty pod kątem rozmiaru, chłonności i&nbsp;sposobu codziennej opieki.</p>
-        <div class="page-hero__cta"><a class="btn btn--primary" href="tel:+48665035035"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>665 035 035</a><a class="btn btn--ghost" href="#oferta-produktow">Poznaj ofertę <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="page-hero__cta"><a class="btn btn--primary" href="tel:+48665035035">{{icon:phone}}665 035 035</a><a class="btn btn--ghost" href="#oferta-produktow">Poznaj ofertę</a></div>
       </div>
-      <div class="product-hero"><figure class="product-example"><span class="product-example__image"><img src="/assets/img/produkty/absorbent-seni-720.webp" srcset="/assets/img/produkty/absorbent-seni-360.webp 360w, /assets/img/produkty/absorbent-seni-720.webp 720w" sizes="(max-width: 600px) 80vw, 320px" alt="Opakowanie pieluchomajtek Super Seni w rozmiarze M" width="720" height="720" fetchpriority="high" decoding="async"></span><figcaption>Przykładowy produkt: Super Seni M</figcaption></figure></div>
+      <div class="page-hero__media page-hero__media--ilu page-hero__media--produkt"><img src="assets/img/produkty/absorbent-seni-720.webp" srcset="assets/img/produkty/absorbent-seni-360.webp 360w, assets/img/produkty/absorbent-seni-720.webp 720w" sizes="(max-width: 960px) 104px, 400px" alt="Opakowanie pieluchomajtek Super Seni w rozmiarze M" width="720" height="720" fetchpriority="high" decoding="async"></div>
     </div>
   </div>
 </section>
 
-<!-- product-content-audit-20261202 -->
-<section class="home-section" id="oferta-produktow"><div class="wrap"><div class="home-heading"><div><h2>Różne produkty, różne zadania</h2></div><p>Dobór warto oprzeć na potrzebach użytkownika i&nbsp;sposobie zakładania wyrobu.</p></div><div class="patient-cards"><article><h3>Pieluchomajtki i&nbsp;wkłady</h3><p>Rodzaj produktu, rozmiar i&nbsp;chłonność to osobne cechy. Przy wyborze znaczenie mają m.in. samodzielność użytkownika, potrzebna pomoc przy zmianie oraz oczekiwania dotyczące ochrony w&nbsp;dzień i&nbsp;w nocy.</p></article><article><h3>Podkłady i&nbsp;pielęgnacja</h3><p>Podkłady służą do dodatkowej ochrony powierzchni. Produkty do mycia i&nbsp;pielęgnacji skóry mają inne zadanie niż wyroby chłonne. Dobierz je zgodnie z&nbsp;przeznaczeniem; nie każdy kosmetyk jest elementem refundowanego zaopatrzenia.</p></article></div></div></section>
-
+<section class="section" id="oferta-produktow">
+  <div class="wrap">
+    <div class="head2">
+      <h2>Różne produkty, różne zadania</h2>
+      <p>Dobór warto oprzeć na potrzebach użytkownika i&nbsp;sposobie zakładania wyrobu.</p>
+    </div>
+    <ul class="metody metody--2">
+      <li><h3>Pieluchomajtki i&nbsp;wkłady</h3><p>Rodzaj produktu, rozmiar i&nbsp;chłonność to osobne cechy. Przy wyborze znaczenie mają m.in. samodzielność użytkownika, potrzebna pomoc przy zmianie oraz oczekiwania dotyczące ochrony w&nbsp;dzień i&nbsp;w nocy.</p></li>
+      <li><h3>Podkłady i&nbsp;pielęgnacja</h3><p>Podkłady służą do dodatkowej ochrony powierzchni. Produkty do mycia i&nbsp;pielęgnacji skóry mają inne zadanie niż wyroby chłonne. Dobierz je zgodnie z&nbsp;przeznaczeniem; nie każdy kosmetyk jest elementem refundowanego zaopatrzenia.</p></li>
+    </ul>
+  </div>
+</section>
 
 <section class="section section--soft">
   <div class="wrap">
@@ -27,35 +36,68 @@
       <h2>Refundacja, dobór i&nbsp;zakup w&nbsp;placówce</h2>
       <p>Zadzwoń lub napisz, aby sprawdzić dostępność produktów i&nbsp;ustalić miejsce doboru w&nbsp;Szczecinie lub Koszalinie.</p>
     </div>
-    <ul class="zao-info zao-info--3"><li><img class="ilu" src="/assets/img/ilu/skierowanie.webp" alt="" width="256" height="256" loading="lazy"><h3>Refundacja NFZ</h3>
+    <ul class="zao-info"><li>{{ilu:skierowanie|}}<h3>Refundacja NFZ</h3>
         <p>Określone produkty chłonne można realizować na zlecenie NFZ. Zakres, ilości i&nbsp;odpłatność zależą od zlecenia oraz uprawnień. Przed zakupem pomożemy sprawdzić warunki realizacji.</p>
-        <a class="zao-info__link" href="/refundacja/">Jak dostać sprzęt z&nbsp;refundacją <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><img class="ilu" src="/assets/img/ilu/ikona-pinezka.webp" alt="" width="256" height="256" loading="lazy"><h3>Dobór w&nbsp;placówce</h3>
+        <a class="zao-info__link" href="refundacja.html">Jak dostać sprzęt z&nbsp;refundacją {{icon:arrow}}</a></li><li>{{ilu:ikona-pinezka|}}<h3>Dobór w&nbsp;placówce</h3>
         <p>W&nbsp;Koszalinie przy ul. Jana Pawła II 21 działa strefa zaopatrzenia medycznego. Zadzwoń, aby potwierdzić dostępność modelu i&nbsp;miejsce doboru w&nbsp;Szczecinie lub Koszalinie.</p>
-        <a class="zao-info__link" href="/placowki/">Adresy i&nbsp;godziny placówek <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><img class="ilu" src="/assets/img/ilu/ikona-pakiet.webp" alt="" width="256" height="256" loading="lazy"><h3>Kontakt przed wizytą</h3>
+        <a class="zao-info__link" href="placowki.html">Adresy i&nbsp;godziny placówek {{icon:arrow}}</a></li><li>{{ilu:ikona-pakiet|}}<h3>Kontakt przed wizytą</h3>
         <p>Opisz, jakiego produktu i&nbsp;rozmiaru szukasz. Potwierdzimy dostępność oraz placówkę, w&nbsp;której możesz uzyskać pomoc przy zakupie.</p>
-        <a class="zao-info__link" href="/kontakt/#formularz">Zapytaj o&nbsp;dostępność <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
+        <a class="zao-info__link" href="kontakt.html#formularz">Zapytaj o&nbsp;dostępność {{icon:arrow}}</a></li></ul>
   </div>
 </section>
 
-<section class="home-section home-section--soft"><div class="wrap insoles-prepare"><div><h2>Jak przygotować się do doboru?</h2><p>Sprawdź rozmiar według tabeli producenta i&nbsp;przygotuj nazwę dotychczas używanego produktu. Powiedz, czy problemem jest dopasowanie, zakładanie, przeciekanie czy niewystarczająca chłonność. Opiekun może opisać, jak wygląda codzienna zmiana wyrobu.</p><p>Jeśli masz zlecenie, potwierdź możliwość jego realizacji przed zakupem.</p></div><div><h2>Kolejne zakupy</h2><p>Zapisz pełną nazwę sprawdzonego modelu, rozmiar i&nbsp;poziom chłonności. Pozwoli to łatwiej porównać kolejne opakowania i&nbsp;uniknąć wyboru podobnie wyglądającego wariantu o&nbsp;innych parametrach.</p><a class="home-text-link" href="tel:+48665035035">Zapytaj o&nbsp;kolejne zaopatrzenie: 665 035 035</a></div></div></section>
-
 <section class="section">
+  <div class="wrap zao-dopl">
+    <div>
+      <h2>Jak przygotować się do doboru?</h2>
+      <p>Sprawdź rozmiar według tabeli producenta i&nbsp;przygotuj nazwę dotychczas używanego produktu. Powiedz, czy problemem jest dopasowanie, zakładanie, przeciekanie czy niewystarczająca chłonność. Opiekun może opisać, jak wygląda codzienna zmiana wyrobu.</p>
+      <p>Jeśli masz zlecenie, potwierdź możliwość jego realizacji przed zakupem.</p>
+    </div>
+    <div>
+      <h2>Kolejne zakupy</h2>
+      <p>Zapisz pełną nazwę sprawdzonego modelu, rozmiar i&nbsp;poziom chłonności. Pozwoli to łatwiej porównać kolejne opakowania i&nbsp;uniknąć wyboru podobnie wyglądającego wariantu o&nbsp;innych parametrach.</p>
+      <p><a class="link-arrow" href="tel:+48665035035">Zapytaj o&nbsp;kolejne zaopatrzenie: 665 035 035 {{icon:arrow}}</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
   <div class="wrap">
     <div class="head2">
       <h2>Przykładowe produkty</h2>
       <p>Przykłady wyrobów chłonnych i&nbsp;produktów do pielęgnacji. Dostępność konkretnego modelu, rozmiaru i&nbsp;opakowania potwierdź przed wizytą.</p>
     </div>
-    <ul class="zao-produkty"><li><figure class="product-example"><span class="product-example__image"><img src="/assets/img/produkty/absorbent-seni-720.webp" srcset="/assets/img/produkty/absorbent-seni-360.webp 360w, /assets/img/produkty/absorbent-seni-720.webp 720w" sizes="(max-width: 600px) 80vw, 320px" alt="Opakowanie pieluchomajtek Super Seni w rozmiarze M" width="720" height="720" loading="lazy" decoding="async"></span><figcaption><b>Super Seni M</b></figcaption></figure></li><li><figure class="product-example"><span class="product-example__image"><img src="/assets/img/produkty/hygiene-foam-720.webp" srcset="/assets/img/produkty/hygiene-foam-360.webp 107w, /assets/img/produkty/hygiene-foam-720.webp 214w" sizes="(max-width: 600px) 80vw, 320px" alt="Pianka pielęgnacyjna Seni Care" width="214" height="720" loading="lazy" decoding="async"></span><figcaption><b>Pianka Seni Care</b></figcaption></figure></li><li><figure class="product-example"><span class="product-example__image"><img src="/assets/img/produkty/hygiene-oil-720.webp" srcset="/assets/img/produkty/hygiene-oil-360.webp 360w, /assets/img/produkty/hygiene-oil-720.webp 720w" sizes="(max-width: 600px) 80vw, 320px" alt="Olejek pielęgnacyjny Seni Care" width="720" height="720" loading="lazy" decoding="async"></span><figcaption><b>Olejek Seni Care</b></figcaption></figure></li><li><figure class="product-example"><span class="product-example__image"><img src="/assets/img/produkty/hygiene-wipes-720.webp" srcset="/assets/img/produkty/hygiene-wipes-360.webp 360w, /assets/img/produkty/hygiene-wipes-720.webp 720w" sizes="(max-width: 600px) 80vw, 320px" alt="Opakowanie chusteczek nawilżających Seni Care" width="720" height="424" loading="lazy" decoding="async"></span><figcaption><b>Chusteczki Seni Care</b></figcaption></figure></li></ul>
+    <div class="zao-fotki">
+      <figure><span class="zao-foto"><img src="assets/img/produkty/absorbent-seni-720.webp" srcset="assets/img/produkty/absorbent-seni-360.webp 360w, assets/img/produkty/absorbent-seni-720.webp 720w" sizes="(max-width: 600px) 80vw, 300px" alt="Opakowanie pieluchomajtek Super Seni w rozmiarze M" width="720" height="720" loading="lazy" decoding="async"></span><figcaption><b>Super Seni M</b></figcaption></figure>
+      <figure><span class="zao-foto"><img src="assets/img/produkty/hygiene-foam-720.webp" srcset="assets/img/produkty/hygiene-foam-360.webp 107w, assets/img/produkty/hygiene-foam-720.webp 214w" sizes="(max-width: 600px) 30vw, 120px" alt="Pianka pielęgnacyjna Seni Care" width="214" height="720" loading="lazy" decoding="async"></span><figcaption><b>Pianka Seni Care</b></figcaption></figure>
+      <figure><span class="zao-foto"><img src="assets/img/produkty/hygiene-oil-720.webp" srcset="assets/img/produkty/hygiene-oil-360.webp 360w, assets/img/produkty/hygiene-oil-720.webp 720w" sizes="(max-width: 600px) 80vw, 300px" alt="Olejek pielęgnacyjny Seni Care" width="720" height="720" loading="lazy" decoding="async"></span><figcaption><b>Olejek Seni Care</b></figcaption></figure>
+      <figure><span class="zao-foto"><img src="assets/img/produkty/hygiene-wipes-720.webp" srcset="assets/img/produkty/hygiene-wipes-360.webp 360w, assets/img/produkty/hygiene-wipes-720.webp 720w" sizes="(max-width: 600px) 80vw, 300px" alt="Opakowanie chusteczek nawilżających Seni Care" width="720" height="424" loading="lazy" decoding="async"></span><figcaption><b>Chusteczki Seni Care</b></figcaption></figure>
+    </div>
   </div>
 </section>
 
-<section class="home-section"><div class="wrap"><div class="home-heading"><div><h2>Pytania przed zakupem</h2></div></div><div class="home-faq"><details><summary>Czy większy rozmiar oznacza większą chłonność?</summary><p>Nie. Rozmiar dobiera się do budowy ciała, a&nbsp;poziom chłonności do potrzeb. Wybór za dużego rozmiaru nie zastępuje właściwej chłonności i&nbsp;może pogorszyć dopasowanie.</p></details><details><summary>Czy refundacja obejmuje całą kategorię produktów?</summary><p>Nie. Realizacja dotyczy wyrobów objętych zleceniem i&nbsp;obowiązującymi zasadami. Kosmetyki pielęgnacyjne oraz poszczególne akcesoria nie muszą podlegać tym samym warunkom. Przed zakupem zapytaj o&nbsp;zakres finansowania i&nbsp;dopłatę.</p></details></div></div></section>
+<section class="section">
+  <div class="wrap faq">
+    <div class="faq__intro">
+      <h2>Pytania przed zakupem</h2>
+      <div class="faq__kontakt">
+        <span>Nie ma tu Twojego pytania?</span>
+        <a class="faq__tel" href="tel:+48665035035">{{icon:phone}}665 035 035</a>
+        <small>Jedna infolinia dla wszystkich placówek</small>
+      </div>
+    </div>
+    <div class="faq__lista">
+      <details class="acc faq__item"><summary><span class="faq__q">Czy większy rozmiar oznacza większą chłonność?</span><span class="faq__ikona" aria-hidden="true"></span></summary><div class="acc__body"><p>Nie. Rozmiar dobiera się do budowy ciała, a&nbsp;poziom chłonności do potrzeb. Wybór za dużego rozmiaru nie zastępuje właściwej chłonności i&nbsp;może pogorszyć dopasowanie.</p></div></details>
+      <details class="acc faq__item"><summary><span class="faq__q">Czy refundacja obejmuje całą kategorię produktów?</span><span class="faq__ikona" aria-hidden="true"></span></summary><div class="acc__body"><p>Nie. Realizacja dotyczy wyrobów objętych zleceniem i&nbsp;obowiązującymi zasadami. Kosmetyki pielęgnacyjne oraz poszczególne akcesoria nie muszą podlegać tym samym warunkom. Przed zakupem zapytaj o&nbsp;zakres finansowania i&nbsp;dopłatę.</p></div></details>
+    </div>
+  </div>
+</section>
 
 <section style="padding-bottom:0">
   <div class="wrap">
     <div class="cta-band">
       <div><h2>Zapytaj o&nbsp;produkty chłonne i&nbsp;pielęgnacyjne</h2><p>Zapytaj o&nbsp;dobór rozmiaru i&nbsp;chłonności, dostępne warianty lub realizację zlecenia.</p></div>
-      <div class="cta-band__actions"><a class="btn btn--light" href="tel:+48665035035"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>665 035 035</a><a class="btn btn--outline-light" href="/kontakt/#formularz">Zapytaj przez formularz</a></div>
+      <div class="cta-band__actions"><a class="btn btn--light" href="tel:+48665035035">{{icon:phone}}665 035 035</a><a class="btn btn--outline-light" href="kontakt.html#formularz">Zapytaj przez formularz</a></div>
     </div>
   </div>
 </section>

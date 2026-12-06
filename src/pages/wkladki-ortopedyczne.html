@@ -2,128 +2,174 @@
 <!-- desc: Badanie aparatu ruchu i dobór wkładek w Szczecinie i Koszalinie. Wkładki indywidualne, także z druku 3D, i szeroki wybór modeli seryjnych. -->
 <!-- nav: wyroby -->
 <!-- okruszki: Wyroby medyczne=/zaopatrzenie-medyczne/ > Wkładki i obuwie=/wkladki-i-obuwie/ > Wkładki ortopedyczne -->
-<!-- body: patient-page insoles-page -->
 
-<section class="page-hero insoles-hero">
+<section class="page-hero">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span class="crumbs__sep" aria-hidden="true">/</span><a href="/zaopatrzenie-medyczne/">Wyroby medyczne</a><span class="crumbs__sep" aria-hidden="true">/</span><a href="/wkladki-i-obuwie/">Wkładki i&nbsp;obuwie</a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page">Wkładki ortopedyczne</span></nav>
-    <div class="insoles-hero__grid">
+    {{okruszki}}
+    <div class="page-hero__grid page-hero__grid--produkt">
       <div>
-        <p class="home-eyebrow">Szczecin i&nbsp;Koszalin</p>
+        <span class="kicker">Szczecin i&nbsp;Koszalin</span>
         <h1>Wkładki ortopedyczne</h1>
         <p class="page-hero__lead">Najpierw oceniamy cały aparat ruchu. Potem dobieramy wkładki do wyników badania, Twojego obuwia i&nbsp;aktywności.</p>
-        <div class="page-hero__cta"><a class="btn btn--primary" href="#placowki-dobor">Umów badanie <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="#rodzaje-wkladek">Poznaj rodzaje wkładek</a></div>
-        <a class="insoles-phone" href="tel:+48665035035"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg> Masz pytania? 665 035 035</a>
+        <div class="page-hero__cta"><a class="btn btn--primary" href="#placowki-dobor">{{icon:calendar}}Umów badanie</a><a class="btn btn--ghost" href="#rodzaje-wkladek">Poznaj rodzaje wkładek</a></div>
+        <p class="zao-pod"><a class="link-arrow" href="tel:+48665035035">{{icon:phone}}Masz pytania? 665 035 035</a></p>
       </div>
-      <figure class="insoles-choice" aria-labelledby="insoles-choice-title">
-        <figcaption id="insoles-choice-title">Jak wybieramy wkładki?</figcaption>
-        <div class="insoles-choice__start"><span class="insoles-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M12 7v10M9 9.5h6M9.5 14.5h5"/></svg></span><div><strong>Badanie + rozmowa</strong><span>Cały aparat ruchu, obuwie i&nbsp;Twoje potrzeby</span></div></div>
-        <p class="insoles-choice__condition">Jeśli wkładki są wskazane, dobieramy rozwiązanie</p>
-        <div class="insoles-choice__branches">
-          <a class="insoles-choice__premium" href="#wkladki-indywidualne"><span class="insoles-choice__badge">Premium · na miarę</span><strong>Indywidualne</strong><span>Projekt dopasowany do Twoich stóp, obuwia i&nbsp;aktywności</span></a>
-          <a href="#wkladki-seryjne"><span class="insoles-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 21c-2.4 0-3.5-1.7-3.5-4 0-3 2-4.5 2-8 0-2.5 1.5-4 3.5-4S14 6.6 14 9c0 3.5-1 4.5-1 7.5 0 2.5-1.6 4.5-4.5 4.5z"/><circle cx="16.5" cy="5" r="1.3"/><circle cx="19" cy="7.8" r="1.1"/><circle cx="19.8" cy="11" r="1"/></svg></span><strong>Seryjne</strong><span>Szeroki wybór gotowych modeli</span></a>
+      <div class="page-hero__media page-hero__media--produkt page-hero__media--foto"><img src="assets/img/wyroby/wkladki-ortopedyczne.webp" alt="Dobór wkładki ortopedycznej z pacjentem w gabinecie" width="900" height="900" fetchpriority="high"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="wrap">
+    <div class="head2">
+      <h2>Jak wybieramy wkładki?</h2>
+      <p>Jeśli wkładki są wskazane, dobieramy rozwiązanie. Nie musisz wybierać rodzaju przed wizytą.</p>
+    </div>
+    <ul class="zao-info">
+      <li>{{ilu:diagnoza|}}<h3>Badanie + rozmowa</h3><p>Cały aparat ruchu, obuwie i&nbsp;Twoje potrzeby</p></li>
+      <li>{{ilu:wkladka|}}<span class="kicker">Premium · na miarę</span><h3><a href="#wkladki-indywidualne">Indywidualne</a></h3><p>Projekt dopasowany do Twoich stóp, obuwia i&nbsp;aktywności</p></li>
+      <li>{{ilu:ikona-podoskop|}}<h3><a href="#wkladki-seryjne">Seryjne</a></h3><p>Szeroki wybór gotowych modeli</p></li>
+    </ul>
+    <ul class="zao-info zao-pod" aria-label="Najważniejsze informacje przed wizytą">
+      <li>{{ilu:ikona-rabat|}}<h3>Cena</h3><p>Badanie: <a href="cennik.html">sprawdź cennik</a>. Wkładki: zależnie od modelu lub metody.</p><a class="zao-info__link" href="#koszt">Koszt i&nbsp;refundacja {{icon:arrow}}</a></li>
+      <li>{{ilu:ikona-but|}}<h3>Co zabrać?</h3><p>Buty, dotychczasowe wkładki oraz posiadane wyniki i&nbsp;zalecenia.</p><a class="zao-info__link" href="#przygotowanie">Przygotowanie do wizyty {{icon:arrow}}</a></li>
+      <li>{{ilu:ikona-pinezka|}}<h3>Gdzie?</h3><p>Dwie placówki w&nbsp;Szczecinie i&nbsp;jedna w&nbsp;Koszalinie.</p><a class="zao-info__link" href="#placowki-dobor">Wybierz placówkę {{icon:arrow}}</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="placowki-dobor">
+  <div class="wrap">
+    <div class="head2">
+      <h2>Umów badanie stóp i&nbsp;postawy</h2>
+      <p>Wybierz placówkę. Dostępność konkretnej metody wykonania lub modelu wkładek potwierdź przed przyjazdem.</p>
+    </div>
+    <ul class="zao-placowki">
+      <li><b>Szczecin · Centrum</b><span>al. Jana Pawła II 36</span><a href="placowka-szczecin-centrum.html">Dojazd i&nbsp;informacje</a><button class="btn btn--primary" type="button" data-book="szczecin-jp" aria-label="Sprawdź terminy badania stóp i postawy — Szczecin Centrum" aria-describedby="badanie-rejestracja">Sprawdź terminy</button></li>
+      <li><b>Szczecin · Pogodno</b><span>ul. Unii Lubelskiej 2B</span><a href="placowka-szczecin-pogodno.html">Dojazd i&nbsp;informacje</a><button class="btn btn--primary" type="button" data-book="szczecin-ul" aria-label="Sprawdź terminy badania stóp i postawy — Szczecin Pogodno" aria-describedby="badanie-rejestracja">Sprawdź terminy</button></li>
+      <li><b>Koszalin</b><span>ul. Jana Pawła II 21</span><a href="placowka-koszalin.html">Dojazd i&nbsp;informacje</a><button class="btn btn--primary" type="button" data-book="koszalin" aria-label="Sprawdź terminy badania stóp i postawy — Koszalin" aria-describedby="badanie-rejestracja">Sprawdź terminy</button></li>
+    </ul>
+    <p class="zao-mala zao-pod" id="badanie-rejestracja">W&nbsp;kalendarzu szukaj „diagnostyki posturalnej — badania komputerowego stóp z&nbsp;analizą chodu i&nbsp;oceną funkcjonalną kręgosłupa”. Zapis dziecka lub pomoc w&nbsp;wyborze wizyty: <a href="tel:+48665035035">665 035 035</a>.</p>
+  </div>
+</section>
+
+<section class="section section--soft" id="rodzaje-wkladek">
+  <div class="wrap">
+    <div class="head2">
+      <h2>Wkładki indywidualne i&nbsp;seryjne</h2>
+      <p>Oba rodzaje znajdziesz w&nbsp;Spondylusie. Dobór zależy od badania, Twoich potrzeb i&nbsp;obuwia.</p>
+    </div>
+    <ul class="zao-info zao-info--2">
+      <li id="wkladki-indywidualne">
+        <span class="kicker">Premium · wykonane na miarę</span>
+        <h3>Wkładki indywidualne.<br>Projekt dopasowany do Ciebie.</h3>
+        <p>Powstają na zamówienie po badaniu i&nbsp;rozmowie. Dopasowanie uwzględnia potrzeby Twoich stóp, obuwie oraz sposób, w&nbsp;jaki się poruszasz.</p>
+        <p><b>Co uwzględnia Twój projekt?</b></p>
+        <div class="prose"><ul>
+          <li><span><b>Twoje stopy</b><br>Podparcie lub odciążenie zgodnie z&nbsp;badaniem.</span></li>
+          <li><span><b>Twoje obuwie</b><br>Dopasowanie do butów, w&nbsp;których nosisz wkładki.</span></li>
+          <li><span><b>Twoja aktywność</b><br>Codzienny ruch, praca i&nbsp;uprawiany sport.</span></li>
+        </ul></div>
+        <p><b>Twój indywidualny projekt</b><br>Może różnić się dla lewej i&nbsp;prawej stopy.</p>
+        <div class="post__img"><img src="assets/img/wyroby/wkladki-ortopedyczne.webp" alt="Dobór wkładki ortopedycznej z pacjentem w gabinecie Spondylus" width="900" height="900" loading="lazy" decoding="async"></div>
+        <p class="zao-mala"><b>Różne metody, także druk 3D.</b> Metodę wykonania omawiamy po badaniu. Przy odbiorze sprawdzamy dopasowanie i&nbsp;przekazujemy wskazówki użytkowania.</p>
+        <div class="zao-karta" id="druk-3d">
+          <h3>Wkładki drukowane w&nbsp;3D — szczegóły</h3>
+          <p>Druk 3D jest jedną z&nbsp;dostępnych metod. Projekt powstaje na podstawie badania, pomiarów i&nbsp;skanu stóp oraz ustalonych potrzeb. Po wykonaniu wkładek sprawdzamy dopasowanie i&nbsp;przekazujemy wskazówki użytkowania.</p>
+          <p>Dostępność metody i&nbsp;termin wykonania potwierdź podczas wizyty. Nie musisz wybierać technologii przed badaniem.</p>
         </div>
-        <p class="insoles-choice__note">Nie musisz wybierać rodzaju przed wizytą.</p>
-      </figure>
-    </div>
-    <div class="insoles-essentials" aria-label="Najważniejsze informacje przed wizytą">
-      <div><span class="insoles-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><div><h2>Cena</h2><p>Badanie: <a href="/cennik/">sprawdź cennik</a>. Wkładki: zależnie od modelu lub metody.</p><a href="#koszt">Koszt i&nbsp;refundacja <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
-      <div><span class="insoles-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><h2>Co zabrać?</h2><p>Buty, dotychczasowe wkładki oraz posiadane wyniki i&nbsp;zalecenia.</p><a href="#przygotowanie">Przygotowanie do wizyty <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
-      <div><span class="insoles-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><h2>Gdzie?</h2><p>Dwie placówki w&nbsp;Szczecinie i&nbsp;jedna w&nbsp;Koszalinie.</p><a href="#placowki-dobor">Wybierz placówkę <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="home-section home-section--soft insoles-booking" id="placowki-dobor">
-  <div class="wrap">
-    <div class="home-heading"><div><h2>Umów badanie stóp i&nbsp;postawy</h2></div><p>Wybierz placówkę. Dostępność konkretnej metody wykonania lub modelu wkładek potwierdź przed przyjazdem.</p></div>
-    <div class="insoles-clinics">
-      <article><div><h3>Szczecin · Centrum</h3><p>al. Jana Pawła II 36</p><a href="/placowka-szczecin-centrum/">Dojazd i&nbsp;informacje</a></div><button class="btn btn--primary" type="button" data-book="szczecin-jp" data-book-mode="services" aria-label="Sprawdź terminy badania stóp i postawy — Szczecin Centrum" aria-describedby="badanie-rejestracja">Sprawdź terminy</button></article>
-      <article><div><h3>Szczecin · Pogodno</h3><p>ul. Unii Lubelskiej 2B</p><a href="/placowka-szczecin-pogodno/">Dojazd i&nbsp;informacje</a></div><button class="btn btn--primary" type="button" data-book="szczecin-ul" data-book-mode="services" aria-label="Sprawdź terminy badania stóp i postawy — Szczecin Pogodno" aria-describedby="badanie-rejestracja">Sprawdź terminy</button></article>
-      <article><div><h3>Koszalin</h3><p>ul. Jana Pawła II 21</p><a href="/placowka-koszalin/">Dojazd i&nbsp;informacje</a></div><button class="btn btn--primary" type="button" data-book="koszalin" data-book-mode="services" aria-label="Sprawdź terminy badania stóp i postawy — Koszalin" aria-describedby="badanie-rejestracja">Sprawdź terminy</button></article>
-    </div>
-    <p class="contact-help" id="badanie-rejestracja">W&nbsp;kalendarzu szukaj „diagnostyki posturalnej — badania komputerowego stóp z&nbsp;analizą chodu i&nbsp;oceną funkcjonalną kręgosłupa”. Zapis dziecka lub pomoc w&nbsp;wyborze wizyty: <a href="tel:+48665035035">665 035 035</a>.</p>
-  </div>
-</section>
-
-<section class="home-section home-section--soft" id="rodzaje-wkladek">
-  <div class="wrap">
-    <div class="home-heading"><div><h2>Wkładki indywidualne i&nbsp;seryjne</h2></div><p>Oba rodzaje znajdziesz w&nbsp;Spondylusie. Dobór zależy od badania, Twoich potrzeb i&nbsp;obuwia.</p></div>
-    <div class="insoles-options">
-      <article class="insoles-option--premium" id="wkladki-indywidualne" aria-labelledby="individual-insoles-title">
-        <p class="insoles-premium-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.8 10 20.5 12l-6.7 2L12 20.5 10.2 14 3.5 12l6.7-2z"/><path d="M19 3v3M17.5 4.5h3"/></svg> Premium · wykonane na miarę</p>
-        <h3 id="individual-insoles-title">Wkładki indywidualne.<br>Projekt dopasowany do Ciebie.</h3>
-        <p class="insoles-premium-lead">Powstają na zamówienie po badaniu i&nbsp;rozmowie. Dopasowanie uwzględnia potrzeby Twoich stóp, obuwie oraz sposób, w&nbsp;jaki się poruszasz.</p>
-        <figure class="insoles-personal-fit" aria-labelledby="individual-fit-title">
-          <figcaption id="individual-fit-title">Co uwzględnia Twój projekt?</figcaption>
-          <ul role="list">
-            <li><span class="insoles-fit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 21c-2.4 0-3.5-1.7-3.5-4 0-3 2-4.5 2-8 0-2.5 1.5-4 3.5-4S14 6.6 14 9c0 3.5-1 4.5-1 7.5 0 2.5-1.6 4.5-4.5 4.5z"/><circle cx="16.5" cy="5" r="1.3"/><circle cx="19" cy="7.8" r="1.1"/><circle cx="19.8" cy="11" r="1"/></svg></span><strong>Twoje stopy</strong><span>Podparcie lub odciążenie zgodnie z&nbsp;badaniem.</span></li>
-            <li><span class="insoles-fit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8v10h18v-3c0-1.6-1.5-2.5-4-3l-5-5-3 3-6-2Z"/><path d="M3 15.5h18M11.5 9.5l-1.5 2M14 11l-1.5 2"/></svg></span><strong>Twoje obuwie</strong><span>Dopasowanie do butów, w&nbsp;których nosisz wkładki.</span></li>
-            <li><span class="insoles-fit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14.5" cy="4.5" r="2"/><path d="M8 21l2.5-5.5 3 2.5V22M6 11.5l3-3.5 4.5.5 2.5 3.5 3 1M10.5 15.5 13 9"/></svg></span><strong>Twoja aktywność</strong><span>Codzienny ruch, praca i&nbsp;uprawiany sport.</span></li>
-          </ul>
-          <div class="insoles-fit-result"><span class="insoles-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><strong>Twój indywidualny projekt</strong><span>Może różnić się dla lewej i&nbsp;prawej stopy.</span></div></div>
-        </figure>
-        <figure class="insoles-own-photo"><img src="/assets/img/wyroby/wkladki-ortopedyczne.webp" alt="Dobór wkładki ortopedycznej z pacjentem w gabinecie Spondylus" width="900" height="900" loading="lazy" decoding="async"><figcaption><strong>Różne metody, także druk 3D.</strong> Metodę wykonania omawiamy po badaniu. Przy odbiorze sprawdzamy dopasowanie i&nbsp;przekazujemy wskazówki użytkowania.</figcaption></figure>
-        <div class="home-faq" id="druk-3d"><details><summary>Wkładki drukowane w&nbsp;3D — szczegóły <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Druk 3D jest jedną z&nbsp;dostępnych metod. Projekt powstaje na podstawie badania, pomiarów i&nbsp;skanu stóp oraz ustalonych potrzeb. Po wykonaniu wkładek sprawdzamy dopasowanie i&nbsp;przekazujemy wskazówki użytkowania.</p><p>Dostępność metody i&nbsp;termin wykonania potwierdź podczas wizyty. Nie musisz wybierać technologii przed badaniem.</p></details></div>
-        <div class="insoles-premium-actions"><a class="btn btn--primary" href="#placowki-dobor">Umów badanie <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="home-text-link" href="/kontakt/#formularz">Zapytaj o&nbsp;wkładki indywidualne <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-      </article>
-      <article class="insoles-option--ready" id="wkladki-seryjne">
-        <div class="insoles-option__heading"><span class="insoles-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 21c-2.4 0-3.5-1.7-3.5-4 0-3 2-4.5 2-8 0-2.5 1.5-4 3.5-4S14 6.6 14 9c0 3.5-1 4.5-1 7.5 0 2.5-1.6 4.5-4.5 4.5z"/><circle cx="16.5" cy="5" r="1.3"/><circle cx="19" cy="7.8" r="1.1"/><circle cx="19.8" cy="11" r="1"/></svg></span><h3>Seryjne, czyli gotowe modele</h3></div>
+        <div class="nfz2__cta"><a class="btn btn--primary" href="#placowki-dobor">{{icon:calendar}}Umów badanie</a></div>
+        <a class="zao-info__link" href="kontakt.html#formularz">Zapytaj o&nbsp;wkładki indywidualne {{icon:arrow}}</a>
+      </li>
+      <li id="wkladki-seryjne">
+        {{ilu:ikona-podoskop|}}
+        <h3>Seryjne, czyli gotowe modele</h3>
         <p>Szeroka oferta wkładek ortopedycznych i&nbsp;profilaktycznych: m.in. wkładki pełne, półwkładki i&nbsp;podpiętki. Mają określony kształt i&nbsp;rozmiar, bez indywidualnego projektu.</p>
         <p>Pomożemy porównać modele. Dostępność i&nbsp;pomoc w&nbsp;doborze w&nbsp;placówce potwierdź przed przyjazdem.</p>
-        <p class="insoles-examples-label">Przykładowe wkładki seryjne w&nbsp;naszej ofercie:</p>
-        <div class="product-gallery"><figure class="product-example"><span class="product-example__image"><img src="/assets/img/produkty/insole-full.webp" srcset="/assets/img/produkty/insole-full-360.webp 270w, /assets/img/produkty/insole-full.webp 540w" sizes="(max-width: 600px) 80vw, 320px" alt="Gotowe wkładki pełne KAPS MASTER" width="540" height="720" loading="lazy" decoding="async"></span><figcaption>KAPS MASTER — wkładki pełne</figcaption></figure><figure class="product-example"><span class="product-example__image"><img src="/assets/img/produkty/insole-half.webp" srcset="/assets/img/produkty/insole-half-360.webp 270w, /assets/img/produkty/insole-half.webp 540w" sizes="(max-width: 600px) 80vw, 320px" alt="Gotowe półwkładki z pelotą KAPS RESTMED" width="540" height="720" loading="lazy" decoding="async"></span><figcaption>KAPS RESTMED — półwkładki</figcaption></figure></div>
-        <a class="btn btn--ghost" href="tel:+48665035035">Zapytaj o&nbsp;dobór w&nbsp;placówce</a>
-      </article>
-    </div>
+        <p><b>Przykładowe wkładki seryjne w&nbsp;naszej ofercie:</b></p>
+        <div class="zao-fotki">
+          <figure><span class="zao-foto"><img src="assets/img/produkty/insole-full.webp" srcset="assets/img/produkty/insole-full-360.webp 270w, assets/img/produkty/insole-full.webp 540w" sizes="(max-width: 600px) 80vw, 260px" alt="Gotowe wkładki pełne KAPS MASTER" width="540" height="720" loading="lazy" decoding="async"></span><figcaption>KAPS MASTER — wkładki pełne</figcaption></figure>
+          <figure><span class="zao-foto"><img src="assets/img/produkty/insole-half.webp" srcset="assets/img/produkty/insole-half-360.webp 270w, assets/img/produkty/insole-half.webp 540w" sizes="(max-width: 600px) 80vw, 260px" alt="Gotowe półwkładki z pelotą KAPS RESTMED" width="540" height="720" loading="lazy" decoding="async"></span><figcaption>KAPS RESTMED — półwkładki</figcaption></figure>
+        </div>
+        <div class="nfz2__cta"><a class="btn btn--ghost" href="tel:+48665035035">Zapytaj o&nbsp;dobór w&nbsp;placówce</a></div>
+      </li>
+    </ul>
   </div>
 </section>
 
-<section class="home-section" id="proces">
+<section class="section" id="proces">
   <div class="wrap">
-    <div class="home-heading"><div><p class="home-eyebrow">Od badania do użytkowania</p><h2>Dobór wkładek w&nbsp;4 krokach</h2></div><p>Odpowiednio dobrane wkładki mogą wpływać na ustawienie i&nbsp;obciążenie stóp, stawów skokowych oraz kolan, a&nbsp;w wybranych przypadkach kompensować różnicę długości kończyn. Możliwość i&nbsp;zakres korekcji ustalamy po badaniu.</p></div>
-    <ol class="insoles-flow" role="list" aria-label="Etapy doboru wkładek">
-      <li id="badanie"><span class="insoles-flow__symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M12 7v10M9 9.5h6M9.5 14.5h5"/></svg><b>1</b></span><div><h3>Badanie i&nbsp;rozmowa</h3><p>Oceniamy cały aparat ruchu i&nbsp;chód, poznajemy Twoje potrzeby.</p></div></li>
-      <li><span class="insoles-flow__symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><b>2</b></span><div><h3>Wybór rozwiązania</h3><p>Omawiamy rodzaj wkładek i&nbsp;ewentualną metodę wykonania.</p></div></li>
-      <li><span class="insoles-flow__symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 21c-2.4 0-3.5-1.7-3.5-4 0-3 2-4.5 2-8 0-2.5 1.5-4 3.5-4S14 6.6 14 9c0 3.5-1 4.5-1 7.5 0 2.5-1.6 4.5-4.5 4.5z"/><circle cx="16.5" cy="5" r="1.3"/><circle cx="19" cy="7.8" r="1.1"/><circle cx="19.8" cy="11" r="1"/></svg><b>3</b></span><div><h3>Dobór i&nbsp;dopasowanie</h3><p>Dobieramy model seryjny lub wykonujemy wkładki na zamówienie.</p></div></li>
-      <li><span class="insoles-flow__symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><b>4</b></span><div><h3>Zalecenia i&nbsp;kontrola</h3><p>Przekazujemy wskazówki. Podczas kontroli oceniamy komfort.</p></div></li>
+    <div class="head2">
+      <div><span class="kicker">Od badania do użytkowania</span><h2>Dobór wkładek w&nbsp;4 krokach</h2></div>
+      <p>Odpowiednio dobrane wkładki mogą wpływać na ustawienie i&nbsp;obciążenie stóp, stawów skokowych oraz kolan, a&nbsp;w wybranych przypadkach kompensować różnicę długości kończyn. Możliwość i&nbsp;zakres korekcji ustalamy po badaniu.</p>
+    </div>
+    <ol class="nfz2 zao-kroki" aria-label="Etapy doboru wkładek">
+      <li id="badanie"><span class="nfz2__ikona">{{ilu:diagnoza|}}<i>1</i></span><div><h3 class="kafel__t">Badanie i&nbsp;rozmowa</h3><p>Oceniamy cały aparat ruchu i&nbsp;chód, poznajemy Twoje potrzeby.</p></div></li>
+      <li><span class="nfz2__ikona">{{ilu:ikona-konsultacja|}}<i>2</i></span><div><h3 class="kafel__t">Wybór rozwiązania</h3><p>Omawiamy rodzaj wkładek i&nbsp;ewentualną metodę wykonania.</p></div></li>
+      <li><span class="nfz2__ikona">{{ilu:wkladka|}}<i>3</i></span><div><h3 class="kafel__t">Dobór i&nbsp;dopasowanie</h3><p>Dobieramy model seryjny lub wykonujemy wkładki na zamówienie.</p></div></li>
+      <li><span class="nfz2__ikona">{{ilu:kontrola|}}<i>4</i></span><div><h3 class="kafel__t">Zalecenia i&nbsp;kontrola</h3><p>Przekazujemy wskazówki. Podczas kontroli oceniamy komfort.</p></div></li>
     </ol>
-    <div class="insoles-detail home-faq"><details><summary>Więcej o&nbsp;badaniu, pomiarach i&nbsp;dopasowaniu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Fizjoterapeuta ocenia cały aparat ruchu: stopy w&nbsp;powiązaniu z&nbsp;ustawieniem i&nbsp;funkcją stawów skokowych, kolan, bioder, miednicy oraz kręgosłupa. Analizuje także sposób chodzenia. Pyta o&nbsp;dolegliwości, aktywność, obuwie, Twoje preferencje i&nbsp;doświadczenia z&nbsp;wcześniej używanymi wkładkami. Przy różnicy długości kończyn sposób i&nbsp;zakres kompensacji dobiera się indywidualnie na podstawie badania.</p><p>Przy wkładkach indywidualnych dobieramy metodę i&nbsp;potrzebne pomiary, w&nbsp;tym skan, gdy wymaga go dana metoda. Sam skan nie zastępuje badania i&nbsp;rozmowy. Sprawdzamy dopasowanie wkładek do stóp i&nbsp;obuwia. Podczas kontroli można omówić potrzebę zmian lub kolejnej pary.</p><p><a href="/zakres-uslug-diagnostycznych/">Poznaj diagnostykę stóp i&nbsp;postawy</a></p></details></div>
-  </div>
-</section>
-
-
-
-<section class="home-section" id="przygotowanie">
-  <div class="wrap insoles-practical">
-    <div><h2>Przed wizytą</h2><p>Zabierz buty, w&nbsp;których chcesz nosić wkładki, dotychczasową parę oraz wcześniejsze wyniki badań lub zalecenia, jeśli je masz.</p></div>
-    <div class="home-faq">
-      <details><summary>Pierwsza para lub kolejne wkładki <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Jeśli wybierasz wkładki pierwszy raz, opowiedz o&nbsp;swoich dolegliwościach, aktywności i&nbsp;obuwiu. Fizjoterapeuta przeprowadzi badanie i&nbsp;omówi możliwe rozwiązania.</p><p>Jeśli masz już wkładki, przynieś dotychczasową parę. Możemy ocenić dopasowanie i&nbsp;aktualne potrzeby. Zapytaj o&nbsp;możliwość wykonania kolejnej pary lub modyfikacji projektu po ponownej ocenie.</p></details>
-      <details id="koszt" open><summary>Cena badania, wkładek i&nbsp;refundacja <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Cenę badania sprawdzisz w <a href="/cennik/">cenniku placówek</a> oraz w&nbsp;kalendarzu rejestracji. Cena wkładek zależy od produktu lub metody wykonania. O&nbsp;cenę i&nbsp;dostępność modeli seryjnych zapytaj telefonicznie lub w&nbsp;placówce.</p><p>Przed zamówieniem potwierdź koszt wkładek, termin odbioru oraz to, jakie elementy doboru i&nbsp;kontroli obejmuje cena.</p><p>Nie każde wkładki podlegają refundacji. Finansowanie określonych wyrobów na zlecenie zależy od wskazań, uprawnień i&nbsp;obowiązujących limitów. Przed zakupem pomożemy sprawdzić warunki realizacji konkretnego zlecenia. <a href="/refundacja/">Sprawdź zasady refundacji</a>.</p></details>
+    <div class="zao-karta zao-pod">
+      <h3>Więcej o&nbsp;badaniu, pomiarach i&nbsp;dopasowaniu</h3>
+      <p>Fizjoterapeuta ocenia cały aparat ruchu: stopy w&nbsp;powiązaniu z&nbsp;ustawieniem i&nbsp;funkcją stawów skokowych, kolan, bioder, miednicy oraz kręgosłupa. Analizuje także sposób chodzenia. Pyta o&nbsp;dolegliwości, aktywność, obuwie, Twoje preferencje i&nbsp;doświadczenia z&nbsp;wcześniej używanymi wkładkami. Przy różnicy długości kończyn sposób i&nbsp;zakres kompensacji dobiera się indywidualnie na podstawie badania.</p>
+      <p>Przy wkładkach indywidualnych dobieramy metodę i&nbsp;potrzebne pomiary, w&nbsp;tym skan, gdy wymaga go dana metoda. Sam skan nie zastępuje badania i&nbsp;rozmowy. Sprawdzamy dopasowanie wkładek do stóp i&nbsp;obuwia. Podczas kontroli można omówić potrzebę zmian lub kolejnej pary.</p>
+      <p><a class="link-arrow" href="zakres-uslug-diagnostycznych.html">Poznaj diagnostykę stóp i&nbsp;postawy {{icon:arrow}}</a></p>
     </div>
   </div>
 </section>
 
-<section class="home-section" id="faq">
-  <div class="wrap">
-    <div class="home-heading"><div><h2>Pytania o&nbsp;dobór wkładek ortopedycznych</h2></div></div>
-    <div class="home-faq">
-      <details><summary>Skąd mam wiedzieć, czy potrzebuję wkładek seryjnych czy indywidualnych?</summary><p>Nie musisz decydować przed wizytą. Ocena całego aparatu ruchu i&nbsp;rozmowa o&nbsp;potrzebach, aktywności, obuwiu oraz preferencjach pozwalają omówić odpowiedni rodzaj wkładek. Dostępność szerokiej oferty nie oznacza, że każdy potrzebuje rozwiązania wykonywanego na zamówienie.</p></details>
-      <details><summary>Czy wszystkie wkładki indywidualne są drukowane w&nbsp;3D?</summary><p>Nie. W&nbsp;Spondylusie wykonujemy wkładki indywidualne różnymi metodami. Druk 3D jest jedną z&nbsp;nich; wybór metody omawiamy po badaniu i&nbsp;poznaniu Twoich potrzeb.</p></details>
-      <details><summary>Czy jedna para wkładek będzie pasować do wszystkich butów?</summary><p>Dopasowanie zależy także od obuwia. Przynieś buty, w&nbsp;których planujesz używać wkładek, i&nbsp;powiedz, jeśli chcesz przekładać je między różnymi parami. Podczas doboru omówimy dostępne możliwości.</p></details>
-      <details><summary>Czy mogę zamówić kolejną parę takich samych wkładek?</summary><p>Zapytaj o&nbsp;taką możliwość i&nbsp;przynieś dotychczasowe wkładki. Przy modelu seryjnym sprawdzimy jego dostępność. Przy wkładkach indywidualnych omówimy, czy dotychczasowy projekt odpowiada aktualnym potrzebom, czy wymaga ponownej oceny i&nbsp;zmian.</p></details>
-      <details><summary>Czy oferujecie wkładki osobom z&nbsp;cukrzycą?</summary><p>Tak, oferujemy również wkładki indywidualne osobom z&nbsp;cukrzycą. Możliwość wykonania, dobór rozwiązania i&nbsp;ewentualne finansowanie zależą od indywidualnych wskazań. Podczas wizyty poinformuj o&nbsp;cukrzycy i&nbsp;otrzymanych zaleceniach.</p></details>
-      <details><summary>Jak sprawdzić cenę i&nbsp;termin wykonania wkładek?</summary><p>Ceny i&nbsp;dostępność gotowych modeli potwierdzisz telefonicznie lub w&nbsp;placówce. W&nbsp;przypadku wkładek indywidualnych koszt oraz termin potwierdzamy dla wybranego rozwiązania. <a href="/kontakt/#formularz">Zapytaj o&nbsp;dobór wkładek</a> lub zadzwoń: <a href="tel:+48665035035">665 035 035</a>.</p></details>
+<section class="section section--soft" id="przygotowanie">
+  <div class="wrap faq">
+    <div class="faq__intro">
+      <h2>Przed wizytą</h2>
+      <p>Zabierz buty, w&nbsp;których chcesz nosić wkładki, dotychczasową parę oraz wcześniejsze wyniki badań lub zalecenia, jeśli je masz.</p>
+    </div>
+    <div class="faq__lista">
+      <details class="acc faq__item"><summary><span class="faq__q">Pierwsza para lub kolejne wkładki</span><span class="faq__ikona" aria-hidden="true"></span></summary><div class="acc__body"><p>Jeśli wybierasz wkładki pierwszy raz, opowiedz o&nbsp;swoich dolegliwościach, aktywności i&nbsp;obuwiu. Fizjoterapeuta przeprowadzi badanie i&nbsp;omówi możliwe rozwiązania.</p><p>Jeśli masz już wkładki, przynieś dotychczasową parę. Możemy ocenić dopasowanie i&nbsp;aktualne potrzeby. Zapytaj o&nbsp;możliwość wykonania kolejnej pary lub modyfikacji projektu po ponownej ocenie.</p></div></details>
+      <details class="acc faq__item" id="koszt" open><summary><span class="faq__q">Cena badania, wkładek i&nbsp;refundacja</span><span class="faq__ikona" aria-hidden="true"></span></summary><div class="acc__body"><p>Cenę badania sprawdzisz w <a href="cennik.html">cenniku placówek</a> oraz w&nbsp;kalendarzu rejestracji. Cena wkładek zależy od produktu lub metody wykonania. O&nbsp;cenę i&nbsp;dostępność modeli seryjnych zapytaj telefonicznie lub w&nbsp;placówce.</p><p>Przed zamówieniem potwierdź koszt wkładek, termin odbioru oraz to, jakie elementy doboru i&nbsp;kontroli obejmuje cena.</p><p>Nie każde wkładki podlegają refundacji. Finansowanie określonych wyrobów na zlecenie zależy od wskazań, uprawnień i&nbsp;obowiązujących limitów. Przed zakupem pomożemy sprawdzić warunki realizacji konkretnego zlecenia. <a href="refundacja.html">Sprawdź zasady refundacji</a>.</p></div></details>
     </div>
   </div>
 </section>
 
-<section class="home-section home-section--soft" id="kontakt-wkladki">
-  <div class="wrap">
-    <div class="home-heading"><div><h2>Zacznij od swoich potrzeb</h2></div><p>Umów badanie albo skontaktuj się z&nbsp;nami, jeśli chcesz ustalić miejsce doboru, dostępność modelu lub kolejne kroki.</p></div>
-    <div class="equipment-actions"><a class="btn btn--primary" href="#placowki-dobor">Umów badanie</a><a class="btn btn--ghost" href="/kontakt/#formularz">Zapytaj o&nbsp;dobór wkładek</a><a class="btn btn--ghost" href="tel:+48665035035">665 035 035</a></div>
-    <p class="contact-help">Możesz też napisać na <a href="mailto:doktor@spondylus.pl">doktor@spondylus.pl</a>.</p>
+<section class="section" id="faq">
+  <div class="wrap faq">
+    <div class="faq__intro">
+      <h2>Pytania o&nbsp;dobór wkładek ortopedycznych</h2>
+      <div class="faq__kontakt">
+        <span>Nie ma tu Twojego pytania?</span>
+        <a class="faq__tel" href="tel:+48665035035">{{icon:phone}}665 035 035</a>
+        <small>Jedna infolinia dla wszystkich placówek</small>
+      </div>
+    </div>
+    <div class="faq__lista">
+      <details class="acc faq__item"><summary><span class="faq__q">Skąd mam wiedzieć, czy potrzebuję wkładek seryjnych czy indywidualnych?</span><span class="faq__ikona" aria-hidden="true"></span></summary><div class="acc__body"><p>Nie musisz decydować przed wizytą. Ocena całego aparatu ruchu i&nbsp;rozmowa o&nbsp;potrzebach, aktywności, obuwiu oraz preferencjach pozwalają omówić odpowiedni rodzaj wkładek. Dostępność szerokiej oferty nie oznacza, że każdy potrzebuje rozwiązania wykonywanego na zamówienie.</p></div></details>
+      <details class="acc faq__item"><summary><span class="faq__q">Czy wszystkie wkładki indywidualne są drukowane w&nbsp;3D?</span><span class="faq__ikona" aria-hidden="true"></span></summary><div class="acc__body"><p>Nie. W&nbsp;Spondylusie wykonujemy wkładki indywidualne różnymi metodami. Druk 3D jest jedną z&nbsp;nich; wybór metody omawiamy po badaniu i&nbsp;poznaniu Twoich potrzeb.</p></div></details>
+      <details class="acc faq__item"><summary><span class="faq__q">Czy jedna para wkładek będzie pasować do wszystkich butów?</span><span class="faq__ikona" aria-hidden="true"></span></summary><div class="acc__body"><p>Dopasowanie zależy także od obuwia. Przynieś buty, w&nbsp;których planujesz używać wkładek, i&nbsp;powiedz, jeśli chcesz przekładać je między różnymi parami. Podczas doboru omówimy dostępne możliwości.</p></div></details>
+      <details class="acc faq__item"><summary><span class="faq__q">Czy mogę zamówić kolejną parę takich samych wkładek?</span><span class="faq__ikona" aria-hidden="true"></span></summary><div class="acc__body"><p>Zapytaj o&nbsp;taką możliwość i&nbsp;przynieś dotychczasowe wkładki. Przy modelu seryjnym sprawdzimy jego dostępność. Przy wkładkach indywidualnych omówimy, czy dotychczasowy projekt odpowiada aktualnym potrzebom, czy wymaga ponownej oceny i&nbsp;zmian.</p></div></details>
+      <details class="acc faq__item"><summary><span class="faq__q">Czy oferujecie wkładki osobom z&nbsp;cukrzycą?</span><span class="faq__ikona" aria-hidden="true"></span></summary><div class="acc__body"><p>Tak, oferujemy również wkładki indywidualne osobom z&nbsp;cukrzycą. Możliwość wykonania, dobór rozwiązania i&nbsp;ewentualne finansowanie zależą od indywidualnych wskazań. Podczas wizyty poinformuj o&nbsp;cukrzycy i&nbsp;otrzymanych zaleceniach.</p></div></details>
+      <details class="acc faq__item"><summary><span class="faq__q">Jak sprawdzić cenę i&nbsp;termin wykonania wkładek?</span><span class="faq__ikona" aria-hidden="true"></span></summary><div class="acc__body"><p>Ceny i&nbsp;dostępność gotowych modeli potwierdzisz telefonicznie lub w&nbsp;placówce. W&nbsp;przypadku wkładek indywidualnych koszt oraz termin potwierdzamy dla wybranego rozwiązania. <a href="kontakt.html#formularz">Zapytaj o&nbsp;dobór wkładek</a> lub zadzwoń: <a href="tel:+48665035035">665 035 035</a>.</p></div></details>
+    </div>
   </div>
 </section>
 
-<section class="home-section related-section" id="powiazane-wyroby"><div class="wrap"><div class="home-heading"><div><h2>Badanie, terapia i&nbsp;obuwie</h2></div></div><div class="related-links"><a href="/zakres-uslug-diagnostycznych/">Diagnostyka stóp i&nbsp;postawy</a><a href="/rehabilitacja-2/">Rehabilitacja</a><a href="/obuwie-zdrowotne/">Obuwie zdrowotne i&nbsp;ortopedyczne</a></div></div></section>
+<section class="section section--soft" id="powiazane-wyroby">
+  <div class="wrap">
+    <div class="head2">
+      <h2>Badanie, terapia i&nbsp;obuwie</h2>
+    </div>
+    <ul class="linki-prog linki-prog--waski">
+      <li><a href="zakres-uslug-diagnostycznych.html">{{ilu:diagnoza|}}<b>Diagnostyka stóp i&nbsp;postawy</b></a></li>
+      <li><a href="rehabilitacja-2.html">{{ilu:terapia|}}<b>Rehabilitacja</b></a></li>
+      <li><a href="obuwie-zdrowotne.html">{{ilu:obuwie|}}<b>Obuwie zdrowotne i&nbsp;ortopedyczne</b></a></li>
+    </ul>
+  </div>
+</section>
+
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="cta-band">
+      <div><h2>Zacznij od swoich potrzeb</h2><p>Umów badanie albo skontaktuj się z&nbsp;nami, jeśli chcesz ustalić miejsce doboru, dostępność modelu lub kolejne kroki.</p><p>Możesz też napisać na <a href="mailto:doktor@spondylus.pl">doktor@spondylus.pl</a>.</p></div>
+      <div class="cta-band__actions"><a class="btn btn--light" href="#placowki-dobor">{{icon:calendar}}Umów badanie</a><a class="btn btn--outline-light" href="kontakt.html#formularz">Zapytaj o&nbsp;dobór wkładek</a><a class="btn btn--outline-light" href="tel:+48665035035">{{icon:phone}}665 035 035</a></div>
+    </div>
+  </div>
+</section>

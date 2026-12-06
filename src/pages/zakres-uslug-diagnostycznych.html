@@ -5,14 +5,14 @@
 
 <section class="page-hero">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span class="crumbs__sep" aria-hidden="true">/</span><a href="/oferta/">Oferta</a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page">Diagnostyka</span></nav>
+    {{okruszki}}
     <div class="page-hero__grid">
       <div>
-        <h1>Diagnostyka wad postawy i&nbsp;aparatu ruchu</h1>
-        <p class="page-hero__lead">Komputerowe badanie stóp, diagnostyka posturalna, badania dla sportowców i&nbsp;dzieci. Wynik, który pokazuje, od czego zacząć terapię.</p>
-        <div class="page-hero__cta"><button class="btn btn--primary" type="button" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów badanie</button><a class="btn btn--ghost" href="tel:+48665035035"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>665 035 035</a></div>
+        <h1>Diagnostyka wad postawy i aparatu ruchu</h1>
+        <p class="page-hero__lead">Komputerowe badanie stóp, diagnostyka posturalna, badania dla sportowców i dzieci. Wynik, który pokazuje, od czego zacząć terapię.</p>
+        <div class="page-hero__cta"><button class="btn btn--primary" type="button" data-book>{{icon:calendar}}Umów badanie</button><a class="btn btn--ghost" href="tel:+48665035035">{{icon:phone}}665 035 035</a></div>
       </div>
-      <div class="page-hero__media page-hero__media--ilu" aria-hidden="true"><img class="ilu ilu--scena" src="/assets/img/ilu/scena-diagnostyka.webp" alt="" width="885" height="960" loading="lazy"></div>
+      <div class="page-hero__media page-hero__media--ilu" aria-hidden="true">{{ilu:scena-diagnostyka|ilu-kolo-diagnostyka}}</div>
     </div>
   </div>
 </section>
@@ -23,8 +23,8 @@
       <h2>Diagnoza przed każdą terapią</h2>
     </div>
     <div class="prose">
-<p>Diagnostyka medyczna stanowi kluczowy element naszych profilaktycznych działań zdrowotnych i&nbsp;w wielu przypadkach pozwala zapobiegać lub w&nbsp;porę reagować na pojawiające się nieprawidłowości. Jest również niezbędnym wstępem dla każdego procesu terapeutycznego i&nbsp;rehabilitacyjnego realizowanego z&nbsp;Pacjentem, a&nbsp;jej kompleksowość ma ogromne znaczenie dla planowania działań medycznych.</p>
-<p>W&nbsp;naszych gabinetach w&nbsp;Szczecinie wykorzystujemy nowoczesne narzędzia diagnostyczne, dostarczające precyzyjnych informacji, a&nbsp;zespół naszych specjalistów wciąż poszerza swoje kompetencje, podążając z&nbsp;duchem nowoczesnej medycyny.</p>
+<p>Diagnostyka medyczna stanowi kluczowy element naszych profilaktycznych działań zdrowotnych i w wielu przypadkach pozwala zapobiegać lub w porę reagować na pojawiające się nieprawidłowości. Jest również niezbędnym wstępem dla każdego procesu terapeutycznego i rehabilitacyjnego realizowanego z Pacjentem, a jej kompleksowość ma ogromne znaczenie dla planowania działań medycznych.</p>
+<p>W naszych gabinetach w Szczecinie wykorzystujemy nowoczesne narzędzia diagnostyczne, dostarczające precyzyjnych informacji, a zespół naszych specjalistów wciąż poszerza swoje kompetencje, podążając z duchem nowoczesnej medycyny.</p>
     </div>
   </div>
 </section>
@@ -33,32 +33,32 @@
   <div class="wrap">
     <div class="head2">
       <h2>Diagnostyka aparatu ruchu</h2>
-      <p>W&nbsp;ramach usług diagnostycznych w&nbsp;tym obszarze wykonujemy badania w&nbsp;zakresie:</p>
+      <p>W ramach usług diagnostycznych w tym obszarze wykonujemy badania w zakresie:</p>
     </div>
     <ul class="metody">
-      <li><img class="ilu" src="/assets/img/ilu/ikona-mata.webp" alt="" width="256" height="256" loading="lazy">
+      <li>{{ilu:ikona-mata|}}
         <h3>Komputerowe badanie stóp</h3>
-        <p>Cyfrowe maty pedobarograficzne pozwalają na dokładny pomiar obciążeń występujących w&nbsp;obrębie stóp Pacjenta oraz parametrów jego równowagi (stabilometria).</p>
-        <ul><li>pomiary w&nbsp;pozycji statycznej oraz dynamicznej (analiza chodu)</li><li>w&nbsp;przypadku stwierdzenia nieprawidłowości wyniki pozwalają na indywidualne zaopatrzenie ortopedyczne Pacjenta, np. we wkładki ortopedyczne</li></ul>
+        <p>Cyfrowe maty pedobarograficzne pozwalają na dokładny pomiar obciążeń występujących w obrębie stóp Pacjenta oraz parametrów jego równowagi (stabilometria).</p>
+        <ul><li>pomiary w pozycji statycznej oraz dynamicznej (analiza chodu)</li><li>w przypadku stwierdzenia nieprawidłowości wyniki pozwalają na indywidualne zaopatrzenie ortopedyczne Pacjenta, np. we wkładki ortopedyczne</li></ul>
       </li>
-      <li><img class="ilu" src="/assets/img/ilu/diagnoza.webp" alt="" width="256" height="256" loading="lazy">
+      <li>{{ilu:diagnoza|}}
         <h3>Diagnostyka posturalna</h3>
         <p>Obejmuje cały zakres naszego aparatu ruchu. Diagnostykę komputerową stóp uzupełniamy:</p>
-        <ul><li>oceną funkcjonalną pozostałych obszarów aparatu ruchu: kolan, miednicy, kręgosłupa</li><li>badaniem zakresów ruchomości stawów z&nbsp;zastosowaniem cyfrowych czujników sensomotorycznych</li></ul>
-        <p>Specjalista otrzymuje wyniki pozwalające na analizę wzajemnego wpływu poszczególnych obszarów układu kostno-mięśniowego. Wyniki są jednym z&nbsp;elementów planowania <a href="/rehabilitacja-2/">rehabilitacji</a> i&nbsp;wymagają interpretacji w&nbsp;połączeniu z&nbsp;wywiadem oraz badaniem.</p>
+        <ul><li>oceną funkcjonalną pozostałych obszarów aparatu ruchu: kolan, miednicy, kręgosłupa</li><li>badaniem zakresów ruchomości stawów z zastosowaniem cyfrowych czujników sensomotorycznych</li></ul>
+        <p>Specjalista otrzymuje wyniki pozwalające na analizę wzajemnego wpływu poszczególnych obszarów układu kostno-mięśniowego. Wyniki są jednym z elementów planowania <a href="rehabilitacja-2.html">rehabilitacji</a> i wymagają interpretacji w połączeniu z wywiadem oraz badaniem.</p>
       </li>
-      <li><img class="ilu" src="/assets/img/ilu/program-dzieci.webp" alt="" width="256" height="256" loading="lazy">
-        <h3>Wady postawy u&nbsp;najmłodszych</h3>
-        <p>Ocena postawy u&nbsp;dzieci do 6. roku życia uwzględnia etap rozwoju i&nbsp;obserwacje rodzica. Termin kolejnej kontroli dobiera specjalista do wyniku badania oraz potrzeb dziecka.</p>
-        <ul><li>pomaga ocenić postawę i&nbsp;sposób poruszania się dziecka</li><li>w&nbsp;przypadku nieprawidłowości pozwala na szybką reakcję terapeutyczną i&nbsp;korekcyjną</li></ul>
-        <p>Badamy dzieci także w&nbsp;przedszkolach, w&nbsp;programie <a href="/zdrowa-nozka-i-kregoslup/">Zdrowa Nóżka i&nbsp;Kręgosłup</a>.</p>
+      <li>{{ilu:program-dzieci|}}
+        <h3>Wady postawy u najmłodszych</h3>
+        <p>Ocena postawy u dzieci do 6. roku życia uwzględnia etap rozwoju i obserwacje rodzica. Termin kolejnej kontroli dobiera specjalista do wyniku badania oraz potrzeb dziecka.</p>
+        <ul><li>pomaga ocenić postawę i sposób poruszania się dziecka</li><li>w przypadku nieprawidłowości pozwala na szybką reakcję terapeutyczną i korekcyjną</li></ul>
+        <p>Badamy dzieci także w przedszkolach, w programie <a href="zdrowa-nozka-i-kregoslup.html">Zdrowa Nóżka i Kręgosłup</a>.</p>
       </li>
     </ul>
     <ul class="galeria galeria--4">
-      <li><img src="/assets/img/uslugi/zakres-uslug-diagnostycznych/diagnostyka-4.webp" alt="Specjalista omawia budowę stopy na modelu" width="800" height="800" loading="lazy"></li>
-      <li><img src="/assets/img/uslugi/zakres-uslug-diagnostycznych/diagnostyka-3.webp" alt="Specjalista ocenia postawę pacjenta" width="800" height="800" loading="lazy"></li>
-      <li><img src="/assets/img/uslugi/zakres-uslug-diagnostycznych/diagnostyka-2.webp" alt="Aparat USG w gabinecie" width="800" height="800" loading="lazy"></li>
-      <li><img src="/assets/img/uslugi/zakres-uslug-diagnostycznych/diagnostyka-1.webp" alt="Badanie USG kolana" width="800" height="800" loading="lazy"></li>
+      <li><img src="assets/img/uslugi/zakres-uslug-diagnostycznych/diagnostyka-4.webp" alt="Specjalista omawia budowę stopy na modelu" width="800" height="800" loading="lazy"></li>
+      <li><img src="assets/img/uslugi/zakres-uslug-diagnostycznych/diagnostyka-3.webp" alt="Specjalista ocenia postawę pacjenta" width="800" height="800" loading="lazy"></li>
+      <li><img src="assets/img/uslugi/zakres-uslug-diagnostycznych/diagnostyka-2.webp" alt="Aparat USG w gabinecie" width="800" height="800" loading="lazy"></li>
+      <li><img src="assets/img/uslugi/zakres-uslug-diagnostycznych/diagnostyka-1.webp" alt="Badanie USG kolana" width="800" height="800" loading="lazy"></li>
     </ul>
   </div>
 </section>
@@ -67,13 +67,13 @@
   <div class="wrap zao-refund">
     <div>
       <h2>Diagnostyka sportowa</h2>
-      <p>Badania osób aktywnych pomagają ocenić stan zdrowia i&nbsp;ustalić, czy potrzebna jest dalsza diagnostyka. Zakres oceny zależy m.in. od dyscypliny, wieku, objawów i&nbsp;celu wizyty. Sam prawidłowy wynik badania nie wyklucza wszystkich zagrożeń związanych z&nbsp;aktywnością.</p>
-      <p>Jeżeli badanie nie wnosi wątpliwości w&nbsp;zakresie stanu zdrowia sportowca, zakończone jest orzeczeniem lekarskim w&nbsp;postaci wpisu do książeczki sportowca. W&nbsp;przypadku nieprawidłowości Pacjent kierowany jest do właściwych specjalistów, np. fizjoterapeuty, ortopedy, kardiologa, pulmonologa.</p>
+      <p>Badania osób aktywnych pomagają ocenić stan zdrowia i ustalić, czy potrzebna jest dalsza diagnostyka. Zakres oceny zależy m.in. od dyscypliny, wieku, objawów i celu wizyty. Sam prawidłowy wynik badania nie wyklucza wszystkich zagrożeń związanych z aktywnością.</p>
+      <p>Jeżeli badanie nie wnosi wątpliwości w zakresie stanu zdrowia sportowca, zakończone jest orzeczeniem lekarskim w postaci wpisu do książeczki sportowca. W przypadku nieprawidłowości Pacjent kierowany jest do właściwych specjalistów, np. fizjoterapeuty, ortopedy, kardiologa, pulmonologa.</p>
     </div>
     <ul class="sygnaly">
-      <li><h3 class="kafel__t">Badanie posturalne</h3><span>W&nbsp;zakresie opisanym przy diagnostyce aparatu ruchu.</span></li>
+      <li><h3 class="kafel__t">Badanie posturalne</h3><span>W zakresie opisanym przy diagnostyce aparatu ruchu.</span></li>
       <li><h3 class="kafel__t">Diagnostyka spirometryczna</h3><span>Pozwala na określenie wydolności oddechowej sportowca.</span></li>
-      <li><h3 class="kafel__t">Diagnostyka kardiologiczna EKG</h3><span>W&nbsp;trybie spoczynkowym, uzupełniona badaniem SDS, określającym ryzyko nagłej śmierci sercowej sportowca.</span></li>
+      <li><h3 class="kafel__t">Diagnostyka kardiologiczna EKG</h3><span>W trybie spoczynkowym, uzupełniona badaniem SDS, określającym ryzyko nagłej śmierci sercowej sportowca.</span></li>
     </ul>
   </div>
 </section>
@@ -81,20 +81,20 @@
 <section class="section section--soft">
   <div class="wrap">
     <div class="head2">
-      <h2>Stopy, postępy terapii i&nbsp;badania dodatkowe</h2>
-      <p>Zdrowie Pacjenta jest dla nas najważniejsze, dlatego zawsze dbamy o&nbsp;uzyskanie kompletnego obrazu jego stanu zdrowia.</p>
+      <h2>Stopy, postępy terapii i badania dodatkowe</h2>
+      <p>Zdrowie Pacjenta jest dla nas najważniejsze, dlatego zawsze dbamy o uzyskanie kompletnego obrazu jego stanu zdrowia.</p>
     </div>
     <ul class="metody">
-      <li><img class="ilu" src="/assets/img/ilu/ikona-stopa-lupa.webp" alt="" width="256" height="256" loading="lazy">
+      <li>{{ilu:ikona-stopa-lupa|}}
         <h3>Diagnostyka podologiczna</h3>
-        <p>Ocena zaburzeń w&nbsp;obrębie stopy i&nbsp;stawu skokowo-goleniowego Pacjenta. Podczas diagnostyki wykonuje się badanie czucia powierzchownego oraz pomiar wskaźnika kostka-ramię (ABI), podstawowe w&nbsp;ocenie tętnic obwodowych i&nbsp;ryzyka sercowo-naczyniowego.</p>
+        <p>Ocena zaburzeń w obrębie stopy i stawu skokowo-goleniowego Pacjenta. Podczas diagnostyki wykonuje się badanie czucia powierzchownego oraz pomiar wskaźnika kostka-ramię (ABI), podstawowe w ocenie tętnic obwodowych i ryzyka sercowo-naczyniowego.</p>
         <p>Wyniki pozwalają również stwierdzić zespół stopy cukrzycowej lub jego ryzyko na wczesnym etapie rozwoju.</p>
       </li>
-      <li><img class="ilu" src="/assets/img/ilu/ikona-usg.webp" alt="" width="256" height="256" loading="lazy">
+      <li>{{ilu:ikona-usg|}}
         <h3>USG postępów terapii</h3>
-        <p>W&nbsp;ocenie układu nerwowo-mięśniowego i&nbsp;postępów terapii nasi specjaliści wykorzystują m.in. USG RUSI (Rehabilitative Ultrasound Imaging). Zastosowanie badania zależy od potrzeb danego procesu rehabilitacji.</p>
+        <p>W ocenie układu nerwowo-mięśniowego i postępów terapii nasi specjaliści wykorzystują m.in. USG RUSI (Rehabilitative Ultrasound Imaging). Zastosowanie badania zależy od potrzeb danego procesu rehabilitacji.</p>
       </li>
-      <li><img class="ilu" src="/assets/img/ilu/dokumenty.webp" alt="" width="256" height="256" loading="lazy">
+      <li>{{ilu:dokumenty|}}
         <h3>Pogłębienie diagnostyki</h3>
         <p>Gdy prawidłowa strategia rehabilitacyjna wymaga pogłębienia informacji diagnostycznej, nasi specjaliści zlecają dodatkowe badania:</p>
         <ul><li>obrazowanie RTG</li><li>rezonans magnetyczny</li><li>tomografia komputerowa</li><li>diagnostyka laboratoryjna</li></ul>
@@ -106,23 +106,35 @@
 <section class="section">
   <div class="wrap wrap--tekst">
     <div class="prose">
-<h2>Jak przygotować się do badania stóp i&nbsp;postawy?</h2>
-<p>Zabierz posiadane wyniki badań, używane wkładki oraz obuwie, w&nbsp;którym najczęściej chodzisz lub uprawiasz sport. Wybierz strój umożliwiający swobodny ruch i&nbsp;ocenę postawy. Przy badaniu dziecka przygotuj informacje o&nbsp;jego rozwoju i&nbsp;zauważonych trudnościach.</p>
+<h2>Jak przygotować się do badania stóp i postawy?</h2>
+<p>Zabierz posiadane wyniki badań, używane wkładki oraz obuwie, w którym najczęściej chodzisz lub uprawiasz sport. Wybierz strój umożliwiający swobodny ruch i ocenę postawy. Przy badaniu dziecka przygotuj informacje o jego rozwoju i zauważonych trudnościach.</p>
 <p>Przy zapisie podaj cel: ocenę postawy, dolegliwości stóp, dobór wkładek lub badanie związane ze sportem. Rejestracja potwierdzi dostępność odpowiedniej usługi oraz ewentualne dodatkowe przygotowanie.</p>
-<h2>Co oznacza wynik i&nbsp;co dalej?</h2>
-<p>Pomiar komputerowy jest częścią oceny, a&nbsp;nie samodzielną decyzją o&nbsp;leczeniu. Specjalista zestawia wynik z&nbsp;wywiadem i&nbsp;badaniem. Dalsze zalecenia mogą dotyczyć ćwiczeń, rehabilitacji, doboru wkładek, kontroli albo konsultacji lekarskiej. Nie każda osoba po badaniu potrzebuje wkładek.</p>
-<div class="home-actions"><a class="btn btn--ghost" href="/wkladki-ortopedyczne/#proces">Zobacz proces doboru wkładek</a><a class="btn btn--ghost" href="/kontakt/#formularz">Zapytaj o&nbsp;badanie</a></div>
+<h2>Co oznacza wynik i co dalej?</h2>
+<p>Pomiar komputerowy jest częścią oceny, a nie samodzielną decyzją o leczeniu. Specjalista zestawia wynik z wywiadem i badaniem. Dalsze zalecenia mogą dotyczyć ćwiczeń, rehabilitacji, doboru wkładek, kontroli albo konsultacji lekarskiej. Nie każda osoba po badaniu potrzebuje wkładek.</p>
+<div class="page-hero__cta"><a class="btn btn--ghost" href="wkladki-ortopedyczne.html#proces">Zobacz proces doboru wkładek</a><a class="btn btn--ghost" href="kontakt.html#formularz">{{icon:mail}}Zapytaj o badanie</a></div>
     </div>
+  </div>
+</section>
+
+<section class="section section--soft" id="powiazane-wyroby">
+  <div class="wrap">
+    <div class="head2">
+      <div><span class="kicker">Wsparcie poza gabinetem</span><h2>Od badania do indywidualnego doboru</h2></div>
+      <p>Dobór wyrobów zależy od indywidualnych potrzeb i zaleceń specjalisty. Poznaj powiązane usługi oraz grupy produktów.</p>
+    </div>
+    <ul class="obszary obszary--3">
+      <li><a href="wkladki-ortopedyczne.html">{{ilu:wkladka|}}<h3>Wkładki indywidualne i seryjne</h3><span class="obszary__wiecej">Zobacz {{icon:arrow}}</span></a></li>
+      <li><a href="obuwie-zdrowotne.html">{{ilu:obuwie|}}<h3>Obuwie zdrowotne</h3><span class="obszary__wiecej">Zobacz {{icon:arrow}}</span></a></li>
+      <li><a href="podologia.html">{{ilu:kolo-podologia|}}<h3>Podologia</h3><span class="obszary__wiecej">Zobacz {{icon:arrow}}</span></a></li>
+    </ul>
   </div>
 </section>
 
 <section style="padding-bottom:0">
   <div class="wrap">
     <div class="cta-band">
-      <div><h2>Umów wizytę</h2><p>Rejestracja dobierze specjalistę i&nbsp;najbliższy termin w&nbsp;Szczecinie lub Koszalinie.</p></div>
-      <div class="cta-band__actions"><a class="btn btn--light" href="tel:+48665035035"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>665 035 035</a><button class="btn btn--outline-light" type="button" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button></div>
+      <div><h2>Umów wizytę</h2><p>Rejestracja dobierze specjalistę i najbliższy termin w Szczecinie lub Koszalinie.</p></div>
+      <div class="cta-band__actions"><a class="btn btn--light" href="tel:+48665035035">{{icon:phone}}665 035 035</a><button class="btn btn--outline-light" type="button" data-book>{{icon:calendar}}Umów wizytę</button></div>
     </div>
   </div>
 </section>
-
-<section class="home-section home-section--soft related-section" id="powiazane-wyroby"><div class="wrap"><div class="home-heading"><div><p class="home-eyebrow">Wsparcie poza gabinetem</p><h2>Od badania do indywidualnego doboru</h2></div><p>Dobór wyrobów zależy od indywidualnych potrzeb i&nbsp;zaleceń specjalisty. Poznaj powiązane usługi oraz grupy produktów.</p></div><div class="related-links"><a href="/wkladki-ortopedyczne/">Wkładki indywidualne i&nbsp;seryjne</a><a href="/obuwie-zdrowotne/">Obuwie zdrowotne</a><a href="/podologia/">Podologia</a></div></div></section>

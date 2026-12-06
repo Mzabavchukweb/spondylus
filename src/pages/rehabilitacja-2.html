@@ -5,14 +5,14 @@
 
 <section class="page-hero">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span class="crumbs__sep" aria-hidden="true">/</span><a href="/oferta/">Oferta</a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page">Rehabilitacja</span></nav>
+    {{okruszki}}
     <div class="page-hero__grid">
       <div>
-        <h1>Rehabilitacja w&nbsp;Szczecinie i&nbsp;Koszalinie</h1>
-        <p class="page-hero__lead">Fizjoterapia ortopedyczna, pourazowa, pooperacyjna i&nbsp;neurologiczna. Terapia dobrana po diagnostyce, metody manualne i&nbsp;fizykalne.</p>
-        <div class="page-hero__cta"><button class="btn btn--primary" type="button" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button><a class="btn btn--ghost" href="tel:+48665035035"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>665 035 035</a></div>
+        <h1>Rehabilitacja w Szczecinie i Koszalinie</h1>
+        <p class="page-hero__lead">Fizjoterapia ortopedyczna, pourazowa, pooperacyjna i neurologiczna. Terapia dobrana po diagnostyce, metody manualne i fizykalne.</p>
+        <div class="page-hero__cta"><button class="btn btn--primary" type="button" data-book>{{icon:calendar}}Umów wizytę</button><a class="btn btn--ghost" href="tel:+48665035035">{{icon:phone}}665 035 035</a></div>
       </div>
-      <div class="page-hero__media page-hero__media--ilu" aria-hidden="true"><img class="ilu ilu--scena" src="/assets/img/ilu/scena-rehabilitacja.webp" alt="" width="960" height="874" loading="lazy"></div>
+      <div class="page-hero__media page-hero__media--ilu" aria-hidden="true">{{ilu:scena-rehabilitacja|ilu-kolo-rehabilitacja}}</div>
     </div>
   </div>
 </section>
@@ -21,11 +21,11 @@
   <div class="wrap zao-refund">
     <div>
       <h2>Ponad 30 lat przywracania sprawności</h2>
-      <p>Przywracanie sprawności naszych Pacjentów to obszar, w&nbsp;którym możemy pochwalić się ponad 30 letnim doświadczeniem. Sprawność fizyczna, a&nbsp;co często idzie w&nbsp;parze, również psychiczna, to bardzo ważny aspekt naszego życia, to ona jest jednym z&nbsp;kluczowych wyznaczników integracji w&nbsp;życiu społecznym.</p>
+      <p>Przywracanie sprawności naszych Pacjentów to obszar, w którym możemy pochwalić się ponad 30 letnim doświadczeniem. Sprawność fizyczna, a co często idzie w parze, również psychiczna, to bardzo ważny aspekt naszego życia, to ona jest jednym z kluczowych wyznaczników integracji w życiu społecznym.</p>
     </div>
     <div class="prose">
-<p>Rehabilitacja to szeroki zakres działań medycznych, kierowanych do wielu zróżnicowanych grup Pacjentów. Skuteczność działań rehabilitacyjnych uwarunkowana jest prawidłową i&nbsp;precyzyjną definicją problemu, który musimy rozwiązać. Dzięki rozbudowanej bazie diagnostycznej, nasze programy terapeutyczne mają bardzo indywidualny charakter i&nbsp;są dostosowane do specyficznych potrzeb naszych Pacjentów.</p>
-<p>Uzyskanie pełnej sprawności aparatu ruchu wymaga również stosowania bogatego katalogu czynności medycznych, ponieważ zintegrowane metody terapii niosą za sobą dużo większą skuteczność działania. Rozbudowany park urządzeń, wspomagających działania terapeutyczne, pozwala na wzmocnienie efektu działań oraz przyśpieszenie czasu osiągnięcia sprawności Pacjenta. Jako firma rehabilitacyjna posiadamy pełną ofertę sprzętu rehabilitacyjnego, w&nbsp;tym wielu produktów indywidualnego zaopatrzenia, które zwyczajnie ułatwiają życie naszych Pacjentów oraz wspomagają osiąganie sprawności.</p>
+<p>Rehabilitacja to szeroki zakres działań medycznych, kierowanych do wielu zróżnicowanych grup Pacjentów. Skuteczność działań rehabilitacyjnych uwarunkowana jest prawidłową i precyzyjną definicją problemu, który musimy rozwiązać. Dzięki rozbudowanej bazie diagnostycznej, nasze programy terapeutyczne mają bardzo indywidualny charakter i są dostosowane do specyficznych potrzeb naszych Pacjentów.</p>
+<p>Uzyskanie pełnej sprawności aparatu ruchu wymaga również stosowania bogatego katalogu czynności medycznych, ponieważ zintegrowane metody terapii niosą za sobą dużo większą skuteczność działania. Rozbudowany park urządzeń, wspomagających działania terapeutyczne, pozwala na wzmocnienie efektu działań oraz przyśpieszenie czasu osiągnięcia sprawności Pacjenta. Jako firma rehabilitacyjna posiadamy pełną ofertę sprzętu rehabilitacyjnego, w tym wielu produktów indywidualnego zaopatrzenia, które zwyczajnie ułatwiają życie naszych Pacjentów oraz wspomagają osiąganie sprawności.</p>
     </div>
   </div>
 </section>
@@ -34,32 +34,32 @@
   <div class="wrap">
     <div class="head2">
       <h2>Jakimi metodami pracujemy</h2>
-      <p>W&nbsp;naszych procesach medycznych wykorzystujemy zarówno metody manualne, jak i&nbsp;fizykalne.</p>
+      <p>W naszych procesach medycznych wykorzystujemy zarówno metody manualne, jak i fizykalne.</p>
     </div>
     <ul class="metody">
-      <li><img class="ilu" src="/assets/img/ilu/ikona-terapia-manualna.webp" alt="" width="256" height="256" loading="lazy">
+      <li>{{ilu:ikona-terapia-manualna|}}
         <h3>Terapia manualna</h3>
-        <p>To najbardziej istotna część procesów rehabilitacyjnych. Nasi specjaliści, poszukując rozwiązań skutkujących uzyskaniem sprawności Pacjenta, wykorzystują wiele metod, a&nbsp;wśród nich:</p>
-        <ul><li>eliminację blokad, przykurczów i&nbsp;sklejeń oraz zastojów limfatycznych (obrzęków)</li><li>rozluźnianie mięśniowo-powięziowe, manipulacje, mobilizacje oraz terapie punktów spustowych</li><li>kształcenie właściwych wzorców ruchu i&nbsp;postawy</li><li>regulację napięcia mięśniowego, np. stretching medyczny</li><li>wzmocnienie efektów terapii: ćwiczenia, stabilizacja centralna</li></ul>
-        <p>Podczas pracy z&nbsp;Pacjentami specjaliści analizują na bieżąco efekty pracy, wykorzystując systemy obrazowania USG RUSI. Takie działanie pozwala na dynamiczne dokonywanie zmian w&nbsp;planach rehabilitacyjnych.</p>
+        <p>To najbardziej istotna część procesów rehabilitacyjnych. Nasi specjaliści, poszukując rozwiązań skutkujących uzyskaniem sprawności Pacjenta, wykorzystują wiele metod, a wśród nich:</p>
+        <ul><li>eliminację blokad, przykurczów i sklejeń oraz zastojów limfatycznych (obrzęków)</li><li>rozluźnianie mięśniowo-powięziowe, manipulacje, mobilizacje oraz terapie punktów spustowych</li><li>kształcenie właściwych wzorców ruchu i postawy</li><li>regulację napięcia mięśniowego, np. stretching medyczny</li><li>wzmocnienie efektów terapii: ćwiczenia, stabilizacja centralna</li></ul>
+        <p>Podczas pracy z Pacjentami specjaliści analizują na bieżąco efekty pracy, wykorzystując systemy obrazowania USG RUSI. Takie działanie pozwala na dynamiczne dokonywanie zmian w planach rehabilitacyjnych.</p>
       </li>
-      <li><img class="ilu" src="/assets/img/ilu/ikona-fizykoterapia.webp" alt="" width="256" height="256" loading="lazy">
+      <li>{{ilu:ikona-fizykoterapia|}}
         <h3>Fizykoterapia</h3>
-        <p>Oddziaływanie na organizm rozmaitymi bodźcami fizycznymi pozwala wzmocnić efekt realizowanego procesu terapeutycznego. W&nbsp;codziennej pracy wykorzystujemy zintegrowane systemy fizykoterapii:</p>
-        <ul><li>elektroterapia, czyli oddziaływanie różnego rodzaju prądami leczniczymi, mające na celu łagodzenie dolegliwości bólowych oraz poprawę ukrwienia tkanek, a&nbsp;także przyspieszenie wchłaniania obrzęków i&nbsp;wysięków</li><li>magnetoterapia, którą wykorzystujemy do terapii stanów zapalnych stawów oraz przy chorobie zwyrodnieniowej stawów</li><li>krioterapia, czyli forma zimnolecznictwa, pozwalająca na szybszą regenerację tkanek, rozluźnienie mięśni, przyśpieszenie przemiany materii oraz pobudzenie układu nerwowego i&nbsp;odpornościowego</li><li>nowoczesne metody terapii z&nbsp;zastosowaniem głębokiej stymulacji kawitacyjnej oraz skupionej fali uderzeniowej</li></ul>
+        <p>Oddziaływanie na organizm rozmaitymi bodźcami fizycznymi pozwala wzmocnić efekt realizowanego procesu terapeutycznego. W codziennej pracy wykorzystujemy zintegrowane systemy fizykoterapii:</p>
+        <ul><li>elektroterapia, czyli oddziaływanie różnego rodzaju prądami leczniczymi, mające na celu łagodzenie dolegliwości bólowych oraz poprawę ukrwienia tkanek, a także przyspieszenie wchłaniania obrzęków i wysięków</li><li>magnetoterapia, którą wykorzystujemy do terapii stanów zapalnych stawów oraz przy chorobie zwyrodnieniowej stawów</li><li>krioterapia, czyli forma zimnolecznictwa, pozwalająca na szybszą regenerację tkanek, rozluźnienie mięśni, przyśpieszenie przemiany materii oraz pobudzenie układu nerwowego i odpornościowego</li><li>nowoczesne metody terapii z zastosowaniem głębokiej stymulacji kawitacyjnej oraz skupionej fali uderzeniowej</li></ul>
       </li>
-      <li><img class="ilu" src="/assets/img/ilu/terapia.webp" alt="" width="256" height="256" loading="lazy">
+      <li>{{ilu:terapia|}}
         <h3>Kinezyterapia</h3>
-        <p>Ćwiczenia ruchem stanowią ważny środek leczniczy w&nbsp;usuwaniu niesprawności Pacjentów. Nasi specjaliści, w&nbsp;zależności od stopnia sprawności Pacjenta, stosują ćwiczenia:</p>
+        <p>Ćwiczenia ruchem stanowią ważny środek leczniczy w usuwaniu niesprawności Pacjentów. Nasi specjaliści, w zależności od stopnia sprawności Pacjenta, stosują ćwiczenia:</p>
         <ul><li>bierne, bez udziału własnego Pacjenta</li><li>bierno-czynne, przy udziale ograniczonym</li><li>czynne</li></ul>
-        <p>W&nbsp;zastosowaniach profilaktycznych prowadzimy również ćwiczenia ogólne dostosowane do możliwości i&nbsp;wieku Pacjentów.</p>
+        <p>W zastosowaniach profilaktycznych prowadzimy również ćwiczenia ogólne dostosowane do możliwości i wieku Pacjentów.</p>
       </li>
     </ul>
     <ul class="galeria galeria--4">
-      <li><img src="/assets/img/uslugi/rehabilitacja-2/rehabilitacja-1.webp" alt="Fizjoterapeutka ocenia ruchomość barku pacjenta" width="800" height="800" loading="lazy"></li>
-      <li><img src="/assets/img/uslugi/rehabilitacja-2/rehabilitacja-2.webp" alt="Terapia manualna mięśnia łydki" width="800" height="800" loading="lazy"></li>
-      <li><img src="/assets/img/uslugi/rehabilitacja-2/rehabilitacja-3.webp" alt="Fizjoterapeutka nakleja taśmę kinesiotapingu na bark" width="800" height="800" loading="lazy"></li>
-      <li><img src="/assets/img/uslugi/rehabilitacja-2/rehabilitacja-4.webp" alt="Fizjoterapeutka podczas mobilizacji nadgarstka" width="800" height="800" loading="lazy"></li>
+      <li><img src="assets/img/uslugi/rehabilitacja-2/rehabilitacja-1.webp" alt="Fizjoterapeutka ocenia ruchomość barku pacjenta" width="800" height="800" loading="lazy"></li>
+      <li><img src="assets/img/uslugi/rehabilitacja-2/rehabilitacja-2.webp" alt="Terapia manualna mięśnia łydki" width="800" height="800" loading="lazy"></li>
+      <li><img src="assets/img/uslugi/rehabilitacja-2/rehabilitacja-3.webp" alt="Fizjoterapeutka nakleja taśmę kinesiotapingu na bark" width="800" height="800" loading="lazy"></li>
+      <li><img src="assets/img/uslugi/rehabilitacja-2/rehabilitacja-4.webp" alt="Fizjoterapeutka podczas mobilizacji nadgarstka" width="800" height="800" loading="lazy"></li>
     </ul>
   </div>
 </section>
@@ -68,26 +68,53 @@
   <div class="wrap zao-refund">
     <div>
       <h2>Jakich pacjentów rehabilitujemy</h2>
-      <p>Nasz zespół medyczny realizuje rehabilitację osób w&nbsp;pełnym przekroju wiekowym. Specjalizujemy się również w&nbsp;rehabilitacji osób uprawiających aktywność sportową, w&nbsp;tym profesjonalnych sportowców.</p>
+      <p>Nasz zespół medyczny realizuje rehabilitację osób w pełnym przekroju wiekowym. Specjalizujemy się również w rehabilitacji osób uprawiających aktywność sportową, w tym profesjonalnych sportowców.</p>
       <ul class="linki-prog">
-        <li><a href="/zdrowa-nozka-i-kregoslup/"><img class="ilu" src="/assets/img/ilu/program-dzieci.webp" alt="" width="256" height="256" loading="lazy"><b>Zdrowa Nóżka i&nbsp;Kręgosłup</b><span>Program profilaktyki dla najmłodszych</span></a></li>
-        <li><a href="/aktywny-senior/"><img class="ilu" src="/assets/img/ilu/program-senior.webp" alt="" width="256" height="256" loading="lazy"><b>Aktywny Senior</b><span>Program profilaktyki dla seniorów</span></a></li>
+        <li><a href="zdrowa-nozka-i-kregoslup.html">{{ilu:program-dzieci|}}<b>Zdrowa Nóżka i Kręgosłup</b><span>Program profilaktyki dla najmłodszych</span></a></li>
+        <li><a href="aktywny-senior.html">{{ilu:program-senior|}}<b>Aktywny Senior</b><span>Program profilaktyki dla seniorów</span></a></li>
       </ul>
     </div>
     <ul class="zao-chipy">
-      <li>Niemowlęta <span class="nowrap">(0-1)</span></li><li>Dzieci w&nbsp;fazie autokorekty aparatu ruchu <span class="nowrap">(1-6)</span></li><li>Dzieci i&nbsp;młodzież w&nbsp;fazie dojrzewania <span class="nowrap">(7-16)</span></li><li>Dorośli i&nbsp;osoby dojrzałe</li><li>Seniorzy</li><li>Sportowcy, także zawodowi</li>
+      <li>Niemowlęta <span class="nowrap">(0-1)</span></li><li>Dzieci w fazie autokorekty aparatu ruchu <span class="nowrap">(1-6)</span></li><li>Dzieci i młodzież w fazie dojrzewania <span class="nowrap">(7-16)</span></li><li>Dorośli i osoby dojrzałe</li><li>Seniorzy</li><li>Sportowcy, także zawodowi</li>
     </ul>
   </div>
 </section>
 
-<section class="home-section home-section--soft"><div class="wrap"><div class="home-heading"><div><h2>Pierwsza wizyta u&nbsp;fizjoterapeuty</h2></div><p>Nie musisz samodzielnie wybierać zabiegu ani urządzenia. Punktem wyjścia jest rozmowa o&nbsp;problemie i&nbsp;ocena funkcjonalna.</p></div><div class="patient-cards"><article><h3>Opowiedz o&nbsp;trudnościach i&nbsp;celu</h3><p>Powiedz, od kiedy występują dolegliwości, co je nasila i&nbsp;jakie czynności chcesz odzyskać: swobodny chód, pracę bez ograniczeń czy powrót do treningu. Poinformuj o&nbsp;przebytych urazach, operacjach oraz prowadzonym leczeniu.</p></article><article><h3>Przygotuj dokumentację i&nbsp;wygodny strój</h3><p>Zabierz posiadane wyniki badań, wypisy i&nbsp;zalecenia, szczególnie po zabiegu operacyjnym. Strój powinien pozwalać na ocenę ruchu i&nbsp;dostęp do badanego obszaru. Jeśli używasz ortezy, kul lub innego zaleconego sprzętu, powiedz o&nbsp;tym przy zapisie.</p></article><article><h3>Omów plan i&nbsp;zalecenia</h3><p>Po badaniu fizjoterapeuta omawia proponowane postępowanie. Plan może obejmować terapię w&nbsp;gabinecie oraz ćwiczenia lub wskazówki do codziennych czynności. Zapytaj, jak wykonywać zalecenia i&nbsp;kiedy ocenić postępy.</p></article><article><h3>Ustal kolejne kroki</h3><p>Liczba i&nbsp;częstotliwość wizyt zależą od sytuacji oraz reakcji na terapię. Gdy problem wymaga innej oceny, specjalista może wskazać potrzebę konsultacji lekarskiej lub dalszej diagnostyki.</p></article></div><div class="home-actions" style="margin-top:24px"><a class="btn btn--ghost" href="/kadra/">Wybierz fizjoterapeutę</a><a class="btn btn--ghost" href="/placowki/">Znajdź placówkę</a><a class="home-text-link" href="/kontakt/#formularz">Zapytaj o&nbsp;organizację wizyty</a></div></div></section>
-<section style="padding-bottom:0">
+<section class="section section--soft">
   <div class="wrap">
-    <div class="cta-band">
-      <div><h2>Umów wizytę</h2><p>Rejestracja dobierze specjalistę i&nbsp;najbliższy termin w&nbsp;Szczecinie lub Koszalinie.</p></div>
-      <div class="cta-band__actions"><a class="btn btn--light" href="tel:+48665035035"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>665 035 035</a><button class="btn btn--outline-light" type="button" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button></div>
+    <div class="head2">
+      <h2>Pierwsza wizyta u fizjoterapeuty</h2>
+      <p>Nie musisz samodzielnie wybierać zabiegu ani urządzenia. Punktem wyjścia jest rozmowa o problemie i ocena funkcjonalna.</p>
     </div>
+    <ul class="zao-info zao-info--2">
+      <li><h3>Opowiedz o trudnościach i celu</h3><p>Powiedz, od kiedy występują dolegliwości, co je nasila i jakie czynności chcesz odzyskać: swobodny chód, pracę bez ograniczeń czy powrót do treningu. Poinformuj o przebytych urazach, operacjach oraz prowadzonym leczeniu.</p></li>
+      <li><h3>Przygotuj dokumentację i wygodny strój</h3><p>Zabierz posiadane wyniki badań, wypisy i zalecenia, szczególnie po zabiegu operacyjnym. Strój powinien pozwalać na ocenę ruchu i dostęp do badanego obszaru. Jeśli używasz ortezy, kul lub innego zaleconego sprzętu, powiedz o tym przy zapisie.</p></li>
+      <li><h3>Omów plan i zalecenia</h3><p>Po badaniu fizjoterapeuta omawia proponowane postępowanie. Plan może obejmować terapię w gabinecie oraz ćwiczenia lub wskazówki do codziennych czynności. Zapytaj, jak wykonywać zalecenia i kiedy ocenić postępy.</p></li>
+      <li><h3>Ustal kolejne kroki</h3><p>Liczba i częstotliwość wizyt zależą od sytuacji oraz reakcji na terapię. Gdy problem wymaga innej oceny, specjalista może wskazać potrzebę konsultacji lekarskiej lub dalszej diagnostyki.</p></li>
+    </ul>
+    <div class="page-hero__cta"><a class="btn btn--ghost" href="kadra.html">{{icon:users}}Wybierz fizjoterapeutę</a><a class="btn btn--ghost" href="placowki.html">{{icon:pin}}Znajdź placówkę</a><a class="link-arrow" href="kontakt.html#formularz">Zapytaj o organizację wizyty {{icon:arrow}}</a></div>
   </div>
 </section>
 
-<section class="home-section home-section--soft related-section" id="powiazane-wyroby"><div class="wrap"><div class="home-heading"><div><p class="home-eyebrow">Wsparcie poza gabinetem</p><h2>Wsparcie codziennej sprawności</h2></div><p>Dobór wyrobów zależy od indywidualnych potrzeb i&nbsp;zaleceń specjalisty. Poznaj powiązane usługi oraz grupy produktów.</p></div><div class="related-links"><a href="/ortezy-i-stabilizatory/">Ortezy i&nbsp;stabilizatory</a><a href="/wozki-inwalidzkie/">Wózki, balkoniki i&nbsp;kule</a><a href="/lozka-rehabilitacyjne/">Łóżka i&nbsp;sprzęt do domu</a></div></div></section>
+<section class="section" id="powiazane-wyroby">
+  <div class="wrap">
+    <div class="head2">
+      <div><span class="kicker">Wsparcie poza gabinetem</span><h2>Wsparcie codziennej sprawności</h2></div>
+      <p>Dobór wyrobów zależy od indywidualnych potrzeb i zaleceń specjalisty. Poznaj powiązane usługi oraz grupy produktów.</p>
+    </div>
+    <ul class="obszary obszary--3">
+      <li><a href="ortezy-i-stabilizatory.html">{{ilu:sprzet|}}<h3>Ortezy i stabilizatory</h3><span class="obszary__wiecej">Zobacz {{icon:arrow}}</span></a></li>
+      <li><a href="wozki-inwalidzkie.html">{{ilu:wozek|}}<h3>Wózki, balkoniki i kule</h3><span class="obszary__wiecej">Zobacz {{icon:arrow}}</span></a></li>
+      <li><a href="lozka-rehabilitacyjne.html">{{ilu:program-dom|}}<h3>Łóżka i sprzęt do domu</h3><span class="obszary__wiecej">Zobacz {{icon:arrow}}</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="cta-band">
+      <div><h2>Umów wizytę</h2><p>Rejestracja dobierze specjalistę i najbliższy termin w Szczecinie lub Koszalinie.</p></div>
+      <div class="cta-band__actions"><a class="btn btn--light" href="tel:+48665035035">{{icon:phone}}665 035 035</a><button class="btn btn--outline-light" type="button" data-book>{{icon:calendar}}Umów wizytę</button></div>
+    </div>
+  </div>
+</section>

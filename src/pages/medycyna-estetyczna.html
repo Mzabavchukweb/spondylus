@@ -5,14 +5,14 @@
 
 <section class="page-hero">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span class="crumbs__sep" aria-hidden="true">/</span><a href="/oferta/">Oferta</a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page">Medycyna estetyczna</span></nav>
+    {{okruszki}}
     <div class="page-hero__grid">
       <div>
-        <h1>Medycyna estetyczna w&nbsp;Spondylus</h1>
-        <p class="page-hero__lead">Zabiegi pielęgnacyjne i&nbsp;modelujące sylwetkę prowadzone pod opieką zespołu medycznego.</p>
-        <div class="page-hero__cta"><button class="btn btn--primary" type="button" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button><a class="btn btn--ghost" href="#pakiety">Pakiety zabiegowe</a></div>
+        <h1>Medycyna estetyczna w Spondylus</h1>
+        <p class="page-hero__lead">Zabiegi pielęgnacyjne i modelujące sylwetkę prowadzone pod opieką zespołu medycznego.</p>
+        <div class="page-hero__cta"><button class="btn btn--primary" type="button" data-book>{{icon:calendar}}Umów wizytę</button><a class="btn btn--ghost" href="#pakiety">Pakiety zabiegowe</a></div>
       </div>
-      <div class="page-hero__media page-hero__media--ilu" aria-hidden="true"><img class="ilu ilu--scena" src="/assets/img/ilu/scena-medycyna-estetyczna.webp" alt="" width="951" height="960" loading="lazy"></div>
+      <div class="page-hero__media page-hero__media--ilu" aria-hidden="true">{{ilu:scena-medycyna-estetyczna|ilu-kolo-estetyka}}</div>
     </div>
   </div>
 </section>
@@ -20,19 +20,19 @@
 <section class="section">
   <div class="wrap zao-refund">
     <div>
-      <h2>Estetyka z&nbsp;dbałością o&nbsp;zdrowie</h2>
-      <p>Medycyna estetyczna to dział naszej firmy realizujący działania o&nbsp;charakterze estetycznym, ze szczególną dbałością o&nbsp;zdrowie naszych Pacjentów. Nad przebiegiem każdego procesu czuwa wyspecjalizowany zespół medyczny, dbający o&nbsp;bezpieczeństwo zdrowotne Pacjenta.</p>
+      <h2>Estetyka z dbałością o zdrowie</h2>
+      <p>Medycyna estetyczna to dział naszej firmy realizujący działania o charakterze estetycznym, ze szczególną dbałością o zdrowie naszych Pacjentów. Nad przebiegiem każdego procesu czuwa wyspecjalizowany zespół medyczny, dbający o bezpieczeństwo zdrowotne Pacjenta.</p>
     </div>
     <div class="prose">
-<p>W&nbsp;zabiegach wykorzystujemy m.in. elementy terapii manualnej, masaży terapeutycznych, drenażu limfatycznego oraz pneumatycznego (BOA), głębokiej stymulacji kawitacyjnej, skupionej fali uderzeniowej, a&nbsp;także tradycyjnych metod, jak bańka chińska. Działania są indywidualnie zaplanowane dla potrzeb każdego Pacjenta i&nbsp;poprzedzone precyzyjnym wywiadem medycznym.</p>
-<p>W&nbsp;modelowaniu sylwetki, działaniach antycellulitowych i&nbsp;przeciwzmarszczkowych, redukujących tkankę tłuszczową oraz ujędrniających skórę wykorzystujemy urządzenie BTL Exilis Ultra 360. Terapią estetyczną obejmujemy wszystkie obszary ciała, a&nbsp;do pielęgnacji pobudzonej tkanki stosujemy najwyższej jakości naturalne produkty kolagenowe.</p>
+<p>W zabiegach wykorzystujemy m.in. elementy terapii manualnej, masaży terapeutycznych, drenażu limfatycznego oraz pneumatycznego (BOA), głębokiej stymulacji kawitacyjnej, skupionej fali uderzeniowej, a także tradycyjnych metod, jak bańka chińska. Działania są indywidualnie zaplanowane dla potrzeb każdego Pacjenta i poprzedzone precyzyjnym wywiadem medycznym.</p>
+<p>W modelowaniu sylwetki, działaniach antycellulitowych i przeciwzmarszczkowych, redukujących tkankę tłuszczową oraz ujędrniających skórę wykorzystujemy urządzenie BTL Exilis Ultra 360. Terapią estetyczną obejmujemy wszystkie obszary ciała, a do pielęgnacji pobudzonej tkanki stosujemy najwyższej jakości naturalne produkty kolagenowe.</p>
     </div>
   </div>
   <div class="wrap">
     <ul class="zao-oferta zao-oferta--skrot">
-      <li><img class="ilu" src="/assets/img/ilu/ikona-centymetr.webp" alt="" width="256" height="256" loading="lazy"><h3 class="kafel__t">Modelowanie sylwetki</h3><span>Działania antycellulitowe, redukcja tkanki tłuszczowej i&nbsp;ujędrnianie skóry urządzeniem BTL Exilis Ultra 360.</span></li>
-      <li><img class="ilu" src="/assets/img/ilu/ikona-krem.webp" alt="" width="256" height="256" loading="lazy"><h3 class="kafel__t">Naturalne produkty kolagenowe</h3><span>Do pielęgnacji pobudzonej tkanki stosujemy najwyższej jakości naturalne produkty kolagenowe.</span></li>
-      <li><img class="ilu" src="/assets/img/ilu/ikona-pakiet.webp" alt="" width="256" height="256" loading="lazy"><h3 class="kafel__t">Pakiety 6 zabiegów</h3><span>Zabiegi zebrane w&nbsp;pakiety tematyczne dla poszczególnych partii ciała.</span></li>
+      <li>{{ilu:ikona-centymetr|}}<h3 class="kafel__t">Modelowanie sylwetki</h3><span>Działania antycellulitowe, redukcja tkanki tłuszczowej i ujędrnianie skóry urządzeniem BTL Exilis Ultra 360.</span></li>
+      <li>{{ilu:ikona-krem|}}<h3 class="kafel__t">Naturalne produkty kolagenowe</h3><span>Do pielęgnacji pobudzonej tkanki stosujemy najwyższej jakości naturalne produkty kolagenowe.</span></li>
+      <li>{{ilu:ikona-pakiet|}}<h3 class="kafel__t">Pakiety 6 zabiegów</h3><span>Zabiegi zebrane w pakiety tematyczne dla poszczególnych partii ciała.</span></li>
     </ul>
   </div>
 </section>
@@ -41,50 +41,50 @@
   <div class="wrap">
     <div class="head2">
       <h2>Pakiety zabiegowe Exilis Ultra 360</h2>
-      <p>Dla uzyskania oczekiwanych efektów zabiegi jednostkowe zebraliśmy w&nbsp;pakiety tematyczne dla poszczególnych partii ciała.</p>
+      <p>Dla uzyskania oczekiwanych efektów zabiegi jednostkowe zebraliśmy w pakiety tematyczne dla poszczególnych partii ciała.</p>
     </div>
     <ul class="metody metody--pakiety">
       <li>
-        <h3>Zabieg bankietowy na twarz, szyję i&nbsp;dekolt</h3>
+        <h3>Zabieg bankietowy na twarz, szyję i dekolt</h3>
         <p class="metody__meta"><span>75 min urządzeniem</span><span>pojedynczy zabieg</span></p>
-        <p>Zabieg ukierunkowany na pielęgnację skóry twarzy, szyi i&nbsp;dekoltu. Możliwy rezultat i&nbsp;dopasowanie zabiegu omawiamy przed rozpoczęciem.</p>
-        <ul><li>oczyszczenie twarzy tonikiem kolagenowym Perfect Coll, który przywraca skórze właściwe pH</li><li>75 minut masażu głowicą urządzenia Exilis Ultra 360, w&nbsp;trakcie zabiegu czuć przyjemne ciepło</li><li>15-minutowy masaż klasyczny</li><li>kolagen złoty 24-karatowy Perfect Coll: lifting, intensywna odnowa i&nbsp;nawodnienie głębokich warstw skóry</li><li>prebiotyczny krem łagodzący PC, który regeneruje i&nbsp;przywraca skórze równowagę, gęstość i&nbsp;elastyczność</li></ul>
-        <p>Efekt i&nbsp;czas jego pojawienia się mogą różnić się między osobami.</p>
+        <p>Zabieg ukierunkowany na pielęgnację skóry twarzy, szyi i dekoltu. Możliwy rezultat i dopasowanie zabiegu omawiamy przed rozpoczęciem.</p>
+        <ul><li>oczyszczenie twarzy tonikiem kolagenowym Perfect Coll, który przywraca skórze właściwe pH</li><li>75 minut masażu głowicą urządzenia Exilis Ultra 360, w trakcie zabiegu czuć przyjemne ciepło</li><li>15-minutowy masaż klasyczny</li><li>kolagen złoty 24-karatowy Perfect Coll: lifting, intensywna odnowa i nawodnienie głębokich warstw skóry</li><li>prebiotyczny krem łagodzący PC, który regeneruje i przywraca skórze równowagę, gęstość i elastyczność</li></ul>
+        <p>Efekt i czas jego pojawienia się mogą różnić się między osobami.</p>
       </li>
       <li>
-        <h3>Twarz, szyja, dekolt i&nbsp;piersi</h3>
+        <h3>Twarz, szyja, dekolt i piersi</h3>
         <p class="metody__meta"><span>105 min urządzeniem</span><span>komplet 6 zabiegów</span></p>
-        <p>Pakiet, który pozwoli cieszyć się jędrną i&nbsp;elastyczną skórą w&nbsp;obrębie twarzy, szyi, dekoltu oraz piersi.</p>
-        <ul><li>oczyszczenie tonikiem kolagenowym Perfect Coll</li><li>105 minut masażu głowicami urządzenia Exilis Ultra 360</li><li>masaż klasyczny poddanych zabiegowi partii ciała</li><li>kolagen platynowy z&nbsp;hialuronem PC, który rewitalizuje cerę, liftinguje i&nbsp;przywraca owal twarzy</li><li>prebiotyczny krem PC łagodzący i&nbsp;regenerujący skórę</li></ul>
-        <p>Liczbę i&nbsp;odstępy między zabiegami należy omówić po kwalifikacji. Rezultat nie jest jednakowy u&nbsp;wszystkich osób.</p>
+        <p>Pakiet, który pozwoli cieszyć się jędrną i elastyczną skórą w obrębie twarzy, szyi, dekoltu oraz piersi.</p>
+        <ul><li>oczyszczenie tonikiem kolagenowym Perfect Coll</li><li>105 minut masażu głowicami urządzenia Exilis Ultra 360</li><li>masaż klasyczny poddanych zabiegowi partii ciała</li><li>kolagen platynowy z hialuronem PC, który rewitalizuje cerę, liftinguje i przywraca owal twarzy</li><li>prebiotyczny krem PC łagodzący i regenerujący skórę</li></ul>
+        <p>Liczbę i odstępy między zabiegami należy omówić po kwalifikacji. Rezultat nie jest jednakowy u wszystkich osób.</p>
       </li>
       <li>
-        <h3>Brzuch i&nbsp;boczki</h3>
+        <h3>Brzuch i boczki</h3>
         <p class="metody__meta"><span>80 min urządzeniem</span><span>komplet 6 zabiegów</span></p>
-        <p>Pakiet skomponowany tak, by wyraźnie ujędrnić skórę w&nbsp;obrębie brzucha i&nbsp;boczków, zmniejszając obwód tych partii ciała.</p>
-        <ul><li>80 minut terapii ultradźwiękowej i&nbsp;radiofrekwencji urządzeniem Exilis Ultra 360</li><li>masaż klasyczny dla wzmocnienia efektu</li><li>kolagen grafitowy PC, który wygładza rozstępy i&nbsp;pomaga w&nbsp;walce z&nbsp;cellulitem</li><li>balsam Amber Shea PC, który nawilża i&nbsp;łagodzi skórę po zabiegu</li></ul>
-        <p>Zabieg nie wymaga nacinania skóry. Odczucia, możliwe działania niepożądane i&nbsp;przeciwwskazania są omawiane podczas kwalifikacji.</p>
+        <p>Pakiet skomponowany tak, by wyraźnie ujędrnić skórę w obrębie brzucha i boczków, zmniejszając obwód tych partii ciała.</p>
+        <ul><li>80 minut terapii ultradźwiękowej i radiofrekwencji urządzeniem Exilis Ultra 360</li><li>masaż klasyczny dla wzmocnienia efektu</li><li>kolagen grafitowy PC, który wygładza rozstępy i pomaga w walce z cellulitem</li><li>balsam Amber Shea PC, który nawilża i łagodzi skórę po zabiegu</li></ul>
+        <p>Zabieg nie wymaga nacinania skóry. Odczucia, możliwe działania niepożądane i przeciwwskazania są omawiane podczas kwalifikacji.</p>
       </li>
       <li>
-        <h3>Pośladki i&nbsp;uda</h3>
+        <h3>Pośladki i uda</h3>
         <p class="metody__meta"><span>90 min urządzeniem</span><span>komplet 6 zabiegów</span></p>
-        <p>Pośladki i&nbsp;uda to partie ciała najczęściej atakowane przez cellulit. Pakiet jest ukierunkowany na wygląd i&nbsp;kondycję skóry w&nbsp;tych obszarach.</p>
-        <ul><li>90 minut zabiegu urządzeniem Exilis Ultra 360, wzmocnionego masażem klasycznym</li><li>przez 10 minut kolagen grafitowy PC: działa antycellulitowo, wyrównuje rozstępy, poprawia gęstość skóry</li><li>balsam Amber Shea do pielęgnacji nawet najbardziej suchej i&nbsp;wrażliwej skóry</li></ul>
-        <p>Celem pakietu jest poprawa wyglądu i&nbsp;kondycji skóry; oczekiwania należy omówić ze specjalistą.</p>
+        <p>Pośladki i uda to partie ciała najczęściej atakowane przez cellulit. Pakiet jest ukierunkowany na wygląd i kondycję skóry w tych obszarach.</p>
+        <ul><li>90 minut zabiegu urządzeniem Exilis Ultra 360, wzmocnionego masażem klasycznym</li><li>przez 10 minut kolagen grafitowy PC: działa antycellulitowo, wyrównuje rozstępy, poprawia gęstość skóry</li><li>balsam Amber Shea do pielęgnacji nawet najbardziej suchej i wrażliwej skóry</li></ul>
+        <p>Celem pakietu jest poprawa wyglądu i kondycji skóry; oczekiwania należy omówić ze specjalistą.</p>
       </li>
       <li>
         <h3>Całe ciało</h3>
         <p class="metody__meta"><span>kolejność według życzenia Pacjenta</span><span>komplet 6 zabiegów</span></p>
-        <p>Kompleksowy zestaw zabiegów na wszystkie obszary ciała. Ze względów bezpieczeństwa pakiet nie może być realizowany równolegle dla wszystkich partii ciała, dlatego na pierwszym spotkaniu specjalista wspólnie z&nbsp;Pacjentem opracowuje plan terapii. Zabiegi Exilis Ultra 360 stosujemy:</p>
-        <ul><li>na twarz: poprawa napięcia, gęstości i&nbsp;jędrności skóry, wygładzenie zmarszczek i&nbsp;poprawa owalu</li><li>na wszystkie partie ciała: modelowanie sylwetki i&nbsp;redukcja tkanki tłuszczowej</li></ul>
-        <p>Zakres serii i&nbsp;odstępy między zabiegami są ustalane indywidualnie. Efekty oraz ich trwałość zależą od sytuacji danej osoby.</p>
+        <p>Kompleksowy zestaw zabiegów na wszystkie obszary ciała. Ze względów bezpieczeństwa pakiet nie może być realizowany równolegle dla wszystkich partii ciała, dlatego na pierwszym spotkaniu specjalista wspólnie z Pacjentem opracowuje plan terapii. Zabiegi Exilis Ultra 360 stosujemy:</p>
+        <ul><li>na twarz: poprawa napięcia, gęstości i jędrności skóry, wygładzenie zmarszczek i poprawa owalu</li><li>na wszystkie partie ciała: modelowanie sylwetki i redukcja tkanki tłuszczowej</li></ul>
+        <p>Zakres serii i odstępy między zabiegami są ustalane indywidualnie. Efekty oraz ich trwałość zależą od sytuacji danej osoby.</p>
       </li>
     </ul>
     <ul class="galeria galeria--4">
-      <li><img src="/assets/img/uslugi/medycyna-estetyczna/estetyka-1.webp" alt="Zabieg głowicą urządzenia na twarzy" width="300" height="300" loading="lazy"></li>
-      <li><img src="/assets/img/uslugi/medycyna-estetyczna/estetyka-2.webp" alt="Masaż ciała metalowym rollerem" width="300" height="300" loading="lazy"></li>
-      <li><img src="/assets/img/uslugi/medycyna-estetyczna/estetyka-3.webp" alt="Masaż bańką chińską" width="300" height="300" loading="lazy"></li>
-      <li><img src="/assets/img/uslugi/medycyna-estetyczna/estetyka-4.webp" alt="Zabieg urządzeniem Exilis na ciele" width="300" height="300" loading="lazy"></li>
+      <li><img src="assets/img/uslugi/medycyna-estetyczna/estetyka-1.webp" alt="Zabieg głowicą urządzenia na twarzy" width="300" height="300" loading="lazy"></li>
+      <li><img src="assets/img/uslugi/medycyna-estetyczna/estetyka-2.webp" alt="Masaż ciała metalowym rollerem" width="300" height="300" loading="lazy"></li>
+      <li><img src="assets/img/uslugi/medycyna-estetyczna/estetyka-3.webp" alt="Masaż bańką chińską" width="300" height="300" loading="lazy"></li>
+      <li><img src="assets/img/uslugi/medycyna-estetyczna/estetyka-4.webp" alt="Zabieg urządzeniem Exilis na ciele" width="300" height="300" loading="lazy"></li>
     </ul>
   </div>
 </section>
@@ -92,25 +92,39 @@
 <section class="section">
   <div class="wrap zao-refund">
     <div>
-      <h2>Terapia „Piękne i&nbsp;zdrowe nogi”</h2>
-      <p>Naszego działania nie należy mylić z&nbsp;klasyczną medycyną estetyczną, ponieważ prowadzone procesy są nacechowane elementami zdrowotnymi, a&nbsp;ich przebieg jest opracowany kompleksowo.</p>
-      <p>Nad każdym procesem czuwa zespół medyczny. Zawsze wchodzi w&nbsp;jego skład dietetyk, czuwający nad planem żywieniowym, suplementacją i&nbsp;postępem terapii, oraz fizjoterapeuta wykonujący zaplanowane czynności medyczne.</p>
+      <h2>Terapia „Piękne i zdrowe nogi”</h2>
+      <p>Naszego działania nie należy mylić z klasyczną medycyną estetyczną, ponieważ prowadzone procesy są nacechowane elementami zdrowotnymi, a ich przebieg jest opracowany kompleksowo.</p>
+      <p>Nad każdym procesem czuwa zespół medyczny. Zawsze wchodzi w jego skład dietetyk, czuwający nad planem żywieniowym, suplementacją i postępem terapii, oraz fizjoterapeuta wykonujący zaplanowane czynności medyczne.</p>
     </div>
     <ol class="sygnaly">
-      <li><h3 class="kafel__t">Wizyta kwalifikacyjna</h3><span>Wywiad medyczny i&nbsp;dietetyczny, a&nbsp;z niego plan działania: żywieniowy, suplementacyjny, zdrowotny i&nbsp;estetyczny.</span></li>
-      <li><h3 class="kafel__t">20 zabiegów, 5 spotkań w&nbsp;tygodniu</h3><span>Metody terapeutyczne i&nbsp;fizykalne. Po każdej serii 5 spotkań weryfikujemy działanie i&nbsp;kontynuujemy albo modyfikujemy metody.</span></li>
-      <li><h3 class="kafel__t">Ćwiczenia w&nbsp;domu</h3><span>Po pierwszym spotkaniu krótki instruktaż ćwiczeń na kwadrans dziennie, dostępny także do pobrania w&nbsp;formie wideo.</span></li>
-      <li><h3 class="kafel__t">Podsumowanie</h3><span>Na koniec zespół robi pomiary i&nbsp;wydaje zalecenia, dzięki którym efekt jest nie tylko estetyczny, ale też zdrowotny.</span></li>
+      <li><h3 class="kafel__t">Wizyta kwalifikacyjna</h3><span>Wywiad medyczny i dietetyczny, a z niego plan działania: żywieniowy, suplementacyjny, zdrowotny i estetyczny.</span></li>
+      <li><h3 class="kafel__t">20 zabiegów, 5 spotkań w tygodniu</h3><span>Metody terapeutyczne i fizykalne. Po każdej serii 5 spotkań weryfikujemy działanie i kontynuujemy albo modyfikujemy metody.</span></li>
+      <li><h3 class="kafel__t">Ćwiczenia w domu</h3><span>Po pierwszym spotkaniu krótki instruktaż ćwiczeń na kwadrans dziennie, dostępny także do pobrania w formie wideo.</span></li>
+      <li><h3 class="kafel__t">Podsumowanie</h3><span>Na koniec zespół robi pomiary i wydaje zalecenia, dzięki którym efekt jest nie tylko estetyczny, ale też zdrowotny.</span></li>
     </ol>
   </div>
 </section>
 
-<section class="home-section home-section--soft"><div class="wrap insoles-prepare"><div><h2>Najpierw konsultacja i&nbsp;kwalifikacja</h2><p>Nie musisz wybierać pakietu przed rozmową. Opisz obszar, którym chcesz się zająć, wcześniejsze zabiegi i&nbsp;oczekiwania. Poinformuj o&nbsp;stanie zdrowia, stosowanych lekach oraz innych trwających terapiach.</p><p>Specjalista ocenia możliwość wykonania zabiegu, omawia przeciwwskazania, przebieg, możliwe działania niepożądane i&nbsp;zalecenia. Zapytaj również o&nbsp;przygotowanie oraz postępowanie po zabiegu.</p></div><div><h2>Ustal zakres przed zakupem pakietu</h2><p>Potwierdź aktualną cenę, liczbę spotkań, ich przewidywany czas i&nbsp;sposób oceny efektów. Przedstawione pakiety opisują ofertę; nie zastępują indywidualnej kwalifikacji ani nie gwarantują określonego rezultatu.</p><div class="home-actions"><a class="btn btn--ghost" href="/kontakt/#formularz">Zapytaj o&nbsp;konsultację i&nbsp;pakiet</a><a class="home-text-link" href="mailto:doktor@spondylus.pl">Napisz do rejestracji</a></div></div></div></section>
+<section class="section section--soft">
+  <div class="wrap zao-refund">
+    <div>
+      <h2>Najpierw konsultacja i kwalifikacja</h2>
+      <p>Nie musisz wybierać pakietu przed rozmową. Opisz obszar, którym chcesz się zająć, wcześniejsze zabiegi i oczekiwania. Poinformuj o stanie zdrowia, stosowanych lekach oraz innych trwających terapiach.</p>
+      <p>Specjalista ocenia możliwość wykonania zabiegu, omawia przeciwwskazania, przebieg, możliwe działania niepożądane i zalecenia. Zapytaj również o przygotowanie oraz postępowanie po zabiegu.</p>
+    </div>
+    <div>
+      <h2>Ustal zakres przed zakupem pakietu</h2>
+      <p>Potwierdź aktualną cenę, liczbę spotkań, ich przewidywany czas i sposób oceny efektów. Przedstawione pakiety opisują ofertę; nie zastępują indywidualnej kwalifikacji ani nie gwarantują określonego rezultatu.</p>
+      <div class="page-hero__cta"><a class="btn btn--ghost" href="kontakt.html#formularz">Zapytaj o konsultację i pakiet</a><a class="btn btn--ghost" href="mailto:doktor@spondylus.pl">{{icon:mail}}Napisz do rejestracji</a></div>
+    </div>
+  </div>
+</section>
+
 <section style="padding-bottom:0">
   <div class="wrap">
     <div class="cta-band">
-      <div><h2>Umów wizytę</h2><p>Rejestracja potwierdzi aktualną ofertę, miejsce wykonania zabiegu i&nbsp;termin konsultacji.</p></div>
-      <div class="cta-band__actions"><a class="btn btn--light" href="tel:+48665035035"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>665 035 035</a><button class="btn btn--outline-light" type="button" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Umów wizytę</button></div>
+      <div><h2>Umów wizytę</h2><p>Rejestracja potwierdzi aktualną ofertę, miejsce wykonania zabiegu i termin konsultacji.</p></div>
+      <div class="cta-band__actions"><a class="btn btn--light" href="tel:+48665035035">{{icon:phone}}665 035 035</a><button class="btn btn--outline-light" type="button" data-book>{{icon:calendar}}Umów wizytę</button></div>
     </div>
   </div>
 </section>
