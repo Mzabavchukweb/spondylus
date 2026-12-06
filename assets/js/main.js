@@ -48,12 +48,18 @@
   });
 
   /* Rejestracja online: prawdziwe kalendarze ProAssist dla każdej placówki */
-  const PLACOWKI = {
-    'szczecin-jp': { nazwa: 'Szczecin, al. Jana Pawła II 36', wew: 'wew. 1', url: 'https://system.proassist.pl/widget/venue/view/ps-c618-rtj24/ps-v1212-y3d5s' },
-    'szczecin-ul': { nazwa: 'Szczecin Pogodno, ul. Unii Lubelskiej 2B', wew: 'wew. 2', url: 'https://system.proassist.pl/widget/venue/view/ps-c618-rtj24/ps-v2043-5gi56' },
-    'koszalin-spec': { nazwa: 'Koszalin, ul. Jana Pawła II 21, specjaliści', wew: 'wew. 4', url: 'https://system.proassist.pl/widget/venue/view/ps-c618-rtj24/ps-v1322-4ojyp' },
-    'koszalin-uslugi': { nazwa: 'Koszalin, ul. Jana Pawła II 21, usługi', wew: 'wew. 4', url: 'https://system.proassist.pl/widget/services/venue/view/ps-c618-rtj24/ps-v1322-4ojyp/' },
+  // Rejestracja jak w Koszalinie we wszystkich placówkach: najpierw wybór „usługa” albo „specjalista” (ustalenia z klientem, 12.2026)
+  const W = 'https://system.proassist.pl/widget/', F = 'ps-c618-rtj24', E = '?layout=extended&embed=static';
+  const BAZY = {
+    'szczecin-jp': { nazwa: 'Szczecin, al. Jana Pawła II 36', wew: 'wew. 1', v: 'ps-v1212-y3d5s' },
+    'szczecin-ul': { nazwa: 'Szczecin Pogodno, ul. Unii Lubelskiej 2B', wew: 'wew. 2', v: 'ps-v2043-5gi56' },
+    'koszalin': { nazwa: 'Koszalin, ul. Jana Pawła II 21', wew: 'wew. 4', v: 'ps-v1322-4ojyp' },
   };
+  const PLACOWKI = {};
+  Object.entries(BAZY).forEach(([id, b]) => {
+    PLACOWKI[id + '-uslugi'] = { baza: id, nazwa: b.nazwa + ', usługi', wew: b.wew, url: `${W}services/venue/view/${F}/${b.v}${E}` };
+    PLACOWKI[id + '-spec'] = { baza: id, nazwa: b.nazwa + ', specjaliści', wew: b.wew, url: `${W}venue/view/${F}/${b.v}${E}` };
+  });
   const booking = $('#booking');
   if (booking) {
     const krok = (n) => {
@@ -65,14 +71,20 @@
       poprzedni = document.activeElement;
       drawerSet(false);
       booking.classList.add('is-open'); booking.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
-      if (miejsce && (PLACOWKI[miejsce] || miejsce === 'koszalin')) wybierz(miejsce); else krok(1);
+      if (miejsce && (PLACOWKI[miejsce] || BAZY[miejsce])) wybierz(miejsce); else krok(1);
       setTimeout(() => $('.booking__close', booking).focus(), 50);
     };
     const zamknij = () => { booking.classList.remove('is-open'); booking.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; poprzedni && poprzedni.focus(); };
     const wybierz = (id) => {
-      if (id === 'koszalin') return krok(2);
+      if (BAZY[id]) {
+        $('[data-rodzaj-tytul]', booking).textContent = `${BAZY[id].nazwa}: czego szukasz?`;
+        $('[data-rodzaj="uslugi"]', booking).dataset.place = id + '-uslugi';
+        $('[data-rodzaj="spec"]', booking).dataset.place = id + '-spec';
+        return krok(2);
+      }
       const p = PLACOWKI[id];
-      $('[data-place-name]', booking).innerHTML = `<b>${p.nazwa}</b>. Wybierz specjalistę lub usługę i wolny termin.`;
+      $('[data-back-rodzaj]', booking).dataset.back = '2'; $('[data-back-rodzaj]', booking).dataset.baza = p.baza;
+      $('[data-place-name]', booking).innerHTML = `<b>${p.nazwa}</b>. ${id.endsWith('-spec') ? 'Wybierz specjalizację, specjalistę' : 'Wybierz usługę'} i wolny termin.`;
       const f = $('[data-widget]', booking); if (f.src !== p.url) f.src = p.url;
       const tel = $('[data-place-tel]', booking); tel.textContent = `665 035 035, ${p.wew}`;
       krok(3);
@@ -81,7 +93,7 @@
       const b = e.target.closest('[data-book]'); if (b) { e.preventDefault(); otworz(b.dataset.book); }
       if (e.target.closest('[data-book-close]')) zamknij();
       const pl = e.target.closest('[data-place]'); if (pl) wybierz(pl.dataset.place);
-      const back = e.target.closest('[data-back]'); if (back) krok(Number(back.dataset.back));
+      const back = e.target.closest('[data-back]'); if (back) { if (back.dataset.baza && back.dataset.back === '2') wybierz(back.dataset.baza); else krok(Number(back.dataset.back)); }
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && booking.classList.contains('is-open')) zamknij(); });
   }

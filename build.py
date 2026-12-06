@@ -304,21 +304,21 @@ def footer():
     <div data-step="1">
       <p style="margin-bottom:16px">Wybierz placówkę. Pokażemy kalendarz wolnych terminów tej placówki.</p>
       <div class="options">
-        <button class="option" type="button" data-place="szczecin-jp">{icon("pin")}<div><b>Szczecin, al. Jana Pawła II 36</b><span>Centrum Medyczne, specjaliści</span></div>{icon("chev-right", "chev")}</button>
-        <button class="option" type="button" data-place="szczecin-ul">{icon("pin")}<div><b>Szczecin Pogodno, ul. Unii Lubelskiej 2B</b><span>Centrum Medyczne, specjaliści</span></div>{icon("chev-right", "chev")}</button>
-        <button class="option" type="button" data-place="koszalin">{icon("pin")}<div><b>Koszalin, ul. Jana Pawła II 21</b><span>Centrum Medyczne, specjaliści i usługi</span></div>{icon("chev-right", "chev")}</button>
+        <button class="option" type="button" data-place="szczecin-jp">{icon("pin")}<div><b>Szczecin, al. Jana Pawła II 36</b><span>Usługi i specjaliści</span></div>{icon("chev-right", "chev")}</button>
+        <button class="option" type="button" data-place="szczecin-ul">{icon("pin")}<div><b>Szczecin Pogodno, ul. Unii Lubelskiej 2B</b><span>Usługi i specjaliści</span></div>{icon("chev-right", "chev")}</button>
+        <button class="option" type="button" data-place="koszalin">{icon("pin")}<div><b>Koszalin, ul. Jana Pawła II 21</b><span>Usługi i specjaliści</span></div>{icon("chev-right", "chev")}</button>
       </div>
     </div>
     <div data-step="2" hidden>
       <button class="booking__back" type="button" data-back="1">{icon("arrow-left")}Zmień placówkę</button>
-      <p style="margin:10px 0 16px">Koszalin: czego szukasz?</p>
+      <p style="margin:10px 0 16px" data-rodzaj-tytul>Czego szukasz?</p>
       <div class="options">
-        <button class="option" type="button" data-place="koszalin-spec">{icon("stethoscope")}<div><b>Wizyta u specjalisty</b><span>Fizjoterapia, konsultacje lekarskie</span></div>{icon("chev-right", "chev")}</button>
-        <button class="option" type="button" data-place="koszalin-uslugi">{icon("sparkle")}<div><b>Usługa lub zabieg</b><span>Zabiegi i usługi dostępne w placówce</span></div>{icon("chev-right", "chev")}</button>
+        <button class="option" type="button" data-rodzaj="uslugi" data-place="koszalin-uslugi">{icon("sparkle")}<div><b>Usługa</b><span>Wybierz usługę, np. fizjoterapię, badanie lub zabieg, i wolny termin</span></div>{icon("chev-right", "chev")}</button>
+        <button class="option" type="button" data-rodzaj="spec" data-place="koszalin-spec">{icon("stethoscope")}<div><b>Specjalista</b><span>Wybierz konkretną osobę: fizjoterapeutę lub lekarza</span></div>{icon("chev-right", "chev")}</button>
       </div>
     </div>
     <div data-step="3" hidden>
-      <button class="booking__back" type="button" data-back="1">{icon("arrow-left")}Zmień placówkę</button>
+      <button class="booking__back" type="button" data-back="2" data-back-rodzaj>{icon("arrow-left")}Zmień: usługa czy specjalista</button>
       <p style="margin:10px 0 14px" data-place-name></p>
       <div class="booking__widget"><iframe title="Kalendarz wolnych terminów" loading="lazy" data-widget></iframe></div>
       <div class="booking__alt">Wolisz telefonicznie? <a class="link-arrow" href="tel:+48665035035" data-place-tel>665 035 035</a></div>
