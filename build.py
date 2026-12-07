@@ -648,7 +648,7 @@ def wczytaj(plik):
 
 
 def adres(plik):
-    nazwa = plik.stem
+    nazwa = plik.stem.replace("__", "/")  # podologia__diagnostyka.html → /podologia/diagnostyka/
     return "/" if nazwa == "index" else f"/{nazwa}/"
 
 
@@ -695,7 +695,7 @@ def adresy_absolutne(html):
     """Linki prototypu (x.html, assets/...) na adresy produkcyjne (/x/, /assets/...)."""
     def link(m):
         nazwa, kotwica = m.group(1), m.group(2) or ""
-        return f'href="/{kotwica}"' if nazwa == "index" else f'href="/{nazwa}/{kotwica}"'
+        return f'href="/{kotwica}"' if nazwa == "index" else f'href="/{nazwa.replace("__", "/")}/{kotwica}"'
     html = re.sub(r'href="([\w-]+)\.html(#[\w-]+)?"', link, html)
     html = re.sub(r'(src|href|srcset|data-src)="assets/', r'\1="/assets/', html)
     html = re.sub(r"url\((['\"]?)assets/", r"url(\1/assets/", html)
@@ -828,14 +828,11 @@ def szablon_artykulu(m, body):
 
 
 PRZEKIEROWANIA = [
+    # puste podstrony z noindex i martwe linki starej strony (7.12.2026)
+    ("podologia/diagnostyka/badanie-abi", "/podologia/diagnostyka/"),
+    ("podologia/leczenie-zmian-skornych", "/podologia/pielegnacja-i-leczenie/"),
+    ("dofinansowanie-do-wozka-elektrycznego", "/refundacja/"),
     # stare podstrony podologii z WordPressa (sitemap 6.12.2026) → strona Podologia
-    ("podologia/pielegnacja-i-leczenie/pedicure-medyczny", "/podologia/"),
-    ("podologia/pielegnacja-i-leczenie/usuwanie-odciskow", "/podologia/"),
-    ("podologia/pielegnacja-i-leczenie", "/podologia/"),
-    ("podologia/korekta-wrastajacych-paznokci", "/podologia/"),
-    ("podologia/diagnostyka/konsultacja-z-podologiem", "/podologia/"),
-    ("podologia/diagnostyka/badania-mykologiczne", "/podologia/"),
-    ("podologia/diagnostyka", "/podologia/"),
     # profile usunięte przez klienta (4.12.2026), źródła w src/wycofane
     ("agnieszka-popkowska-dietetyk", "/kadra/"),
     ("kinga-mackowiak", "/kadra/"),
@@ -852,17 +849,11 @@ PRZEKIEROWANIA = [
     ("rejestracja-koszalin-uslugi", "/rejestracja-online/"),
     # stare podstrony usług (noindex w WP) → strona usługi
     ("rehabilitacja", "/rehabilitacja-2/"),
-    ("kinezyterapia", "/rehabilitacja-2/"),
-    ("fizykoterapia", "/rehabilitacja-2/"),
-    ("terapia-manualna", "/rehabilitacja-2/"),
     ("masaze-terapeutyczne", "/rehabilitacja-2/"),
-    ("masaz-banka-chinska", "/rehabilitacja-2/"),
     ("drenaz-limfatyczny", "/rehabilitacja-2/"),
     ("drenaz-pneumatyczny", "/rehabilitacja-2/"),
-    ("komputerowe-badanie-stop", "/zakres-uslug-diagnostycznych/"),
     ("diagnostyka-komputerowa-stop", "/zakres-uslug-diagnostycznych/"),
     ("analiza-skladu-ciala", "/dietetyka/"),
-    ("zabieg-bankietowy-na-twarz", "/medycyna-estetyczna/"),
     ("centrum-medyczne-koszalin", "/placowka-koszalin/"),
     ("podologia/.+", "/podologia/"),
     ("korekta-wrastajacych-paznokci", "/podologia/"),
@@ -1231,6 +1222,7 @@ def build():
         if m and not m.get("noindex") and url != "/404/":
             md = strona_md(html, url, m)
             plik_md = DIST / ("index.md" if url == "/" else url.strip("/") + ".md")
+            plik_md.parent.mkdir(parents=True, exist_ok=True)
             plik_md.write_text(md, encoding="utf-8")
             pelny.append(md)
             html = html.replace("</head>", f'<link rel="alternate" type="text/markdown" href="{adres_md(url)}">\n</head>', 1)

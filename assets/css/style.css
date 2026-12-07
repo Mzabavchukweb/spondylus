@@ -3048,3 +3048,4 @@ a.dzis__nazwa { color: var(--brand-600); text-decoration: none; }
 #oferta .linki-prog a > span { font-weight: 400; }
 @media (max-width: 960px) { .os__podpis { padding: 0 20px; } }
 @media (min-width: 961px) { .os__podpis { position: absolute; left: 24px; bottom: 36px; z-index: 2; margin: 0; padding: 8px 14px; background: #fff; border-radius: 10px; box-shadow: 0 2px 6px rgba(12, 36, 20, .08); } }
+.chips--uslugi { list-style: none; margin: 20px 0 0; padding: 0; } .chips--uslugi .chip { min-height: 44px; } .chips--uslugi .chip svg { width: 16px; height: 16px; }
