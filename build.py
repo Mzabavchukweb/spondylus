@@ -557,7 +557,7 @@ def etykiety_placowek(html):
 
 def twarde_spacje(html):
     """D3: twarda spacja po jednoliterowych słowach (a, i, o, u, w, z), tylko w tekście między tagami."""
-    czesci = re.split(r"(<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)", html, flags=re.S | re.I)
+    czesci = re.split(r"(<script\b.*?</script>|<style\b.*?</style>|<title>.*?</title>|<[^>]+>)", html, flags=re.S | re.I)
     wzor = re.compile(r"(^|[\s(„])([aiouwzAIOUWZ]) (?=\S)")
     for i in range(0, len(czesci), 2):
         czesci[i] = wzor.sub(lambda m: m.group(1) + m.group(2) + "&nbsp;", czesci[i])
