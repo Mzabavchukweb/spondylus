@@ -1,5 +1,6 @@
-# Podgląd strony na GitHub Pages (ukryty przed Google: noindex + robots Disallow). Produkcja to spondylus.pl.
-name: Podgląd na GitHub Pages
+# Kontrole jakości przy każdym pushu na main, potem podgląd na GitHub Pages (noindex + robots Disallow).
+# Produkcja to spondylus.pl: wgrywana ręcznie z dist/ po poleceniu właściciela.
+name: Kontrole i podgląd
 on:
   push:
     branches: [main]
@@ -12,19 +13,43 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
+  kontrole:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # daty lastmod w sitemap.xml z historii git
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: python3 build.py
+      - run: npm test
+      - run: npm run seo
+      - run: npm run wcag
   podglad:
+    needs: kontrole
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.wdrozenie.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow
+          cache: pip
+      - run: pip install -r requirements.txt
       - run: python3 build.py --podglad /spondylus
-      - run: python3 narzedzia/kontrola_seo.py || true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

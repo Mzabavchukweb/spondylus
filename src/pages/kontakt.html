@@ -3,16 +3,15 @@
 <!-- nav: kontakt -->
 <!-- okruszki: Kontakt -->
 
-<section class="page-hero" data-why>
-  {{why:1|Kontakt podzielony na placówki|Strona kontaktu to formularz z jednym polem i adresy w stopce. Nie ma mapy, numerów wewnętrznych przy formularzu ani rejestracji do konkretnej placówki.|Najpierw sposób kontaktu (infolinia, e-mail, rejestracja online), potem karty placówek z mapą, numerem wewnętrznym i kalendarzem tej placówki, a na końcu pełny formularz.|Większość pacjentów chce zadzwonić albo się zapisać, a nie pisać wiadomość. Strona prowadzi do tego, czego naprawdę szukają.}}
+<section class="page-hero">
   <div class="wrap">
     <nav class="crumbs" aria-label="Okruszki"><a href="index.html">Strona główna</a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page">Kontakt</span></nav>
-    <h1 class="reveal" style="max-width:15ch">Jedna infolinia, trzy placówki</h1>
-    <p class="page-hero__lead reveal" style="max-width:52ch;margin-top:18px">Wszystkie placówki w Szczecinie i Koszalinie łączy jedna infolinia <a href="tel:+48665035035" style="white-space:nowrap">665 035 035</a>. Po połączeniu wybierz numer wewnętrzny placówki.</p>
-    <div class="facts contact-facts" style="border:0;margin-top:36px">
+    <h1 class="mw-15ch">Jedna infolinia, trzy placówki</h1>
+    <p class="page-hero__lead lead-waski">Wszystkie placówki w Szczecinie i Koszalinie łączy jedna infolinia <a href="tel:+48665035035">665 035 035</a>. Po połączeniu wybierz numer wewnętrzny placówki.</p>
+    <div class="facts contact-facts bez-ramki mt-36">
       <div class="wrap">
-        <a class="fact" href="tel:+48665035035" style="text-decoration:none">{{icon:phone}}<div><b>665 035 035</b><span>Infolinia dla wszystkich placówek</span></div></a>
-        <a class="fact" href="mailto:doktor@spondylus.pl" style="text-decoration:none">{{icon:mail}}<div><b>doktor@spondylus.pl</b><span>Odpowiadamy na wiadomości e-mail</span></div></a>
+        <a class="fact bez-podkreslenia" href="tel:+48665035035">{{icon:phone}}<div><b>665 035 035</b><span>Infolinia dla wszystkich placówek</span></div></a>
+        <a class="fact bez-podkreslenia" href="mailto:doktor@spondylus.pl">{{icon:mail}}<div><b>doktor@spondylus.pl</b><span>Odpowiadamy na wiadomości e-mail</span></div></a>
         <button class="fact" type="button" data-book >{{icon:calendar}}<div><b>Umów wizytę</b><span>Wolne terminy w kalendarzu placówki</span></div></button>
       </div>
     </div>
@@ -25,37 +24,36 @@
       <h2>Jak najwygodniej załatwić swoją sprawę?</h2>
     </div>
     <ul class="zao-info zao-info--2">
-      <li>{{ilu:termin|}}<h3>Chcesz umówić wizytę</h3>
+      <li>{{ilu:termin}}<h3>Chcesz umówić wizytę</h3>
         <p>W kalendarzu wybierz placówkę, a następnie usługę lub specjalistę. Sprawdź adres i opis wybranej wizyty. Jeśli nie wiesz, do kogo się zapisać, skontaktuj się z rejestracją.</p>
-        <button class="btn btn--primary" type="button" data-book style="margin-top:auto;align-self:flex-start">{{icon:calendar}}Sprawdź terminy wizyt</button></li>
-      <li>{{ilu:dokumenty|}}<h3>Pytasz o sprzęt lub formalności</h3>
+        <button class="btn btn--primary przycisk-na-dole" type="button" data-book>{{icon:calendar}}Sprawdź terminy wizyt</button></li>
+      <li>{{ilu:dokumenty}}<h3>Pytasz o sprzęt lub formalności</h3>
         <p>Formularz i e-mail sprawdzą się przy pytaniach o dobór wyrobu, dostępność czy realizację zlecenia. Wskaż placówkę, która jest dla Ciebie najdogodniejsza. Przed przyjazdem potwierdź dostępność konkretnego produktu.</p>
-        <a class="btn btn--ghost" href="#formularz" style="margin-top:auto;align-self:flex-start">{{icon:mail}}Przejdź do formularza</a></li>
+        <a class="btn btn--ghost przycisk-na-dole" href="#formularz">{{icon:mail}}Przejdź do formularza</a></li>
     </ul>
   </div>
 </section>
 
-<section class="section section--soft" style="padding-top:72px">
+<section class="section section--soft pt-72">
   <div class="wrap">
     <h2 class="sr-only">Nasze placówki</h2>
     <div class="places">
-      <div class="place reveal"><a class="map map--statyczna" href="placowka-szczecin-centrum.html" aria-label="Szczecin, centrum — zobacz placówkę"><img src="assets/img/placowki/szczecin-jp.webp" alt="Witryna i wejście do Spondylus: al. Jana Pawła II 36, Szczecin" width="768" height="1024" loading="lazy"></a><h3>Szczecin, centrum</h3><span class="otwarte" data-dni="1-5" data-od="9" data-do="18" hidden></span><address>al. Jana Pawła II 36<br>70-453 Szczecin</address><div class="place__godz">{{icon:clock}}pon. do pt. 9:00 do 18:00</div><div class="place__ext">{{icon:phone}}<a href="tel:+48665035035">665 035 035</a> wew. 1</div><div class="place__actions"><button class="btn btn--primary btn--sm" type="button" data-book="szczecin-jp">Umów wizytę</button><a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/dir/?api=1&destination=al.+Jana+Pawła+II+36+Szczecin" target="_blank" rel="noopener">{{icon:map}}Nawiguj</a></div></div>
-      <div class="place reveal"><a class="map map--statyczna" href="placowka-szczecin-pogodno.html" aria-label="Szczecin, Pogodno — zobacz placówkę"><img src="assets/img/placowki/szczecin-ul.webp" alt="Witryna i wejście do Spondylus: ul. Unii Lubelskiej 2B, Szczecin" width="1024" height="450" loading="lazy"></a><h3>Szczecin, Pogodno</h3><span class="otwarte" data-dni="1-5" data-od="8" data-do="19" hidden></span><address>ul. Unii Lubelskiej 2B<br>71-252 Szczecin</address><div class="place__godz">{{icon:clock}}pon. do pt. 8:00 do 19:00</div><div class="place__ext">{{icon:phone}}<a href="tel:+48665035035">665 035 035</a> wew. 2</div><div class="place__actions"><button class="btn btn--primary btn--sm" type="button" data-book="szczecin-ul">Umów wizytę</button><a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/dir/?api=1&destination=ul.+Unii+Lubelskiej+2B+Szczecin" target="_blank" rel="noopener">{{icon:map}}Nawiguj</a></div></div>
-      <div class="place reveal"><a class="map map--statyczna" href="placowka-koszalin.html" aria-label="Koszalin — zobacz placówkę"><img src="assets/img/placowki/koszalin.webp" alt="Witryna i wejście do Spondylus: ul. Jana Pawła II 21, Koszalin" width="1024" height="474" loading="lazy"></a><h3>Koszalin</h3><span class="otwarte" data-dni="1-5" data-od="9" data-do="18" hidden></span><address>ul. Jana Pawła II 21<br>75-452 Koszalin</address><div class="place__godz">{{icon:clock}}pon. do pt. 9:00 do 18:00</div><div class="place__ext">{{icon:phone}}<a href="tel:+48665035035">665 035 035</a> wew. 4</div><div class="place__actions"><button class="btn btn--primary btn--sm" type="button" data-book="koszalin">Umów wizytę</button><a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/dir/?api=1&destination=ul.+Jana+Pawła+II+21+Koszalin" target="_blank" rel="noopener">{{icon:map}}Nawiguj</a></div></div>
+      <div class="place"><a class="map map--statyczna" href="placowka-szczecin-centrum.html" aria-label="Szczecin, centrum — zobacz placówkę"><img src="assets/img/placowki/szczecin-jp.webp" alt="Witryna i wejście do Spondylus: al. Jana Pawła II 36, Szczecin" width="768" height="1024" loading="lazy"></a><h3>Szczecin, centrum</h3><span class="otwarte" data-dni="1-5" data-od="9" data-do="18" hidden></span><address>al. Jana Pawła II 36<br>70-453 Szczecin</address><div class="place__godz">{{icon:clock}}pon. do pt. 9:00 do 18:00</div><div class="place__ext">{{icon:phone}}<a href="tel:+48665035035">665 035 035</a> wew. 1</div><div class="place__actions"><button class="btn btn--primary btn--sm" type="button" data-book="szczecin-jp">Umów wizytę</button><a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/dir/?api=1&destination=al.+Jana+Pawła+II+36+Szczecin" target="_blank" rel="noopener">{{icon:map}}Nawiguj</a></div></div>
+      <div class="place"><a class="map map--statyczna" href="placowka-szczecin-pogodno.html" aria-label="Szczecin, Pogodno — zobacz placówkę"><img src="assets/img/placowki/szczecin-ul.webp" alt="Witryna i wejście do Spondylus: ul. Unii Lubelskiej 2B, Szczecin" width="1024" height="450" loading="lazy"></a><h3>Szczecin, Pogodno</h3><span class="otwarte" data-dni="1-5" data-od="8" data-do="19" hidden></span><address>ul. Unii Lubelskiej 2B<br>71-252 Szczecin</address><div class="place__godz">{{icon:clock}}pon. do pt. 8:00 do 19:00</div><div class="place__ext">{{icon:phone}}<a href="tel:+48665035035">665 035 035</a> wew. 2</div><div class="place__actions"><button class="btn btn--primary btn--sm" type="button" data-book="szczecin-ul">Umów wizytę</button><a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/dir/?api=1&destination=ul.+Unii+Lubelskiej+2B+Szczecin" target="_blank" rel="noopener">{{icon:map}}Nawiguj</a></div></div>
+      <div class="place"><a class="map map--statyczna" href="placowka-koszalin.html" aria-label="Koszalin — zobacz placówkę"><img src="assets/img/placowki/koszalin.webp" alt="Witryna i wejście do Spondylus: ul. Jana Pawła II 21, Koszalin" width="1024" height="474" loading="lazy"></a><h3>Koszalin</h3><span class="otwarte" data-dni="1-5" data-od="9" data-do="18" hidden></span><address>ul. Jana Pawła II 21<br>75-452 Koszalin</address><div class="place__godz">{{icon:clock}}pon. do pt. 9:00 do 18:00</div><div class="place__ext">{{icon:phone}}<a href="tel:+48665035035">665 035 035</a> wew. 4</div><div class="place__actions"><button class="btn btn--primary btn--sm" type="button" data-book="koszalin">Umów wizytę</button><a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/dir/?api=1&destination=ul.+Jana+Pawła+II+21+Koszalin" target="_blank" rel="noopener">{{icon:map}}Nawiguj</a></div></div>
     </div>
   </div>
 </section>
 
-<section class="section" id="formularz" aria-labelledby="formularz-tytul" data-why>
-  {{why:2|Formularz z kontekstem|Formularz ma jedno pole „Treść wiadomości” i nie pyta o placówkę ani o sposób kontaktu zwrotnego.|Pola, które pozwalają odpowiedzieć bez dopytywania: placówka, temat, preferowany kontakt. Etykiety nad polami, czytelne błędy, zgoda RODO.|Rejestracja oddzwania szybciej i bez dodatkowych pytań, a pacjent wie, czego się spodziewać.}}
+<section class="section" id="formularz" aria-labelledby="formularz-tytul">
   <div class="wrap contact-grid">
-    <div class="reveal">
+    <div>
       <h2 id="formularz-tytul">Napisz do nas</h2>
-      <p style="margin-top:14px;font-size:18px;max-width:42ch">Wybierz placówkę i temat wiadomości. W sprawie terminu podaj rodzaj wizyty; w sprawie sprzętu — nazwę wyrobu lub swoje potrzeby. Rejestracja pokieruje zapytanie do właściwej osoby.</p>
-      <p style="margin-top:14px;max-width:42ch">Jeśli chcesz zmienić bliski termin lub potwierdzić dostępność przed przyjazdem, <a href="tel:+48665035035">zadzwoń: 665 035 035</a>. Możesz też napisać na <a href="mailto:doktor@spondylus.pl">doktor@spondylus.pl</a>.</p>
+      <p class="lead-18">Wybierz placówkę i temat wiadomości. W sprawie terminu podaj rodzaj wizyty; w sprawie sprzętu — nazwę wyrobu lub swoje potrzeby. Rejestracja pokieruje zapytanie do właściwej osoby.</p>
+      <p class="mt-14 mw-42ch">Jeśli chcesz zmienić bliski termin lub potwierdzić dostępność przed przyjazdem, <a href="tel:+48665035035">zadzwoń: 665 035 035</a>. Możesz też napisać na <a href="mailto:doktor@spondylus.pl">doktor@spondylus.pl</a>.</p>
       <img class="kontakt__foto" src="assets/img/kontakt-gabinet.webp" alt="Rozmowa z pacjentem w gabinecie Spondylus" width="1200" height="800" loading="lazy">
     </div>
-    <form class="form reveal" action="/api/kontakt.php" method="post" data-kontakt novalidate>
+    <form class="form" action="/api/kontakt.php" method="post" data-kontakt novalidate>
       <div class="form__hp" aria-hidden="true"><label for="f-www">Zostaw to pole puste</label><input id="f-www" name="www" tabindex="-1" autocomplete="off"></div>
       <div class="field--row"><div class="field"><label for="f-imie">Imię i nazwisko</label><input id="f-imie" name="imie" autocomplete="name" required></div><div class="field"><label for="f-tel">Telefon</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></div></div>
       <div class="field--row"><div class="field"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email"></div><div class="field"><label for="f-plac">Placówka</label><select id="f-plac" name="placowka"><option>Szczecin, al. Jana Pawła II 36</option><option>Szczecin, ul. Unii Lubelskiej 2B</option><option>Koszalin, ul. Jana Pawła II 21</option></select></div></div>

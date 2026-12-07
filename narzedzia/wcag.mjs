@@ -1,42 +1,75 @@
 // Audyt WCAG 2.2 AA (axe-core) wszystkich stron z dist/sitemap.xml + 404, na telefonie i komputerze.
-// Wymaga podglądu: python3 -m http.server 8790 --directory dist. Użycie: npm run wcag [-- /adres/ ...]
-import { readFileSync } from 'node:fs';
+// Sam serwuje dist/ na wolnym porcie. Użycie: npm run wcag [-- /adres/ ...]
+// Przeglądarka: Chromium z Playwright (npx playwright install chromium) albo ścieżka w zmiennej CHROMIUM.
+// Kod wyjścia 1 przy jakimkolwiek naruszeniu albo stronie, której nie udało się sprawdzić.
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
-const BAZA = process.env.BAZA || 'http://localhost:8790';
+const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const AXE = readFileSync(new URL('../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
-const mapa = readFileSync(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
-const adresy = process.argv.slice(2).length ? process.argv.slice(2)
-  : [...mapa.matchAll(/<loc>https:\/\/spondylus\.pl([^<]*)<\/loc>/g)].map(m => m[1]).concat(['/404.html', '/pakietysportowe/']);
+const TYPY = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
 const EKRANY = { telefon: { width: 390, height: 844 }, komputer: { width: 1366, height: 900 } };
+const REGULY = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
-const br = await chromium.launch({ channel: 'chrome' });
-const zbior = new Map();
-const sprawdz = async (ctx, ekran, url) => {
-  const p = await ctx.newPage();
+const mapa = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
+const adresy = process.argv.slice(2).length ? process.argv.slice(2)
+  : [...mapa.matchAll(/<loc>https:\/\/spondylus\.pl([^<]*)<\/loc>/g)].map((m) => m[1]).concat(['/404.html']);
+
+// minimalny serwer plików dist/ (adresy /slug/ → slug/index.html)
+const serwer = createServer((zadanie, odp) => {
+  const sciezka = normalize(decodeURIComponent(new URL(zadanie.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
+  let plik = join(DIST, sciezka);
+  if (existsSync(plik) && statSync(plik).isDirectory()) plik = join(plik, 'index.html');
+  if (!existsSync(plik)) { odp.writeHead(404); odp.end(); return; }
+  odp.writeHead(200, { 'Content-Type': TYPY[extname(plik)] || 'application/octet-stream' });
+  createReadStream(plik).pipe(odp);
+});
+await new Promise((ok) => serwer.listen(0, '127.0.0.1', ok));
+const BAZA = `http://127.0.0.1:${serwer.address().port}`;
+
+const przegladarka = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
+const naruszenia = new Map();
+const nieSprawdzone = [];
+
+async function sprawdz(kontekst, ekran, url) {
+  const strona = await kontekst.newPage();
   try {
-    await p.goto(BAZA + url, { waitUntil: 'domcontentloaded', timeout: 20000 });
-    await p.addScriptTag({ content: AXE });
-    const wynik = await p.evaluate(async () => (await axe.run(document, {
-      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
-    })).violations.map(v => ({ id: v.id, wplyw: v.impact, opis: v.help, wezly: v.nodes.map(n => n.target.join(' ')) })));
+    await strona.goto(BAZA + url, { waitUntil: 'domcontentloaded', timeout: 20000 });
+    await strona.addScriptTag({ content: AXE });
+    const wynik = await strona.evaluate(async (reguly) => (await axe.run(document, { runOnly: { type: 'tag', values: reguly } }))
+      .violations.map((v) => ({ id: v.id, wplyw: v.impact, opis: v.help, wezly: v.nodes.map((n) => n.target.join(' ')) })), REGULY);
     for (const v of wynik) {
-      const k = `${v.id} (${v.wplyw}): ${v.opis}`;
-      if (!zbior.has(k)) zbior.set(k, new Set());
-      v.wezly.slice(0, 3).forEach(w => zbior.get(k).add(`${ekran} ${url} ${w}`));
+      const klucz = `${v.id} (${v.wplyw}): ${v.opis}`;
+      if (!naruszenia.has(klucz)) naruszenia.set(klucz, new Set());
+      v.wezly.slice(0, 3).forEach((w) => naruszenia.get(klucz).add(`${ekran} ${url} ${w}`));
     }
-  } catch (e) { console.log(`błąd ${ekran} ${url}: ${e.message.split('\n')[0]}`); }
-  await p.close().catch(() => {});
-};
-for (const [ekran, vp] of Object.entries(EKRANY)) {
-  const ctx = await br.newContext({ viewport: vp });
-  await ctx.route(/googletagmanager|google-analytics|proassist/, r => r.abort());
-  const kolejka = [...adresy];
-  await Promise.all(Array.from({ length: 4 }, async () => { while (kolejka.length) await sprawdz(ctx, ekran, kolejka.shift()); }));
-  console.log(`${ekran}: sprawdzono ${adresy.length} stron`);
-  await ctx.close();
+  } catch (e) {
+    nieSprawdzone.push(`${ekran} ${url}: ${e.message.split('\n')[0]}`);
+  } finally {
+    await strona.close().catch(() => {});
+  }
 }
-await br.close();
-if (!zbior.size) { console.log(`WCAG: bez naruszeń (${adresy.length} stron × 2 ekrany)`); process.exit(0); }
-for (const [k, w] of zbior) { console.log(k); [...w].slice(0, 6).forEach(x => console.log('   ', x)); if (w.size > 6) console.log(`    … i ${w.size - 6} więcej`); }
-process.exit(1);
+
+for (const [ekran, rozmiar] of Object.entries(EKRANY)) {
+  const kontekst = await przegladarka.newContext({ viewport: rozmiar });
+  await kontekst.route((u) => u.origin !== BAZA, (r) => r.abort());  // bez pomiaru i zewnętrznych kalendarzy
+  const kolejka = [...adresy];
+  await Promise.all(Array.from({ length: 4 }, async () => { while (kolejka.length) await sprawdz(kontekst, ekran, kolejka.shift()); }));
+  console.log(`${ekran}: sprawdzono ${adresy.length} stron`);
+  await kontekst.close();
+}
+await przegladarka.close();
+serwer.close();
+
+nieSprawdzone.forEach((b) => console.log(`nie sprawdzono: ${b}`));
+for (const [klucz, wezly] of naruszenia) {
+  console.log(klucz);
+  [...wezly].slice(0, 6).forEach((w) => console.log('   ', w));
+  if (wezly.size > 6) console.log(`    … i ${wezly.size - 6} więcej`);
+}
+if (!naruszenia.size && !nieSprawdzone.length) console.log(`WCAG: bez naruszeń (${adresy.length} stron × 2 ekrany)`);
+process.exit(naruszenia.size || nieSprawdzone.length ? 1 : 0);

@@ -250,6 +250,12 @@ p { margin: 0; }
 .option { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; padding: 18px; border-radius: var(--r-md); border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--text); }
 .option b { display: block; color: var(--ink); font-size: 17px; }
 .option span { font-size: 14px; color: var(--muted); }
+.option .option__txt { display: block; font-size: inherit; color: inherit; }
+.booking__lead { margin-bottom: 16px; }
+.booking__pytanie { margin: 10px 0 16px; }
+.booking__miejsce { margin: 10px 0 14px; }
+.a11y-size .a11y-opt[data-a11y-size="1"] { font-size: 17px; }
+.a11y-size .a11y-opt[data-a11y-size="2"] { font-size: 19px; }
 .option svg { width: 26px; height: 26px; color: var(--brand-500); flex: none; }
 .option .chev { margin-left: auto; width: 20px; height: 20px; color: var(--muted); }
 .booking__widget { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; height: min(62dvh, 640px); }
@@ -259,8 +265,6 @@ p { margin: 0; }
 .booking__back svg { width: 18px; height: 18px; }
 
 /* Pojawianie się (jedno, spokojne) */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
-.reveal.is-in { opacity: 1; transform: none; }
 [data-why] { position: relative; }
 
 /* Responsywność */
@@ -315,7 +319,6 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-  .reveal { opacity: 1; transform: none; }
 }
 .btn { transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s, transform .15s var(--ease), box-shadow .2s; }
 .chip, .option, .booking__close, .burger, .mega__item, .toc a, .nav a, .nav button, .a11y-opt { transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s, transform .15s var(--ease); }
@@ -334,9 +337,10 @@ p { margin: 0; }
 .sr-only:focus { position: fixed; left: 16px; top: 16px; width: auto; height: auto; clip: auto; z-index: 200; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 10px; }
 .a11y-panel { position: fixed; left: 20px; bottom: 84px; z-index: 92; width: min(360px, calc(100% - 40px)); background: #fff; border-radius: var(--r-lg); box-shadow: 0 30px 70px -20px rgba(10, 26, 14, .45); border: 1px solid var(--line); padding: 20px; opacity: 0; visibility: hidden; transform: translateY(10px) scale(.98); transform-origin: bottom left; transition: opacity .25s var(--ease), transform .25s var(--ease), visibility .25s; }
 .a11y-panel.is-open { opacity: 1; transform: none; }
-.a11y-panel h2 { font-size: 20px; display: flex; justify-content: space-between; align-items: center; }
-.a11y-panel h2 button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; display: grid; place-items: center; }
-.a11y-panel h2 button svg { width: 18px; height: 18px; }
+.a11y-panel__gora { display: flex; justify-content: space-between; align-items: center; }
+.a11y-panel h2 { font-size: 20px; }
+.a11y-panel__gora button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; display: grid; place-items: center; }
+.a11y-panel__gora button svg { width: 18px; height: 18px; }
 .a11y-panel p { font-size: 14px; color: var(--muted); margin: 6px 0 16px; }
 .a11y-size { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
 .a11y-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -356,9 +360,9 @@ html.a11y-contrast .footer { color: #fff; }
 html.a11y-links a { text-decoration: underline !important; text-decoration-thickness: 2px !important; }
 html.a11y-spacing body { line-height: 1.9; letter-spacing: .04em; word-spacing: .16em; }
 html.a11y-spacing p { margin-bottom: .6em; }
-html.a11y-font { --font: "Atkinson Hyperlegible", system-ui, sans-serif; }
+/* Czytelna czcionka z systemu (bez pobierania z zewnętrznych serwerów) */
+html.a11y-font { --font: Verdana, Tahoma, "Atkinson Hyperlegible", system-ui, sans-serif; }
 html.a11y-still *, html.a11y-still *::before, html.a11y-still *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
-html.a11y-still .reveal { opacity: 1; transform: none; }
 html.a11y-cursor, html.a11y-cursor * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l14 9-6.5 1.5L15 20l-2.6 1.3-3.4-7.4L4 18z' fill='%23111' stroke='%23fff' stroke-width='1.3'/%3E%3C/svg%3E") 4 2, auto !important; }
 @media (max-width: 640px) {
   .a11y-panel { left: 12px; bottom: 144px; width: calc(100% - 24px); }
@@ -443,7 +447,6 @@ html.a11y-font h1, html.a11y-font h2 { font-family: var(--font); }
 }
 
 /* Spokojniej i czytelniej, dla młodszych i starszych pacjentów */
-.reveal { opacity: 1; transform: none; transition: none; }
 @media (min-width: 961px) {
   body { font-size: 18px; }
 }
@@ -2248,3 +2251,31 @@ a.dzis__nazwa { color: var(--brand-600); text-decoration: none; }
 .chips--uslugi { list-style: none; margin: 20px 0 0; padding: 0; }
 .chips--uslugi .chip { min-height: 44px; }
 .chips--uslugi .chip svg { width: 16px; height: 16px; }
+.sprite { display: none; }
+
+/* Klasy pomocnicze zamiast stylów w treści stron (src/pages) */
+.pb-0 { padding-bottom: 0; }
+.pt-0 { padding-top: 0; }
+.pt-72 { padding-top: 72px; }
+.pb-sekcja { padding-bottom: var(--section); }
+.mt-0 { margin-top: 0; }
+.mt-12 { margin-top: 12px; }
+.mt-14 { margin-top: 14px; }
+.mt-28 { margin-top: 28px; }
+.mt-36 { margin-top: 36px; }
+.m-0 { margin: 0; }
+.mw-15ch { max-width: 15ch; }
+.mw-16ch { max-width: 16ch; }
+.mw-42ch { max-width: 42ch; }
+.bez-ramki { border: 0; }
+.bez-podkreslenia { text-decoration: none; }
+.przycisk-na-dole { margin-top: auto; align-self: flex-start; }
+.przyciski-rzad { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
+.lead-waski { max-width: 52ch; margin-top: 18px; }
+.lead-18 { margin-top: 14px; font-size: 18px; max-width: 42ch; }
+.page-hero.page-hero--profil { padding-bottom: 40px; }
+.profile__imie { font-size: 30px; margin-top: 4px; }
+.g-niebieski { color: #4285f4; }
+.g-czerwony { color: #ea4335; }
+.g-zolty { color: #fbbc05; }
+.g-zielony { color: #34a853; }

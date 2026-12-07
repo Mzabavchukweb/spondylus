@@ -1,0 +1,335 @@
+"""Szablony wspólne: <head>, nagłówek, stopka z oknami, wpis bloga, lista wpisów."""
+import json
+
+from .ikony import icon
+from .konfiguracja import (GA4, GTM, IKONA_OBSZARU, OBSZARY, OG_DOMYSLNY, PACJENT_MENU, PLACOWKI, PROASSIST_FIRMA, PROGRAMY, ROOT, SITE, WERSJA, WERYFIKACJA, WYROBY_MENU)
+from .obrazy import IKONA_DOSTEPNOSCI, IKONA_TELEFONU
+from .seo import dane_strukturalne
+from .tresc import adresy_absolutne, alty_seo, data_pl, esc, etykiety_placowek, nowa_karta, odciski_zasobow, twarde_spacje
+
+
+def header(nav):
+    """Pasek górny, nagłówek z menu (panele mega) i szuflada menu na telefonie; nav = klucz bieżącej sekcji."""
+    def cur(key):
+        return ' aria-current="page"' if nav == key else ""
+
+    def pozycje(lista, kolo=False):
+        return "".join(
+            f'<a class="mega__item" href="{h}"><img class="mega__ilu" src="assets/img/ilu/{("kolo-" + IKONA_OBSZARU[i]) if kolo else i}.webp" alt="" width="256" height="256" loading="lazy"><div><b>{t}</b><span>{d}</span></div></a>'
+            for h, i, t, d in lista)
+
+    def panel(id_, tresc, wszystkie, aside):
+        return f'''<div class="mega" id="{id_}">
+    <div class="wrap">
+      {tresc}
+      <div class="mega__aside">{aside}<a class="link-arrow" href="{wszystkie[0]}">{wszystkie[1]} {icon("chev-right")}</a></div>
+    </div>
+  </div>'''
+
+    zapis = f'''<b>Nie wiesz, do kogo się zapisać?</b>
+        <p>Rejestracja dobierze specjalistę i najbliższy termin.</p>
+        <a class="btn btn--primary btn--sm" href="tel:+48665035035">{icon("phone")}665 035 035</a>'''
+    def przycisk(id_, t, k):
+        biezacy = ' class="is-current"' if nav in k else ""
+        return f'<button type="button" aria-expanded="false" aria-controls="{id_}" data-mega="{id_}"{biezacy}>{t} {icon("chev")}</button>'
+    d_grupa = lambda tytul, lista: f'''<details class="d-grupa"><summary class="d-link">{tytul} {icon("chev")}</summary><div class="d-grupa__lista">{"".join(f'<a href="{h}">{t}</a>' for h, _, t, _ in lista)}</div></details>'''
+    return f'''
+<a class="sr-only" href="#tresc">Przejdź do treści</a>
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar__places">
+      {"".join(f'<a href="{p["strona"]}">{icon("pin")}{p["krotko"]}</a>' for p in PLACOWKI.values())}
+    </div>
+    <div class="topbar__right">
+      <div class="topbar__linki"><a href="o-nas.html"{cur("onas")}>O nas</a><a href="kontakt.html"{cur("kontakt")}>Kontakt</a></div>
+      <div class="topbar__a11y" role="group" aria-label="Wielkość tekstu">
+        <span aria-hidden="true">Tekst</span>
+        <button type="button" aria-pressed="true" data-a11y-size="0" aria-label="A, tekst standardowy">A</button>
+        <button type="button" aria-pressed="false" data-a11y-size="1" aria-label="A+, tekst większy">A+</button>
+        <button type="button" aria-pressed="false" data-a11y-size="2" aria-label="A++, tekst największy">A++</button>
+        <button class="topbar__dostepnosc" type="button" aria-expanded="false" aria-controls="a11y-panel" data-a11y-open>Dostępność</button>
+      </div>
+    </div>
+  </div>
+</div>
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="header__logo" href="index.html" aria-label="Spondylus, strona główna"><img src="assets/img/logo.webp" alt="Spondylus" width="312" height="97"></a>
+    <nav class="nav" aria-label="Menu główne">
+      {przycisk("mega", "Oferta medyczna", ("oferta",))}
+      {przycisk("mega-wyroby", "Wyroby medyczne", ("wyroby",))}
+      <a href="kadra.html"{cur("kadra")}>Specjaliści</a>
+      <a href="placowki.html"{cur("placowki")}>Placówki</a>
+      <a href="cennik.html"{cur("cennik")}>Cennik</a>
+      {przycisk("mega-pacjent", "Dla pacjenta", ("blog", "pacjent"))}
+    </nav>
+    <div class="header__actions">
+      <a class="header__phone" href="tel:+48665035035"><small>Infolinia</small>665 035 035</a>
+      <button class="btn btn--primary" type="button" data-book>{icon("calendar")}Umów wizytę</button>
+      <button class="a11y-hdr" type="button" aria-label="Ustawienia dostępności" aria-expanded="false" aria-controls="a11y-panel" data-a11y-open>{IKONA_DOSTEPNOSCI}</button>
+      <button class="burger" type="button" aria-label="Otwórz menu" data-drawer-open>{icon("menu")}</button>
+    </div>
+  </div>
+  {panel("mega", pozycje(OBSZARY[:-1], True), ("oferta.html", "Wszystkie usługi"), zapis)}
+  {panel("mega-wyroby", pozycje(WYROBY_MENU), ("zaopatrzenie-medyczne.html", "Wszystkie wyroby"), "<b>Wyroby z refundacją NFZ</b><p>Na zlecenie lekarza część kosztów pokrywa NFZ, resztę może dofinansować PCPR.</p>")}
+  {panel("mega-pacjent", pozycje(PACJENT_MENU), ("kontakt.html", "Kontakt z rejestracją"), zapis)}
+</header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__bg" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="drawer__top"><a class="drawer__logo" href="index.html"><img src="assets/img/logo.webp" alt="Spondylus, strona główna" width="312" height="97"></a><button class="burger burger--zamknij" type="button" aria-label="Zamknij menu" data-drawer-close>{icon("close")}</button></div>
+    <div class="drawer__tresc">
+      <div class="drawer__group">Oferta medyczna</div>
+      <div class="drawer__areas">{"".join(f'<a href="{h}"><img src="assets/img/ilu/kolo-{IKONA_OBSZARU[i]}.webp" alt="" width="256" height="256" loading="lazy"><span>{t}</span></a>' for h, i, t, d in OBSZARY[:-1])}</div>
+      <nav class="drawer__nav" aria-label="Menu na telefonie">
+        <a class="d-link" href="oferta.html">Wszystkie usługi {icon("chev-right")}</a>
+        {d_grupa("Wyroby medyczne", WYROBY_MENU + [("zaopatrzenie-medyczne.html", "", "Wszystkie wyroby", "")])}
+        <a class="d-link" href="kadra.html">Specjaliści {icon("chev-right")}</a>
+        <a class="d-link" href="placowki.html">Placówki {icon("chev-right")}</a>
+        <a class="d-link" href="cennik.html">Cennik {icon("chev-right")}</a>
+        {d_grupa("Dla pacjenta", PACJENT_MENU)}
+        <a class="d-link" href="o-nas.html">O nas {icon("chev-right")}</a>
+        <a class="d-link" href="kontakt.html">Kontakt {icon("chev-right")}</a>
+        <a class="d-link" href="https://spondylus-sklep.pl/" target="_blank" rel="noopener">Sklep internetowy<span class="sr-only"> (otwiera się w nowej karcie)</span> {icon("chev-right")}</a>
+      </nav>
+      <p class="drawer__info">Infolinia dla wszystkich placówek, od poniedziałku do piątku: Szczecin, centrum i Koszalin 9:00 do 18:00, Pogodno 8:00 do 19:00.</p>
+    </div>
+    <div class="drawer__akcje">
+      <button class="btn btn--primary" type="button" data-book>{icon("calendar")}Umów wizytę</button>
+      <a class="btn btn--ghost" href="tel:+48665035035">{icon("phone")}665 035 035</a>
+    </div>
+  </div>
+</div>
+'''
+
+
+def footer():
+    """Stopka, okno rejestracji online, panel dostępności, baner cookies, dane placówek dla main.js i skrypt."""
+    return f'''
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__marka">
+        <span class="footer__logo"><img src="assets/img/logo.webp" alt="Spondylus" width="312" height="97" loading="lazy" decoding="async"></span>
+        <p>Centrum medyczne w Szczecinie i Koszalinie. Rehabilitacja, diagnostyka i zaopatrzenie medyczne od 1989 roku.</p>
+        <div class="footer__kontakt">
+          <span class="footer__etykieta">Infolinia dla wszystkich placówek</span>
+          <a class="footer__phone" href="tel:+48665035035">665 035 035</a>
+          <a class="footer__mail" href="mailto:doktor@spondylus.pl">doktor@spondylus.pl</a>
+        </div>
+        <button class="btn btn--primary btn--sm" type="button" data-book>{icon("calendar")}Umów wizytę</button>
+      </div>
+      <div class="footer__kol">
+        <details class="f-sekcja" open><summary><h2 class="f-title">Oferta</h2>{icon("chev")}</summary>
+        <ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h, i, t, d in OBSZARY)}</ul></details>
+        <details class="f-sekcja" open><summary><h2 class="f-title">Programy</h2>{icon("chev")}</summary>
+        <ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in PROGRAMY)}</ul></details>
+      </div>
+      <div class="footer__kol">
+        <details class="f-sekcja" open><summary><h2 class="f-title">Dla pacjenta</h2>{icon("chev")}</summary>
+        <ul>
+          <li><a href="pierwsza-wizyta.html">Pierwsza wizyta</a></li>
+          <li><a href="kadra.html">Specjaliści</a></li>
+          <li><a href="cennik.html">Cennik</a></li>
+          <li><a href="dobierz-sprzet.html">Dobierz sprzęt</a></li>
+          <li><a href="refundacja.html">Refundacja NFZ</a></li>
+          <li><a href="index.html#opinie">Opinie pacjentów</a></li>
+          <li><a href="o-nas.html">O nas</a></li>
+          <li><a href="blog.html">Poradniki</a></li>
+          <li><a href="https://spondylus-sklep.pl/" target="_blank" rel="noopener">Sklep internetowy<span class="sr-only"> (otwiera się w nowej karcie)</span></a></li>
+          <li><a href="rejestracja-online.html">Rejestracja online</a></li>
+        </ul></details>
+      </div>
+      <div>
+        <h2 class="f-title">Placówki</h2>
+        <ul class="footer__placowki">
+          {"".join(placowka_w_stopce(p) for p in PLACOWKI.values())}
+        </ul>
+        <a class="f-wszystkie" href="placowki.html">Godziny i dojazd do placówek</a>
+      </div>
+    </div>
+    <div class="footer__nfz"><img src="assets/img/nfz.webp" alt="Narodowy Fundusz Zdrowia" width="142" height="57" loading="lazy" decoding="async"><span>Mamy umowę z NFZ na zaopatrzenie w wyroby medyczne: wózki, wkładki, obuwie i sprzęt na zlecenie.</span></div>
+    <div class="footer__bottom">
+      <span class="footer__prawa"><span>© 2026 Spondylus Wojciech Wetoszka sp.k., <span class="nowrap">NIP 852-182-32-11</span></span><span>Projekt i wykonanie: <a href="https://codingmaks.com">codingmaks.com</a></span></span>
+      <span class="footer__linki"><a href="polityka-prywatnosci-i-plikow-cookies.html">Polityka prywatności i cookies</a><a href="regulamin-kart-podarunkowych.html">Regulamin kart podarunkowych</a><a href="regulamin-sportowych-pakietow-medycznych.html">Regulamin pakietów sportowych</a><button class="footer__cookies" type="button" data-cookies-open>Ustawienia cookies</button><a class="footer__fb" href="https://www.facebook.com/doktor.spondylus/" target="_blank" rel="noopener" aria-label="Spondylus na Facebooku">{icon("fb")}</a></span>
+    </div>
+  </div>
+</footer>
+<div class="booking" id="booking" aria-hidden="true">
+  <div class="booking__backdrop" data-book-close></div>
+  <div class="booking__box" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+    <button class="booking__close" type="button" aria-label="Zamknij" data-book-close>{icon("close")}</button>
+    <h2 id="booking-title">Umów wizytę</h2>
+    <div class="booking__steps" aria-hidden="true"><i class="is-done"></i><i></i><i></i></div>
+    <div data-step="1">
+      <p class="booking__lead">Wybierz placówkę. Pokażemy kalendarz wolnych terminów tej placówki.</p>
+      <div class="options">
+        {"".join(f'<button class="option" type="button" data-place="{k}">{icon("pin")}<span class="option__txt"><b>{p["krotko"]}</b><span>Usługi i specjaliści</span></span>{icon("chev-right", "chev")}</button>' for k, p in PLACOWKI.items())}
+      </div>
+    </div>
+    <div data-step="2" hidden>
+      <button class="booking__back" type="button" data-back="1">{icon("arrow-left")}Zmień placówkę</button>
+      <p class="booking__pytanie" data-rodzaj-tytul>Czego szukasz?</p>
+      <div class="options">
+        <button class="option" type="button" data-rodzaj="uslugi" data-place="koszalin-uslugi">{icon("sparkle")}<span class="option__txt"><b>Usługa</b><span>Wybierz usługę, np. fizjoterapię, badanie lub zabieg, i wolny termin</span></span>{icon("chev-right", "chev")}</button>
+        <button class="option" type="button" data-rodzaj="spec" data-place="koszalin-spec">{icon("stethoscope")}<span class="option__txt"><b>Specjalista</b><span>Wybierz konkretną osobę: fizjoterapeutę lub lekarza</span></span>{icon("chev-right", "chev")}</button>
+      </div>
+    </div>
+    <div data-step="3" hidden>
+      <button class="booking__back" type="button" data-back="2" data-back-rodzaj>{icon("arrow-left")}Zmień: usługa czy specjalista</button>
+      <p class="booking__miejsce" data-place-name></p>
+      <div class="booking__widget"><iframe title="Kalendarz wolnych terminów" loading="lazy" data-widget></iframe></div>
+      <div class="booking__alt">Wolisz telefonicznie? <a class="link-arrow" href="tel:+48665035035" data-place-tel>665 035 035</a></div>
+    </div>
+  </div>
+</div>
+<section class="a11y-panel" id="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title">
+  <div class="a11y-panel__gora"><h2 id="a11y-title">Dostępność</h2><button type="button" aria-label="Zamknij ustawienia dostępności" data-a11y-close>{icon("close")}</button></div>
+  <p>Dostosuj stronę do swoich potrzeb. Ustawienia zapamiętamy na tym urządzeniu.</p>
+  <div class="a11y-size" role="group" aria-label="Wielkość tekstu">
+    <button class="a11y-opt" type="button" aria-pressed="true" data-a11y-size="0">A</button>
+    <button class="a11y-opt" type="button" aria-pressed="false" data-a11y-size="1">A+</button>
+    <button class="a11y-opt" type="button" aria-pressed="false" data-a11y-size="2">A++</button>
+  </div>
+  <div class="a11y-grid">
+    <button class="a11y-opt" type="button" aria-pressed="false" data-a11y="contrast">{icon("contrast")}Wysoki kontrast</button>
+    <button class="a11y-opt" type="button" aria-pressed="false" data-a11y="links">{icon("link")}Podkreśl linki</button>
+    <button class="a11y-opt" type="button" aria-pressed="false" data-a11y="spacing">{icon("spacing")}Większe odstępy</button>
+    <button class="a11y-opt" type="button" aria-pressed="false" data-a11y="font">{icon("font")}Czytelna czcionka</button>
+    <button class="a11y-opt" type="button" aria-pressed="false" data-a11y="still">{icon("pause")}Zatrzymaj animacje</button>
+    <button class="a11y-opt" type="button" aria-pressed="false" data-a11y="cursor">{icon("cursor")}Duży kursor</button>
+  </div>
+  <button class="btn btn--ghost btn--sm a11y-reset" type="button" data-a11y-reset>Przywróć ustawienia domyślne</button>
+</section>
+<a class="tel-btn" href="tel:+48665035035" aria-label="Zadzwoń na infolinię 665 035 035">{IKONA_TELEFONU}</a>
+<div class="cookies" id="cookies" role="region" aria-label="Zgoda na pliki cookies" hidden>
+  <p>Używamy plików cookies do statystyk odwiedzin i reklam. Wymagane do działania strony zapisujemy zawsze, pozostałe tylko za Twoją zgodą. <a href="polityka-prywatnosci-i-plikow-cookies.html">Polityka prywatności</a></p>
+  <div class="cookies__akcje"><button class="btn btn--primary btn--sm" type="button" data-cookies-tak>Akceptuję</button><button class="btn btn--ghost btn--sm" type="button" data-cookies-nie>Tylko niezbędne</button></div>
+</div>
+<script type="application/json" id="dane-placowek">{dane_dla_js()}</script>
+<script src="assets/js/main.js?v={WERSJA}" defer></script>
+'''
+
+
+def head(m, url, jsonld):
+    """<head> strony: tytuł, opis, adres kanoniczny, Open Graph, dane strukturalne, zgody i pomiar (jak na starej stronie)."""
+    kan = SITE + url
+    og = m.get("og") or OG_DOMYSLNY
+    if not og.startswith("http") and not (ROOT / og.lstrip("/")).exists():
+        raise FileNotFoundError(f"{url}: brak obrazu og {og}")
+    og = og if og.startswith("http") else SITE + og
+    robots = "noindex, follow" if m.get("noindex") else "index, follow, max-image-preview:large"
+    typ = "article" if m.get("typ") == "wpis" else "website"
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False, separators=(",", ":"))}</script>\n' for x in jsonld)
+    art = (f'<meta property="article:published_time" content="{m["data"]}">\n'
+           f'<meta property="article:modified_time" content="{m.get("zmiana", m["data"])}">\n') if m.get("typ") == "wpis" else ""
+    return f'''<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(m["title"])}</title>
+<meta name="description" content="{esc(m["desc"])}">
+<meta name="robots" content="{robots}">
+<link rel="canonical" href="{kan}">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:type" content="{typ}">
+<meta property="og:site_name" content="Spondylus">
+<meta property="og:title" content="{esc(m.get("og_title") or m["title"])}">
+<meta property="og:description" content="{esc(m["desc"])}">
+<meta property="og:url" content="{kan}">
+<meta property="og:image" content="{og}">
+{art}<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="{WERYFIKACJA}">
+<meta name="theme-color" content="#279D47">
+<link rel="icon" href="/assets/img/favicon.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon.png">
+<link rel="alternate" type="application/rss+xml" title="Spondylus: poradniki" href="{SITE}/feed/">
+<link rel="preload" href="/assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v={WERSJA}">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500}});
+try{{if(localStorage.getItem('spondylus-cookies')==='tak')gtag('consent','update',{{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'}});}}catch(e){{}}
+gtag('js',new Date());gtag('config','{GA4}');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA4}"></script>
+<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM}');</script>
+{ld}</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'''
+
+
+def okruszki_html(okruszki, url):
+    """Okruszki nad nagłówkiem strony (ostatnia pozycja to bieżąca strona)."""
+    czesci = []
+    for i, (n, u) in enumerate(okruszki):
+        if i == len(okruszki) - 1:
+            czesci.append(f'<span aria-current="page">{n}</span>')
+        else:
+            czesci.append(f'<a href="{u}">{n}</a>')
+    return ('<nav class="crumbs" aria-label="Okruszki">'
+            + '<span class="crumbs__sep" aria-hidden="true">/</span>'.join(czesci) + "</nav>")
+
+
+def strona(m, url, body):
+    """Pełny dokument HTML strony z treścią body i końcowym przetwarzaniem (alty, typografia, adresy, wersje zasobów)."""
+    jsonld = dane_strukturalne(m, url, body)
+    html = head(m, url, jsonld) + header(m.get("nav", "")) + '<main id="tresc">' + body + "</main>" + footer() + "\n</body>\n</html>\n"
+    html = twarde_spacje(etykiety_placowek(nowa_karta(alty_seo(html, m))))
+    return odciski_zasobow(adresy_absolutne(html))
+
+
+def szablon_artykulu(m, body):
+    """Wpis bloga: okruszki, H1, data, zdjęcie, treść bez zmian (treść = pozycje w Google), zachęta do wizyty."""
+    obraz = (f'<img class="post__img" src="{m["og"]}" alt="{esc(m.get("og_alt") or m["h1"])}" width="{m.get("og_w", 1200)}" '
+             f'height="{m.get("og_h", 630)}" fetchpriority="high">') if m.get("og") else ""
+    return f'''
+<section class="page-hero page-hero--wpis">
+  <div class="wrap wrap--tekst">
+    {okruszki_html(m["okruszki"], None)}
+    <h1>{esc(m["h1"])}</h1>
+    <p class="post__meta"><time datetime="{m["data"][:10]}">{data_pl(m["data"])}</time> · Spondylus, poradnik</p>
+  </div>
+</section>
+<article class="section wpis">
+  <div class="wrap wrap--tekst">
+    {obraz}
+    <div class="prose">{body}</div>
+    <aside class="wpis__cta">
+      <b>Potrzebujesz porady specjalisty?</b>
+      <p>Zadzwoń na infolinię albo zapisz się online do placówki w Szczecinie lub Koszalinie.</p>
+      <div class="cta-band__actions"><button class="btn btn--primary" type="button" data-book>Umów wizytę</button><a class="btn btn--ghost" href="tel:+48665035035">665 035 035</a></div>
+    </aside>
+  </div>
+</article>'''
+
+
+def lista_wpisow(wpisy):
+    """Karty wpisów na /blog/: zdjęcie, data, tytuł i zajawka (zajawka zamiast opisu meta, który bywa pod wyszukiwarkę)."""
+    karty = []
+    for url, m in wpisy:
+        img = (f'<span class="post__img"><img src="{m["og"]}" alt="{esc(m.get("og_alt") or m["h1"])}" width="{m.get("og_w", 1200)}" height="{m.get("og_h", 630)}" loading="lazy"></span>'
+               if m.get("og") else "")
+        karty.append(f'<a class="post" href="{url}">{img}<span class="post__meta">{data_pl(m["data"])}</span><h2>{esc(m["h1"])}</h2><p>{esc(m.get("zajawka") or m["desc"])}</p></a>')
+    return '<div class="posts">' + "".join(karty) + "</div>"
+
+
+def godzina(hhmm):
+    """„09:00” → „9:00”."""
+    return hhmm.lstrip("0")
+
+
+def placowka_w_stopce(p):
+    """Pozycja placówki w stopce: nazwa, stan „otwarte”, adres, godziny, numer wewnętrzny, dojazd."""
+    od, do = godzina(p["od"]), godzina(p["do"])
+    return (f'<li><b><a href="{p["strona"]}">{p["etykieta"]}</a></b>'
+            f'<span class="otwarte" data-dni="1-5" data-od="{od.split(":")[0]}" data-do="{do.split(":")[0]}" hidden></span>'
+            f'<span>{p["ulica"]}</span><span class="f-godz">pon. do pt. {od} do {do}, wew. {p["wew"]}</span>'
+            f'<a class="f-dojazd" href="{esc(p["mapa"])}" target="_blank" rel="noopener">Dojazd</a></li>')
+
+
+def dane_dla_js():
+    """Placówki dla okna rejestracji w main.js (nazwa, numer wewnętrzny, kalendarz ProAssist)."""
+    dane = {"firma": PROASSIST_FIRMA,
+            "placowki": {k: {"nazwa": p["krotko"], "wew": f'wew. {p["wew"]}', "v": p["proassist"]} for k, p in PLACOWKI.items()}}
+    return json.dumps(dane, ensure_ascii=False, separators=(",", ":"))

@@ -3,3 +3,7 @@ __pycache__/
 .DS_Store
 dist/
 node_modules/
+# skrypty robocze i dane spoza projektu nie trafiają do repozytorium
+/.*.mjs
+/.*.py
+static/api/.limity/

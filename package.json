@@ -1,7 +1,13 @@
 {
   "name": "spondylus-strona",
   "private": true,
-  "description": "Narzędzia kontroli strony spondylus.pl (WCAG). Strona sama nie wymaga Node.",
-  "scripts": { "wcag": "node narzedzia/wcag.mjs" },
+  "description": "spondylus.pl: kontrole jakości (testy, SEO, WCAG). Sama strona to statyczny HTML z build.py.",
+  "scripts": {
+    "build": "python3 build.py",
+    "test": "python3 -m unittest discover -s tests",
+    "seo": "python3 narzedzia/kontrola_seo.py",
+    "wcag": "node narzedzia/wcag.mjs",
+    "check": "npm run build && npm test && npm run seo && npm run wcag"
+  },
   "devDependencies": { "axe-core": "4.10.3", "playwright": "1.56.1" }
 }
