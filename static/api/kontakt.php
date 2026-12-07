@@ -10,13 +10,12 @@ declare(strict_types=1);
  * wartości, brak znaków nowej linii w nagłówkach, limit wiadomości z jednego adresu IP.
  */
 
-const ODBIORCA = 'doktor@spondylus.pl';
+require __DIR__ . '/konfiguracja.php';  // ODBIORCA, TELEFON, PLACOWKI, TEMATY (generuje build.py)
+
 const NADAWCA = 'formularz@spondylus.pl';
 const DOZWOLONE_HOSTY = ['spondylus.pl', 'www.spondylus.pl'];
 const LIMIT_NA_GODZINE = 5;
 const KATALOG_LIMITOW = __DIR__ . '/.limity';
-const PLACOWKI = ['Szczecin, al. Jana Pawła II 36', 'Szczecin, ul. Unii Lubelskiej 2B', 'Koszalin, ul. Jana Pawła II 21'];
-const TEMATY = ['Wizyta i rejestracja', 'Zaopatrzenie medyczne i refundacja NFZ', 'Inne'];
 
 header('X-Robots-Tag: noindex');
 
@@ -45,8 +44,12 @@ function zTejStrony(): bool
 
 function pole(string $nazwa, int $max): string
 {
-    $wartosc = str_replace(["\r", "\0"], '', trim((string) ($_POST[$nazwa] ?? '')));
-    return mb_substr($wartosc, 0, $max);
+    $wartosc = $_POST[$nazwa] ?? '';
+    if (!is_string($wartosc)) {
+        return '';  // tablica zamiast tekstu (name="pole[]"): traktujemy jak puste pole
+    }
+    $wartosc = str_replace(["\r", "\0"], '', trim($wartosc));
+    return function_exists('mb_substr') ? mb_substr($wartosc, 0, $max, 'UTF-8') : substr($wartosc, 0, $max);
 }
 
 /** Limit wiadomości z jednego IP w oknie godziny; pliki w katalogu niedostępnym z sieci (.htaccess). */
@@ -58,7 +61,9 @@ function wPolimicie(string $ip): bool
     }
     $ochrona = KATALOG_LIMITOW . '/.htaccess';
     if (!is_file($ochrona)) {
-        file_put_contents($ochrona, "Require all denied\n");
+        // Apache 2.4 i 2.2: katalog limitów niedostępny z sieci
+        file_put_contents($ochrona, "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n"
+            . "<IfModule !mod_authz_core.c>\nOrder allow,deny\nDeny from all\n</IfModule>\n");
     }
     $teraz = time();
     if (random_int(1, 50) === 1) {  // sprzątanie starych wpisów
@@ -68,15 +73,23 @@ function wPolimicie(string $ip): bool
             }
         }
     }
-    $plik = KATALOG_LIMITOW . '/' . hash('sha256', $ip) . '.txt';
-    $czasy = is_file($plik) ? array_map('intval', file($plik, FILE_IGNORE_NEW_LINES) ?: []) : [];
-    $czasy = array_values(array_filter($czasy, static fn(int $t): bool => $t > $teraz - 3600));
-    if (count($czasy) >= LIMIT_NA_GODZINE) {
-        return false;
+    $uchwyt = fopen(KATALOG_LIMITOW . '/' . hash('sha256', $ip) . '.txt', 'c+');
+    if ($uchwyt === false || !flock($uchwyt, LOCK_EX)) {  // odczyt i zapis pod jedną blokadą
+        error_log('kontakt.php: brak dostępu do pliku limitu');
+        return true;
     }
-    $czasy[] = $teraz;
-    file_put_contents($plik, implode("\n", $czasy), LOCK_EX);
-    return true;
+    $czasy = array_map('intval', array_filter(explode("\n", stream_get_contents($uchwyt))));
+    $czasy = array_values(array_filter($czasy, static fn(int $t): bool => $t > $teraz - 3600));
+    $dozwolone = count($czasy) < LIMIT_NA_GODZINE;
+    if ($dozwolone) {
+        $czasy[] = $teraz;
+        ftruncate($uchwyt, 0);
+        rewind($uchwyt);
+        fwrite($uchwyt, implode("\n", $czasy));
+    }
+    flock($uchwyt, LOCK_UN);
+    fclose($uchwyt);
+    return $dozwolone;
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -113,7 +126,7 @@ if (preg_match('/\n/', $imie . $telefon)) {
     odpowiedz(false, 'Nieprawidłowe dane.', 422);  // bez wstrzykiwania nagłówków
 }
 if (!wPolimicie($_SERVER['REMOTE_ADDR'] ?? 'brak-adresu')) {
-    odpowiedz(false, 'Za dużo wiadomości. Zadzwoń: 665 035 035.', 429);
+    odpowiedz(false, 'Za dużo wiadomości. Zadzwoń: ' . TELEFON . '.', 429);
 }
 
 $tresc = "Wiadomość z formularza kontaktowego spondylus.pl\n\n"
@@ -121,15 +134,16 @@ $tresc = "Wiadomość z formularza kontaktowego spondylus.pl\n\n"
     . "Placówka: $placowka\nTemat: $temat\n\n$wiadomosc\n";
 $naglowki = [
     'From: Spondylus formularz <' . NADAWCA . '>',
+    'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: 8bit',
+    'Content-Transfer-Encoding: base64',  // długie wiersze wiadomości bez łamania limitu 998 znaków (RFC 5322)
 ];
 if ($email !== '') {
     $naglowki[] = 'Reply-To: ' . $email;
 }
 $tytul = '=?UTF-8?B?' . base64_encode("Formularz: $temat ($placowka)") . '?=';
 
-if (!mail(ODBIORCA, $tytul, $tresc, implode("\r\n", $naglowki), '-f' . NADAWCA)) {
+if (!mail(ODBIORCA, $tytul, chunk_split(base64_encode($tresc)), implode("\r\n", $naglowki), '-f' . NADAWCA)) {
     error_log('kontakt.php: mail() nie wysłał wiadomości z formularza');
     odpowiedz(false, 'Serwer nie wysłał wiadomości.', 500);
 }

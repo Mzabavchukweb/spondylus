@@ -1,5 +1,6 @@
 """Ikony SVG (obrys 1.8, 24x24) wstawiane do szablonów i treści przez {{icon:nazwa}}."""
 
+
 ICONS = {
     "wozek": '<path d="M4.5 3.5h2.25l1.25 8h6.5"/><path d="M7.5 7.5h5"/><path d="M14.5 11.5l2 5h3"/><circle cx="10" cy="16.5" r="4.5"/><circle cx="10" cy="16.5" r="1"/><circle cx="18.5" cy="20" r="1.3"/>',
     "phone": '<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',

@@ -1,9 +1,10 @@
 """Wersje Markdown stron i mapa treści llms.txt dla wyszukiwarek."""
-from html.parser import HTMLParser
 import html as htmlmod
 import re
+from html.parser import HTMLParser
 
-from .konfiguracja import PLACOWKI, SITE
+from .konfiguracja import EMAIL, PLACOWKI, SITE, TELEFON
+from .tekst import pytania_faq
 
 
 class DoMarkdown(HTMLParser):
@@ -159,8 +160,9 @@ def strona_md(html, url, m):
     else:
         md = f"# {htmlmod.unescape(m.get('h1') or m['title'])}\n\n" + md
     pierwsza, _, reszta = md.partition("\n")
-    stopka = (f"\n---\nSpondylus, centrum medyczne w Szczecinie i Koszalinie. Infolinia +48 665 035 035 "
-              f"(wewnętrzny 1 Szczecin centrum, 2 Szczecin Pogodno, 4 Koszalin). Rejestracja online: {SITE}/rejestracja-online/\n")
+    wewnetrzne = ", ".join(f"{p['wew']} {p['etykieta'].replace(', ', ' ')}" for p in PLACOWKI.values())
+    stopka = (f"\n---\nSpondylus, centrum medyczne w Szczecinie i Koszalinie. Infolinia +48 {TELEFON} "
+              f"(wewnętrzny {wewnetrzne}). Rejestracja online: {SITE}/rejestracja-online/\n")
     return re.sub(r"\n{3,}", "\n\n", f"{pierwsza}\n\n{naglowek}{reszta}{stopka}")
 
 
@@ -171,9 +173,7 @@ def adres_md(url):
 
 def faq_strony_glownej(html):
     """Pytania i odpowiedzi z akordeonów strony głównej jako lista Markdown (do llms.txt)."""
-    pary = re.findall(r"<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>", html, re.S)
-    txt = lambda h: re.sub(r"\s+", " ", htmlmod.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
-    return "\n".join(f"- **{txt(q)}** {txt(a)}" for q, a in pary if txt(q).endswith("?"))
+    return "\n".join(f"- **{q}** {a}" for q, a in pytania_faq(html))
 
 
 def mapa_tresci(strony, wpisy, html_glowna):
@@ -198,7 +198,7 @@ def mapa_tresci(strony, wpisy, html_glowna):
         else:
             grupy["inne"].append(linia)
     placowki = "\n".join(f"- {p['nazwa']}: {p['ulica']}, {(p['kod'] + ' ') if p['kod'] else ''}{p['miasto']}. "
-                         f"Poniedziałek do piątku {p['od']} do {p['do']}. Infolinia 665 035 035, wewnętrzny {p['wew']}."
+                         f"Poniedziałek do piątku {p['od']} do {p['do']}. Infolinia {TELEFON}, wewnętrzny {p['wew']}."
                          for p in PLACOWKI.values())
     poradniki = "\n".join(f"- [{htmlmod.unescape(m['h1'])}]({SITE}{u}): {htmlmod.unescape(m['desc'])} Tekst: {adres_md(u)}" for u, m in wpisy)
     return f"""# Spondylus
@@ -213,13 +213,13 @@ Cała treść serwisu w jednym pliku: {SITE}/llms-full.txt
 ## Najważniejsze informacje
 
 - Firma rodzinna założona w 1989 roku przez dr. Ryszarda Wetoszkę; w 1997 roku dołączył jego syn, Wojciech Wetoszka.
-- Trzy placówki: dwie w Szczecinie (centrum i Pogodno) i jedna w Koszalinie, połączone jedną infolinią +48 665 035 035.
+- Trzy placówki: dwie w Szczecinie (centrum i Pogodno) i jedna w Koszalinie, połączone jedną infolinią +48 {TELEFON}.
 - Wizytę prywatną umawia się online w kalendarzu wybranej placówki ({SITE}/rejestracja-online/) albo telefonicznie; skierowanie zwykle nie jest potrzebne.
 - Spondylus ma umowę z NFZ na zaopatrzenie w wyroby medyczne: wózki, wkładki, obuwie i sprzęt na zlecenie. Opis krok po kroku: {SITE}/refundacja/
 - Program „Zdrowa Nóżka i Kręgosłup”: badania postawy i stóp dzieci w przedszkolach, ponad 25 000 przebadanych dzieci.
 - Program „Aktywny Senior”: bezpłatne konsultacje i badania profilaktyczne dla osób po 60. roku życia; zapisy pod numerem 609 442 071.
 - Mobilny Podolog: zabiegi podologiczne w domu pacjenta na terenie Szczecina; umawianie pod numerem 609 442 071.
-- Kontakt e-mail: doktor@spondylus.pl.
+- Kontakt e-mail: {EMAIL}.
 
 ## Placówki
 

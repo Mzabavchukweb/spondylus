@@ -2,6 +2,7 @@
 import pathlib
 import tempfile
 import unittest
+from unittest import mock
 
 from generator import seo, szablony, tresc
 from generator.budowanie import WYMAGANE_W_HTACCESS, sprawdz_znaczniki
@@ -14,12 +15,15 @@ class Adresy(unittest.TestCase):
         self.assertEqual(tresc.adres(pathlib.Path("kadra.html")), "/kadra/")
         self.assertEqual(tresc.adres(pathlib.Path("podologia__diagnostyka.html")), "/podologia/diagnostyka/")
 
-    def test_linki_prototypu_na_adresy_produkcyjne(self):
-        html = '<a href="index.html#opinie">x</a><a href="podologia__diagnostyka.html">y</a><img src="assets/img/a.webp">'
-        wynik = tresc.adresy_absolutne(html)
-        self.assertIn('href="/#opinie"', wynik)
-        self.assertIn('href="/podologia/diagnostyka/"', wynik)
-        self.assertIn('src="/assets/img/a.webp"', wynik)
+    def test_podglad_dodaje_prefiks_do_adresow_wewnetrznych(self):
+        html = ('<head><meta name="robots" content="index, follow"></head><body><a href="/#opinie">x</a>'
+                '<a href="https://spondylus-sklep.pl/">s</a><img src="/assets/img/a.webp" srcset="/assets/img/a.webp 1x, /assets/img/b.webp 2x"></body>')
+        with mock.patch.object(tresc.USTAWIENIA, "podglad", "/spondylus"):
+            wynik = tresc.na_podglad(html)
+        self.assertIn('href="/spondylus/#opinie"', wynik)
+        self.assertIn('href="https://spondylus-sklep.pl/"', wynik)
+        self.assertIn('srcset="/spondylus/assets/img/a.webp 1x, /spondylus/assets/img/b.webp 2x"', wynik)
+        self.assertIn('content="noindex, nofollow"', wynik)
 
 
 class Typografia(unittest.TestCase):

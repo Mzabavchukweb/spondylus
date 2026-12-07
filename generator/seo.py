@@ -1,23 +1,24 @@
 """Dane strukturalne (schema.org), .htaccess, mapa strony i kanał RSS."""
 import datetime
 import email.utils
-import html as htmlmod
 import re
 from zoneinfo import ZoneInfo
 
-from .konfiguracja import EMAIL, PLACOWKI, PRZEKIEROWANIA, SITE, USUNIETE
-from .tresc import adres, esc
+from .konfiguracja import (EMAIL, PLACOWKI, PRZEKIEROWANIA, SITE, TELEFON, TELEFON_MIEDZYNARODOWY, TEMATY_FORMULARZA,
+                           USUNIETE)
+from .tekst import esc, pytania_faq
+from .tresc import adres_formularza
 
 
 def placowka_ld(k):
     """Placówka jako MedicalClinic (schema.org): adres, godziny, współrzędne, strona placówki."""
     p = PLACOWKI[k]
-    adres = {"@type": "PostalAddress", "streetAddress": p["ulica"], "addressLocality": p["miasto"],
+    adres_pocztowy = {"@type": "PostalAddress", "streetAddress": p["ulica"], "addressLocality": p["miasto"],
              "addressRegion": "zachodniopomorskie", "addressCountry": "PL"}
     if p["kod"]:
-        adres["postalCode"] = p["kod"]
-    return {"@type": "MedicalClinic", "@id": f"{SITE}/#{k}", "name": p["nazwa"], "alternateName": p["wizytowka"], "address": adres,
-            "telephone": "+48665035035", "email": EMAIL, "url": f"{SITE}{p['strona']}",
+        adres_pocztowy["postalCode"] = p["kod"]
+    return {"@type": "MedicalClinic", "@id": f"{SITE}/#{k}", "name": p["nazwa"], "alternateName": p["wizytowka"], "address": adres_pocztowy,
+            "telephone": TELEFON_MIEDZYNARODOWY, "email": EMAIL, "url": f"{SITE}{p['strona']}",
             "parentOrganization": {"@id": f"{SITE}/#organizacja"},
             # współrzędne budynków z OpenStreetMap (Nominatim, 4.11.2026)
             "geo": {"@type": "GeoCoordinates", "latitude": p["geo"][0], "longitude": p["geo"][1]}, "hasMap": p["mapa"],
@@ -28,7 +29,7 @@ def placowka_ld(k):
 
 ORGANIZACJA = {"@type": "MedicalOrganization", "@id": f"{SITE}/#organizacja", "name": "Spondylus",
                "legalName": "Spondylus Wojciech Wetoszka sp.k.", "url": SITE + "/", "logo": f"{SITE}/assets/img/logo.png",
-               "foundingDate": "1989", "telephone": "+48665035035", "email": "doktor@spondylus.pl",
+               "foundingDate": "1989", "telephone": TELEFON_MIEDZYNARODOWY, "email": EMAIL,
                "sameAs": ["https://www.facebook.com/doktor.spondylus/"],
                "founder": {"@type": "Person", "name": "Ryszard Wetoszka", "honorificPrefix": "dr"},
                "areaServed": [{"@type": "City", "name": "Szczecin"}, {"@type": "City", "name": "Koszalin"}],
@@ -42,15 +43,12 @@ def okruszki_ld(okruszki, url):
 
 
 def faq_ld(body):
-    """Pytania i odpowiedzi z <details><summary> na stronie (to samo, co widzi pacjent)."""
-    pary = re.findall(r"<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>", body, re.S)
-    # tylko prawdziwe pytania (np. paragrafy regulaminu w akordeonie to nie FAQ)
-    pary = [(q, a) for q, a in pary if re.sub(r"<[^>]+>", "", q).strip().endswith("?")]
+    """Pytania i odpowiedzi z <details><summary> na stronie (to samo, co widzi pacjent); paragrafy regulaminu to nie FAQ."""
+    pary = pytania_faq(body)
     if len(pary) < 2:
         return None
-    txt = lambda h: re.sub(r"\s+", " ", htmlmod.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": txt(q), "acceptedAnswer": {"@type": "Answer", "text": txt(a)}} for q, a in pary]}
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pary]}
 
 
 def dane_strukturalne(m, url, body):
@@ -153,3 +151,17 @@ def robots():
             + "".join(f"User-agent: {b}\nAllow: /\nDisallow: /api/\n\n" for b in BOTY)
             + f"# Mapa treści: {SITE}/llms.txt (pełna treść: {SITE}/llms-full.txt)\n"
             + f"Sitemap: {SITE}/sitemap.xml\n")
+
+
+def konfiguracja_formularza():
+    """api/konfiguracja.php dla formularza kontaktowego: odbiorca, telefon, dozwolone placówki i tematy."""
+    def napis(tekst):  # literał PHP w apostrofach: bez interpolacji zmiennych
+        return "'" + tekst.replace("\\", "\\\\").replace("'", "\\'") + "'"
+
+    def lista(wartosci):
+        return "[" + ", ".join(napis(x) for x in wartosci) + "]"
+    return ("<?php\n// Wygenerowane przez build.py z generator/konfiguracja.py. Nie edytować ręcznie.\n"
+            f"const ODBIORCA = {napis(EMAIL)};\n"
+            f"const TELEFON = {napis(TELEFON)};\n"
+            f"const PLACOWKI = {lista(adres_formularza(p) for p in PLACOWKI.values())};\n"
+            f"const TEMATY = {lista(TEMATY_FORMULARZA)};\n")

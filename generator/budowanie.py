@@ -6,11 +6,12 @@ import shutil
 import subprocess
 import sys
 
-from .konfiguracja import BLOG, DIST, ROOT, SITE, SRC, USTAWIENIA
+from .konfiguracja import BLOG, DIST, PRZEKIEROWANIA, ROOT, SITE, SRC, USTAWIENIA, USUNIETE
 from .markdown import adres_md, mapa_tresci, strona_md
-from .seo import htaccess, robots, rss, sitemap
+from .seo import htaccess, konfiguracja_formularza, robots, rss, sitemap
 from .szablony import lista_wpisow, okruszki_html, strona, szablon_artykulu
 from .tresc import adres, bez_lamania, na_podglad, przetworz, wczytaj
+
 
 # Reguła klienta w .htaccess, która musi zostać dosłownie (Booksy podologa w Koszalinie).
 WYMAGANE_W_HTACCESS = (
@@ -131,6 +132,7 @@ def zapisz_pliki_serwisu(mapa, wpisy, opisy, wyniki, pelny):
             raise BladBudowania("w .htaccess brakuje wymaganej reguły klienta: " + brak[0].splitlines()[0])
         (DIST / ".htaccess").write_text(ht, encoding="utf-8")
         (DIST / "robots.txt").write_text(robots(), encoding="utf-8")
+        (DIST / "api/konfiguracja.php").write_text(konfiguracja_formularza(), encoding="utf-8")
     (DIST / "sitemap.xml").write_text(sitemap(mapa), encoding="utf-8")
     (DIST / "feed.xml").write_text(rss(wpisy), encoding="utf-8")
     (DIST / "llms.txt").write_text(mapa_tresci(sorted(opisy), wpisy, wyniki.get("/", "")), encoding="utf-8")
@@ -151,6 +153,19 @@ def sprawdz_linki(wyniki, znane):
     return sorted(bledy)
 
 
+def sprawdz_przekierowania(adresy):
+    """Reguły 301/410 nie mogą zasłaniać stron z tej budowy, a cel 301 musi być stroną (bez łańcuchów przekierowań)."""
+    bledy = []
+    for wzor in [stary for stary, _ in PRZEKIEROWANIA] + USUNIETE:
+        for url in adresy:
+            if url != "/" and re.fullmatch(wzor, url.strip("/")):
+                bledy.append(f"reguła ^{wzor}/?$ zasłania stronę {url}")
+    for stary, cel in PRZEKIEROWANIA:
+        if cel.split("#")[0] not in adresy and not cel.startswith("/sitemap.xml"):
+            bledy.append(f"przekierowanie {stary} → {cel}: cel nie jest stroną z tej budowy")
+    return bledy
+
+
 def sprawdz_znaczniki(wyniki):
     """Znaczniki szablonu ({{…}}), których żaden etap nie przetworzył."""
     return sorted(f"{url}: {z}" for url, html in wyniki.items() for z in set(re.findall(r"\{\{[^}]{0,60}\}\}", html)))
@@ -169,6 +184,7 @@ def build():
 
     bledy = [f"link do nieistniejącej strony: {b}" for b in sprawdz_linki(wyniki, znane)]
     bledy += [f"nieprzetworzony znacznik: {b}" for b in sprawdz_znaczniki(wyniki)]
+    bledy += sprawdz_przekierowania(set(wyniki))
     if bledy:
         raise BladBudowania("\n  " + "\n  ".join(bledy))
 

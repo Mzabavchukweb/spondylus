@@ -42,8 +42,10 @@ WERYFIKACJA = "lbUk6mZ_tkEB4CB4ezk1PtR3wNAIBQ8iYaYgEqLZlIA"   # Google Search Co
 
 
 TELEFON = "665 035 035"
-TELEFON_LINK = "tel:+48665035035"
+TELEFON_MIEDZYNARODOWY = "+48665035035"
+TELEFON_LINK = f"tel:{TELEFON_MIEDZYNARODOWY}"
 EMAIL = "doktor@spondylus.pl"
+TEMATY_FORMULARZA = ["Wizyta i rejestracja", "Zaopatrzenie medyczne i refundacja NFZ", "Inne"]
 PROASSIST_FIRMA = "ps-c618-rtj24"  # konto rejestracji online ProAssist
 
 # Jedno źródło danych placówek: nagłówek, stopka, okno rejestracji, dane strukturalne, llms.txt i main.js (JSON w stopce).
@@ -96,7 +98,7 @@ PACJENT_MENU = [
     ("/#programy", "program-dzieci", "Programy i wsparcie", "Zdrowa Nóżka, Aktywny Senior, Mobilny Podolog"),
     ("/blog/", "ikona-ksiazeczka", "Poradniki", "Porady specjalistów"),
     ("/#pytania", "ikona-notatnik", "Najczęstsze pytania", "Odpowiedzi rejestracji"),
-    ("/kontakt/", "telefon", "Kontakt z rejestracją", "Infolinia 665 035 035"),
+    ("/kontakt/", "telefon", "Kontakt z rejestracją", f"Infolinia {TELEFON}"),
 ]
 
 
@@ -108,16 +110,12 @@ PROGRAMY = [
 ]
 
 
-
-
-
 PRZEKIEROWANIA = [
     # puste podstrony z noindex i martwe linki starej strony (7.12.2026)
     ("podologia/diagnostyka/badanie-abi", "/podologia/diagnostyka/"),
     ("podologia/leczenie-zmian-skornych", "/podologia/pielegnacja-i-leczenie/"),
     ("dofinansowanie-do-wozka-elektrycznego", "/refundacja/"),
-    # stare podstrony podologii z WordPressa (sitemap 6.12.2026) → strona Podologia
-    # profile usunięte przez klienta (4.12.2026), źródła w src/wycofane
+    # profile usunięte przez klienta (4.12.2026)
     ("agnieszka-popkowska-dietetyk", "/kadra/"),
     ("kinga-mackowiak", "/kadra/"),
     ("marta-rojewska-podolog", "/kadra/"),
@@ -139,10 +137,9 @@ PRZEKIEROWANIA = [
     ("diagnostyka-komputerowa-stop", "/zakres-uslug-diagnostycznych/"),
     ("analiza-skladu-ciala", "/dietetyka/"),
     ("centrum-medyczne-koszalin", "/placowka-koszalin/"),
-    ("podologia/.+", "/podologia/"),
-    ("korekta-wrastajacych-paznokci", "/podologia/"),
-    ("pedicure-medyczny", "/podologia/"),
-    ("usuwanie-odciskow", "/podologia/"),
+    ("korekta-wrastajacych-paznokci", "/podologia/korekta-wrastajacych-paznokci/"),
+    ("pedicure-medyczny", "/podologia/pielegnacja-i-leczenie/pedicure-medyczny/"),
+    ("usuwanie-odciskow", "/podologia/pielegnacja-i-leczenie/usuwanie-odciskow/"),
     ("category/blog", "/blog/"),
     # mapy strony Yoast zgłoszone w Search Console → jedna mapa
     ("sitemap_index\\.xml", "/sitemap.xml"),
@@ -155,4 +152,3 @@ USUNIETE = ["koszyk", "produkty", "zamowienie", "login", "kion", "membership-acc
             "wp-login\\.php", "xmlrpc\\.php", "wp-json(/.*)?", "author/.*", "tag/.*"]
 
 
-MIESIACE = "stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia".split()
