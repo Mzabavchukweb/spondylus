@@ -153,6 +153,18 @@ def sprawdz_linki(wyniki, znane):
     return sorted(bledy)
 
 
+def sprawdz_kotwice(wyniki):
+    """Kotwice (#id) bez celu: na tej samej stronie albo na innej stronie z tej budowy (np. spis treści wpisu, /#programy)."""
+    identyfikatory = {url: set(re.findall(r'\sid="([^"]+)"', html)) for url, html in wyniki.items()}
+    bledy = set()
+    for url, html in wyniki.items():
+        for sciezka, kotwica in re.findall(r'href="(/[^"#?]*)?#([^"]+)"', html):
+            cel = sciezka or url
+            if cel in identyfikatory and kotwica not in identyfikatory[cel]:
+                bledy.add(f"{url} -> {sciezka}#{kotwica}")
+    return sorted(bledy)
+
+
 def sprawdz_przekierowania(adresy):
     """Reguły 301/410 nie mogą zasłaniać stron z tej budowy, a cel 301 musi być stroną (bez łańcuchów przekierowań)."""
     bledy = []
@@ -183,6 +195,7 @@ def build():
     pelny = dodaj_markdown(wyniki, {**dict(opisy), **dict(wpisy)})
 
     bledy = [f"link do nieistniejącej strony: {b}" for b in sprawdz_linki(wyniki, znane)]
+    bledy += [f"kotwica bez celu: {b}" for b in sprawdz_kotwice(wyniki)]
     bledy += [f"nieprzetworzony znacznik: {b}" for b in sprawdz_znaczniki(wyniki)]
     bledy += sprawdz_przekierowania(set(wyniki))
     if bledy:

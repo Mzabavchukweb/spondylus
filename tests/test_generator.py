@@ -5,7 +5,7 @@ import unittest
 from unittest import mock
 
 from generator import seo, szablony, tresc
-from generator.budowanie import WYMAGANE_W_HTACCESS, sprawdz_znaczniki
+from generator.budowanie import WYMAGANE_W_HTACCESS, sprawdz_kotwice, sprawdz_znaczniki
 from generator.konfiguracja import PLACOWKI
 
 
@@ -100,6 +100,11 @@ class Szablony(unittest.TestCase):
 class Kontrole(unittest.TestCase):
     def test_wykrywa_nieprzetworzone_znaczniki(self):
         self.assertEqual(sprawdz_znaczniki({"/a/": "<p>{{icon:x}}</p>", "/b/": "<p>ok</p>"}), ["/a/: {{icon:x}}"])
+
+    def test_wykrywa_kotwice_bez_celu(self):
+        wyniki = {"/": '<section id="programy"></section><a href="#programy">ok</a><a href="#brak">zła</a>',
+                  "/a/": '<h2 id="podsumowanie">P</h2><a href="/#programy">ok</a><a href="/#opinie">zła</a><a href="/x/#y">inna budowa</a>'}
+        self.assertEqual(sprawdz_kotwice(wyniki), ["/ -> #brak", "/a/ -> /#opinie"])
 
 
 if __name__ == "__main__":
