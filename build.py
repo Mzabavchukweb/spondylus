@@ -548,8 +548,9 @@ def etykiety_placowek(html):
         nazwa = re.sub(r"<[^>]+>", "", n.group(1))
         c = re.sub(r'(<a class="btn btn--ghost btn--sm" href="https://www\.google\.com/maps/dir/[^"]*" target="_blank" rel="noopener")>',
                    lambda x: x.group(1) + f' aria-label="Nawiguj do placówki {nazwa}">', c, count=1)
-        if '<a class="place__wiecej" aria-label=' not in c:
-            c = c.replace('<a class="place__wiecej" ', f'<a class="place__wiecej" aria-label="Szczegóły placówki {nazwa}" ', 1)
+        w = re.search(r'<a class="place__wiecej" [^>]*>([^<]+)</a>', c)
+        if w and '<a class="place__wiecej" aria-label=' not in c:
+            c = c.replace('<a class="place__wiecej" ', f'<a class="place__wiecej" aria-label="{w.group(1).strip()} {nazwa}" ', 1)
         czesci[i] = c
     return "".join(czesci)
 

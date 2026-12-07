@@ -3004,3 +3004,47 @@ a.dzis__nazwa { color: var(--brand-600); text-decoration: none; }
 .os__wyroznik > svg { width: 20px; height: 20px; flex: none; color: var(--brand-600); }
 .opinie__wiecej { margin: 22px 0 0; text-align: center; font-size: 15px; color: var(--muted); }
 .opinie__wiecej a { font-weight: 600; }
+
+/* Strona główna: teksty z wersji klienta (7.12.2026) */
+.os .kicker { margin-bottom: 14px; }
+.os__pomoc { margin: 16px 0 0; font-size: 16px; color: var(--muted); }
+.os__pomoc a { color: var(--brand-700, #1E7D37); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.os__skroty { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; max-width: 520px; }
+.os__skroty a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; }
+.os__skroty a svg { width: 16px; height: 16px; color: var(--brand-600); }
+.os__podpis { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.oferta2__t { display: flex; align-items: baseline; gap: 10px; font-size: 22px; margin: 0 0 4px; scroll-margin-top: 120px; }
+.oferta2__t span { font-size: 14px; font-weight: 600; color: var(--muted); }
+.oferta2__t ~ .oferta2__t { margin-top: 48px; }
+#oferta .nfz2__cta { margin-top: 20px; }
+#oferta .nfz2__uwaga a { color: var(--brand-700, #1E7D37); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.place__miasto { margin: 14px 0 2px; font-size: 14px; font-weight: 600; color: var(--brand-600); }
+.place__miasto + h3 { margin-top: 0; }
+.osoby--8 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.osoby--8 .osoby__wszyscy { aspect-ratio: auto; }
+.osoba__foto--brak { display: grid; place-items: center; }
+.osoba__foto--brak .ilu, .osoba__foto--brak img { width: 55%; height: auto; transform: none; object-fit: contain; }
+#opinie .head2 { margin-bottom: 28px; }
+@media (max-width: 1100px) { .osoby--8 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .osoby--8 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Podstrony: elementy z wersji klienta (7.12.2026) */
+.cennik-placowki__etykieta { margin: 0 0 8px; }
+.cennik-uwaga { margin-top: 16px; padding: 14px 16px; background: var(--bg-soft, #f3f8f4); border-radius: 10px; }
+.page-hero__podpis { margin: 8px 0 0; font-size: 14px; color: var(--muted); text-align: center; }
+.zao-rodzaje { margin: 12px 0; }
+.zao-rodzaje summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font-weight: 600; color: var(--brand-700, #1E7D37); list-style: none; }
+.zao-rodzaje summary::-webkit-details-marker { display: none; }
+.zao-rodzaje summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
+.zao-rodzaje[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.zao-rodzaje__zwin, .zao-rodzaje[open] .zao-rodzaje__pokaz { display: none; }
+.zao-rodzaje[open] .zao-rodzaje__zwin { display: inline; }
+.linki-prog a.wyrob-foto img { width: 56px; height: 56px; grid-row: 1 / span 3; object-fit: contain; background: #fff; border-radius: 8px; }
+.linki-prog a.wyrob-foto small { grid-column: 2; font-size: 13px; color: var(--muted); margin-top: 4px; }
+.osoba__link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 15px; font-weight: 600; color: var(--brand-700, #1E7D37); }
+.osoba__link svg { width: 16px; height: 16px; }
+.cta-band .kicker { color: #fff; }
+.cta-band .kicker::before { background: #fff; }
+.os__podpis { color: var(--ink); }
+#oferta .linki-prog a > span { font-weight: 400; }
+@media (max-width: 960px) { .os__podpis { padding: 0 20px; } }
+@media (min-width: 961px) { .os__podpis { position: absolute; left: 24px; bottom: 36px; z-index: 2; margin: 0; padding: 8px 14px; background: #fff; border-radius: 10px; box-shadow: 0 2px 6px rgba(12, 36, 20, .08); } }
