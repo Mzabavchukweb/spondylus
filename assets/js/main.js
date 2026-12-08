@@ -20,6 +20,13 @@
     naPrzewiniecie();
   }
 
+  /* Wygląd paneli menu do porównania z klientem (etap 2): ?menu=lista albo ?menu=kafle, wybór zapamiętany w przeglądarce. */
+  try {
+    const wybor = new URLSearchParams(location.search).get('menu');
+    if (wybor === 'lista' || wybor === 'kafle') localStorage.setItem('menu', wybor);
+    html.dataset.menu = localStorage.getItem('menu') === 'lista' ? 'lista' : 'kafle';
+  } catch { html.dataset.menu = 'kafle'; }
+
   /* Menu: rozwijane panele (Oferta medyczna, Wyroby medyczne, Dla pacjenta) */
   const megaPrzyciski = $$('[data-mega]');
   const zamknijMega = (oprocz) => megaPrzyciski.forEach((przycisk) => {

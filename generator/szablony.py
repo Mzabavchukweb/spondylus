@@ -2,8 +2,8 @@
 import json
 
 from .ikony import icon
-from .konfiguracja import (EMAIL, GA4, GTM, IKONA_OBSZARU, OBSZARY, OG_DOMYSLNY, PLACOWKI, PROASSIST_FIRMA,
-                           PROGRAMY, ROOT, SITE, TELEFON, TELEFON_LINK, WERSJA, WERYFIKACJA)
+from .konfiguracja import (EMAIL, GA4, GTM, MENU_OFERTA, MENU_PACJENT, MENU_WYROBY, OBSZARY, OG_DOMYSLNY, PLACOWKI,
+                           PROASSIST_FIRMA, PROGRAMY, ROOT, SITE, TELEFON, TELEFON_LINK, WERSJA, WERYFIKACJA)
 from .obrazy import IKONA_DOSTEPNOSCI, IKONA_TELEFONU
 from .seo import dane_strukturalne
 from .tekst import data_pl, esc
@@ -11,13 +11,44 @@ from .tresc import nowa_karta, odciski_zasobow, twarde_spacje
 
 
 def header(nav):
-    """Pasek górny, nagłówek z menu i panelem oferty oraz szuflada menu na telefonie; nav = klucz bieżącej sekcji."""
+    """Pasek górny, nagłówek z menu (dwa rzędy na komputerze) i szuflada menu na telefonie; nav = klucz bieżącej sekcji.
+
+    Etap 2 (mail klienta 8.12.2026): „Oferta medyczna” i „Wyroby medyczne” wyróżnione (jasnozielone tło, piktogram),
+    każda z rozwijaną listą kategorii. Panel ma dwa wyglądy do porównania, wybierany w main.js parametrem ?menu=:
+    „kafle” (domyślnie, wielokolumnowo z piktogramami i zdjęciami) albo „lista” (jedna kolumna z ikonami, jak zrzut klienta).
+    """
     def cur(key):
         return ' aria-current="page"' if nav == key else ""
 
-    mega_items = "".join(
-        f'<a class="mega__item" href="{h}"><img class="mega__ilu" src="/assets/img/ilu/kolo-{IKONA_OBSZARU[i]}.webp" alt="" width="256" height="256" loading="lazy"><div><b>{t}</b><span>{d}</span></div></a>'
-        for h, i, t, d in OBSZARY)
+    def obraz(sciezka, rozmiar):
+        if not sciezka:
+            return ""
+        if sciezka.startswith("produkty/"):
+            return (f'<img src="/assets/img/{sciezka}-240.webp" srcset="/assets/img/{sciezka}-240.webp 240w, '
+                    f'/assets/img/{sciezka}-480.webp 480w" sizes="{rozmiar}px" alt="" width="240" height="240" loading="lazy">')
+        return f'<img src="/assets/img/{sciezka}.webp" alt="" width="256" height="256" loading="lazy">'
+
+    def pozycje(lista, klasa):
+        return "".join(
+            f'<a class="{klasa}" href="{h}"><span class="{klasa}-obraz" aria-hidden="true">{obraz(o, 64) or icon(i)}</span>'
+            f'<span class="{klasa}-ikona" aria-hidden="true">{icon(i)}</span>'
+            f'<span class="{klasa}-tekst"><b>{t}</b><span>{d}</span></span></a>'
+            for h, i, t, d, o in lista)
+
+    def panel(id_, lista, aside):
+        return f'<div class="mega" id="{id_}"><div class="mega__wnetrze"><div class="mega__siatka">{pozycje(lista, "mega__poz")}</div>{aside}</div></div>'
+
+    aside_oferta = f'''<div class="mega__aside">
+        <b>Nie wiesz, do kogo się zapisać?</b>
+        <p>Rejestracja dobierze specjalistę i najbliższy termin.</p>
+        <a class="btn btn--primary btn--sm" href="{TELEFON_LINK}">{icon("phone")}{TELEFON}</a>
+      </div>'''
+    aside_wyroby = f'''<div class="mega__aside">
+        <b>Wyrób z refundacją NFZ?</b>
+        <p>Pomożemy ze zleceniem, dokumentami i dofinansowaniem.</p>
+        <a class="btn btn--primary btn--sm" href="/refundacja/">{icon("file-check")}Refundacja NFZ</a>
+      </div>'''
+    pacjent = "".join(f'<a href="{h}">{t}</a>' for h, t in MENU_PACJENT)
     return f'''
 <a class="sr-only" href="#tresc">Przejdź do treści</a>
 <div class="topbar">
@@ -38,16 +69,17 @@ def header(nav):
   </div>
 </div>
 <header class="header" id="header">
-  <div class="wrap">
+  <div class="wrap header__rzad">
     <a class="header__logo" href="/" aria-label="Spondylus, strona główna"><img src="/assets/img/logo.webp" alt="Spondylus" width="312" height="97"></a>
-    <nav class="nav" aria-label="Menu główne">
-      <button type="button" aria-expanded="false" aria-controls="mega" data-mega="mega"{' class="is-current"' if nav == "oferta" else ""}>Oferta {icon("chev")}</button>
-      <a href="/zaopatrzenie-medyczne/"{cur("wyroby")}>Wyroby medyczne</a>
-      <a href="/kadra/"{cur("kadra")}>Nasza kadra</a>
-      <a href="/placowki/"{cur("placowki")}>Placówki</a>
-      <a href="/blog/"{cur("blog")}>Poradniki</a>
-      <a href="/o-nas/"{cur("onas")}>O nas</a>
-      <a href="/kontakt/"{cur("kontakt")}>Kontakt</a>
+    <nav class="nav nav--glowne" aria-label="Menu główne">
+      <div class="nav__grupa">
+        <button class="nav__wyroznione{' is-current' if nav == 'oferta' else ''}" type="button" aria-expanded="false" aria-controls="menu-oferta" data-mega="menu-oferta">{icon("stethoscope", "nav__piktogram")}Oferta medyczna {icon("chev")}</button>
+        {panel("menu-oferta", MENU_OFERTA, aside_oferta)}
+      </div>
+      <div class="nav__grupa">
+        <button class="nav__wyroznione{' is-current' if nav == 'wyroby' else ''}" type="button" aria-expanded="false" aria-controls="menu-wyroby" data-mega="menu-wyroby">{icon("crutch", "nav__piktogram")}Wyroby medyczne {icon("chev")}</button>
+        {panel("menu-wyroby", MENU_WYROBY, aside_wyroby)}
+      </div>
     </nav>
     <div class="header__actions">
       <a class="header__phone" href="{TELEFON_LINK}"><small>Infolinia</small>{TELEFON}</a>
@@ -56,15 +88,19 @@ def header(nav):
       <button class="burger" type="button" aria-label="Otwórz menu" data-drawer-open>{icon("menu")}</button>
     </div>
   </div>
-  <div class="mega" id="mega">
-    <div class="wrap">
-      {mega_items}
-      <div class="mega__aside">
-        <b>Nie wiesz, do kogo się zapisać?</b>
-        <p>Rejestracja dobierze specjalistę i najbliższy termin.</p>
-        <a class="btn btn--primary btn--sm" href="{TELEFON_LINK}">{icon("phone")}{TELEFON}</a>
+  <div class="header__drugi">
+    <nav class="wrap nav nav--drugie" aria-label="Menu dodatkowe">
+      <a class="nav__refundacja" href="/refundacja/"{cur("refundacja")}>{icon("file-check")}Refundacja NFZ i dofinansowania</a>
+      <a href="/kadra/"{cur("kadra")}>Nasza kadra</a>
+      <a href="/placowki/"{cur("placowki")}>Placówki i kontakt</a>
+      <a href="/cennik/"{cur("cennik")}>Cennik</a>
+      <a href="/o-nas/"{cur("onas")}>O nas</a>
+      <div class="nav__grupa nav__grupa--mala">
+        <button type="button" aria-expanded="false" aria-controls="menu-pacjent" data-mega="menu-pacjent"{' class="is-current"' if nav == "blog" else ""}>Dla pacjenta {icon("chev")}</button>
+        <div class="mega mega--mala" id="menu-pacjent"><div class="mega__lista">{pacjent}</div></div>
       </div>
-    </div>
+      <a href="/#opinie">Opinie pacjentów</a>
+    </nav>
   </div>
 </header>
 <div class="drawer" id="drawer" aria-hidden="true">
@@ -72,18 +108,16 @@ def header(nav):
   <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="drawer__top"><a class="drawer__logo" href="/"><img src="/assets/img/logo.webp" alt="Spondylus, strona główna" width="312" height="97"></a><button class="burger burger--zamknij" type="button" aria-label="Zamknij menu" data-drawer-close>{icon("close")}</button></div>
     <div class="drawer__tresc">
-      <div class="drawer__group">W czym pomagamy</div>
-      <div class="drawer__areas">{"".join(f'<a href="{h}"><img src="/assets/img/ilu/kolo-{IKONA_OBSZARU[i]}.webp" alt="" width="256" height="256" loading="lazy"><span>{t}</span></a>' for h, i, t, d in OBSZARY)}</div>
+      <details class="drawer__grupa" open><summary>{icon("stethoscope", "drawer__piktogram")}Oferta medyczna {icon("chev")}</summary><div class="drawer__pozycje">{pozycje(MENU_OFERTA, "drawer__poz")}</div></details>
+      <details class="drawer__grupa"><summary>{icon("crutch", "drawer__piktogram")}Wyroby medyczne {icon("chev")}</summary><div class="drawer__pozycje">{pozycje(MENU_WYROBY, "drawer__poz")}</div></details>
       <nav class="drawer__nav" aria-label="Menu na telefonie">
-        <a class="d-link" href="/pierwsza-wizyta/">Pierwsza wizyta {icon("chev-right")}</a>
-        <a class="d-link" href="/zaopatrzenie-medyczne/">Wyroby medyczne {icon("chev-right")}</a>
-        <a class="d-link" href="/refundacja/">Refundacja NFZ {icon("chev-right")}</a>
+        <a class="d-link d-link--refundacja" href="/refundacja/">Refundacja NFZ i dofinansowania {icon("chev-right")}</a>
         <a class="d-link" href="/kadra/">Nasza kadra {icon("chev-right")}</a>
-        <a class="d-link" href="/placowki/">Placówki {icon("chev-right")}</a>
-        <a class="d-link" href="/#opinie">Opinie pacjentów {icon("chev-right")}</a>
-        <a class="d-link" href="/blog/">Poradniki {icon("chev-right")}</a>
+        <a class="d-link" href="/placowki/">Placówki i kontakt {icon("chev-right")}</a>
+        <a class="d-link" href="/cennik/">Cennik {icon("chev-right")}</a>
         <a class="d-link" href="/o-nas/">O nas {icon("chev-right")}</a>
-        <a class="d-link" href="/kontakt/">Kontakt {icon("chev-right")}</a>
+        <details class="drawer__pacjent"><summary class="d-link">Dla pacjenta {icon("chev")}</summary><div>{pacjent}</div></details>
+        <a class="d-link" href="/#opinie">Opinie pacjentów {icon("chev-right")}</a>
         <a class="d-link" href="https://spondylus-sklep.pl/" target="_blank" rel="noopener">Sklep internetowy<span class="sr-only"> (otwiera się w nowej karcie)</span> {icon("chev-right")}</a>
       </nav>
       <p class="drawer__info">{godziny_infolinii()}</p>

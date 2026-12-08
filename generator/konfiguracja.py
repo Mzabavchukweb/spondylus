@@ -65,8 +65,6 @@ PLACOWKI = {
 }
 
 
-IKONA_OBSZARU = {"foot": "podologia", "spine": "rehabilitacja", "scan": "diagnostyka", "run": "sport", "stethoscope": "lekarze", "leaf": "dietetyka", "sparkle": "estetyka", "crutch": "zaopatrzenie"}
-
 
 OBSZARY = [
     ("/rehabilitacja-2/", "spine", "Rehabilitacja i fizjoterapia", "Ortopedyczna, pooperacyjna i neurologiczna"),
@@ -77,6 +75,37 @@ OBSZARY = [
     ("/medycyna-estetyczna/", "sparkle", "Medycyna estetyczna", "Zabiegi pod opieką zespołu medycznego"),
     ("/podologia/", "foot", "Podologia", "Pielęgnacja stóp, odciski, wrastające paznokcie"),
     ("/zaopatrzenie-medyczne/", "crutch", "Zaopatrzenie medyczne", "Wkładki, obuwie i sprzęt, także z NFZ"),
+]
+
+
+
+# Menu (etap 2, mail klienta 8.12.2026): dwie wyróżnione zakładki z listą kategorii. Pozycja: adres, ikona (ikony.py),
+# nazwa, opis (teksty z /new/ klienta), obraz (piktogram z assets/img/ilu albo zdjęcie produktu z assets/img/produkty).
+MENU_OFERTA = [
+    ("/rehabilitacja-2/", "spine", "Rehabilitacja i fizjoterapia", "Terapia bólu, rehabilitacja po urazach i operacjach", "ilu/kolo-rehabilitacja"),
+    ("/konsultacje-lekarskie/", "stethoscope", "Konsultacje lekarskie", "Ortopeda, neurolog i neurochirurg", "ilu/kolo-lekarze"),
+    ("/zakres-uslug-diagnostycznych/", "scan", "Diagnostyka postawy i stóp", "Badanie postawy, stóp i chodu", "ilu/kolo-diagnostyka"),
+    ("/medycyna-sportowa/", "run", "Medycyna sportowa", "Badania i powrót do treningu", "ilu/kolo-sport"),
+    ("/dietetyka/", "leaf", "Dietetyka", "Żywienie dopasowane do zdrowia i aktywności", "ilu/kolo-dietetyka"),
+    ("/medycyna-estetyczna/", "sparkle", "Medycyna estetyczna", "Zabiegi pod opieką zespołu medycznego", "ilu/kolo-estetyka"),
+    ("/podologia/", "foot", "Podologia", "Pielęgnacja stóp, odciski, wrastające paznokcie", "ilu/kolo-podologia"),
+    ("/oferta/", "grid", "Wszystkie usługi", "Pełna oferta i programy", None),
+]
+MENU_WYROBY = [
+    ("/wkladki-i-obuwie/", "foot", "Wkładki i obuwie", "Wkładki indywidualne i seryjne, obuwie zdrowotne", "produkty/wkladki"),
+    ("/ortezy-i-stabilizatory/", "shield", "Ortezy i stabilizatory", "Dobór do wskazań i codziennej aktywności", "produkty/ortezy"),
+    ("/wyroby-uciskowe/", "layers", "Wyroby uciskowe", "Podkolanówki, pończochy i kompresja", "produkty/uciskowe"),
+    ("/wozki-inwalidzkie/", "wozek", "Wózki, balkoniki i kule", "Sprzęt do poruszania się w domu i poza nim", "produkty/wozki"),
+    ("/lozka-rehabilitacyjne/", "bed", "Łóżka i sprzęt do domu", "Łóżka, poduszki, sprzęt do codziennej opieki", "produkty/lozka"),
+    ("/produkty-chlonne/", "drop", "Produkty chłonne i stomijne", "Zaopatrzenie stomijne, higiena i pielęgnacja", "produkty/chlonne"),
+    ("/dobierz-sprzet/", "search", "Dobierz sprzęt do problemu", "Zacznij od potrzeby, pomożemy wybrać", "ilu/diagnoza"),
+    ("/zaopatrzenie-medyczne/", "grid", "Wszystkie wyroby", "Pełna lista wyrobów medycznych", None),
+]
+MENU_PACJENT = [
+    ("/pierwsza-wizyta/", "Pierwsza wizyta"),
+    ("/#programy", "Programy i wsparcie"),
+    ("/blog/", "Poradniki"),
+    ("/pierwsza-wizyta/#pytania", "Najczęstsze pytania"),
 ]
 
 

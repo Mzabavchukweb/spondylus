@@ -96,13 +96,6 @@ p { margin: 0; }
 /* Mega menu oferty */
 .mega { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 30px 60px -40px rgba(17, 26, 20, .4); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .25s var(--ease), transform .25s var(--ease), visibility .25s; }
 .mega.is-open { opacity: 1; visibility: visible; transform: none; }
-.mega .wrap { display: grid; grid-template-columns: repeat(4, 1fr) 1.15fr; gap: 12px; padding-block: 28px 32px; }
-.mega__item { display: flex; gap: 14px; padding: 14px; border-radius: var(--r-md); text-decoration: none; color: var(--ink); }
-.mega__item svg { width: 28px; height: 28px; flex: none; color: var(--brand-500); }
-.mega__item b { display: block; font-weight: 600; }
-.mega__item span { display: block; font-size: 14px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
-.mega__aside { grid-column: 5; grid-row: 1 / span 2; background: var(--brand-50); border-radius: var(--r-lg); padding: 22px; display: flex; flex-direction: column; gap: 12px; }
-.mega__aside p { font-size: 15px; }
 
 /* Wyszukiwarka "Z czym przychodzisz?" */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -307,18 +300,15 @@ p { margin: 0; }
 .drawer__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 .drawer__top img { width: 140px; }
 .drawer a.d-link { display: flex; justify-content: space-between; align-items: center; padding: 15px 4px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 600; font-size: 18px; }
-.drawer__group { padding: 10px 4px 4px; font-size: 13px; color: var(--muted); font-weight: 600; }
-.drawer__areas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-bottom: 8px; }
-.drawer__areas a { padding: 12px; border-radius: var(--r-sm); background: var(--bg-soft); text-decoration: none; color: var(--ink); font-weight: 500; font-size: 15px; }
 .drawer .btn { margin-top: 16px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 .btn { transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s, transform .15s var(--ease), box-shadow .2s; }
-.chip, .option, .booking__close, .burger, .mega__item, .toc a, .nav a, .nav button, .a11y-opt { transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s, transform .15s var(--ease); }
+.chip, .option, .booking__close, .burger, .mega__poz, .toc a, .nav a, .nav button, .a11y-opt { transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s, transform .15s var(--ease); }
 .post__img img { transition: transform 1.1s var(--ease); }
-.link-arrow svg, .btn svg, .option .chev, .mega__item svg { transition: transform .35s var(--ease); }
+.link-arrow svg, .btn svg, .option .chev { transition: transform .35s var(--ease); }
 .header .wrap { transition: min-height .3s var(--ease); }
 .header__logo img { transition: width .3s var(--ease); }
 .header.is-scrolled .wrap { min-height: 68px; }
@@ -1057,10 +1047,6 @@ section:has(> .wrap > .cta-band) { margin-top: 0; }
   .drawer__top { padding: 0 24px; }
 }
 .drawer__tresc { flex: 1; overflow-y: auto; padding: 20px 16px 24px; }
-.drawer__group { padding: 0 0 12px; font-size: 14px; font-weight: 700; color: var(--brand-600); }
-.drawer__areas { gap: 10px; padding-bottom: 20px; }
-.drawer__areas a { display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 8px 10px 8px 6px; border-radius: 10px; background: #f3f9f5; font-size: 15px; font-weight: 600; line-height: 1.25; color: var(--ink); text-decoration: none; }
-.drawer__areas img { width: 48px; height: 48px; flex: none; }
 .drawer__nav { border-top: 1px solid var(--line); }
 .drawer a.d-link { padding: 16px 2px; font-size: 18px; font-weight: 600; color: var(--ink); }
 .drawer a.d-link svg { width: 20px; height: 20px; flex: none; color: var(--brand-600); }
@@ -1137,8 +1123,6 @@ section:has(> .wrap > .cta-band) { margin-top: 0; }
 }
 
 /* Ikony 3D w menu Oferta */
-.mega__item { align-items: center; }
-.mega__ilu { width: 56px; height: 56px; flex: none; border-radius: 10px; background: #f3f9f5; padding: 4px; }
 
 /* Telefon: większe logo, niższe hero, ocena pod przyciskami */
 .os__ocena-m { display: none; }
@@ -1225,21 +1209,6 @@ a[aria-disabled="true"] { cursor: default; }
 .a11y-grid .a11y-opt svg { box-sizing: content-box; width: 24px; height: 24px; padding: 9px; border-radius: 12px; background: #e9f3ec; color: var(--brand-600); stroke-width: 1.8; flex: none; transition: background-color .2s, color .2s; }
 .a11y-grid .a11y-opt[aria-pressed="true"] svg { background: rgba(255, 255, 255, .12); color: #8fe0a5; }
 
-/* Menu Oferta na desktopie: równa siatka 4 x 2, infolinia w ósmej komórce */
-.mega .wrap { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 16px; padding-block: 24px 28px; align-items: stretch; }
-.mega__item { align-items: flex-start; gap: 14px; padding: 14px 16px; }
-.mega__ilu { width: 52px; height: 52px; border-radius: 10px; }
-.mega__item div { min-width: 0; padding-top: 2px; }
-.mega__item b { font-size: 16px; line-height: 1.3; }
-.mega__item span { font-size: 14px; line-height: 1.45; margin-top: 4px; }
-.mega__aside { grid-column: auto; grid-row: auto; justify-content: center; gap: 8px; padding: 16px 18px; border-radius: var(--r-md); }
-.mega__aside b { font-size: 16px; line-height: 1.3; }
-.mega__aside p { font-size: 14px; line-height: 1.45; color: var(--text); }
-.mega__aside .btn { align-self: flex-start; margin-top: 4px; }
-@media (max-width: 1320px) {
-  .mega__item { gap: 12px; padding: 12px; }
-  .mega__ilu { width: 44px; height: 44px; }
-}
 
 /* Strona „O nas” */
 .page-hero h1 { text-wrap: balance; }
@@ -1282,7 +1251,6 @@ a[aria-disabled="true"] { cursor: default; }
 /* Menu: bez podświetlenia bieżącej strony i rozwiniętej pozycji */
 .nav a, .nav button { border-radius: 8px; }
 .nav a[aria-current="page"], .nav button.is-current, .nav button[aria-expanded="true"] { background: none; color: var(--ink); }
-.mega__item, .mega__aside { border-radius: 10px; }
 
 /* Płaskie, spokojne tła zamiast gradientów */
 .onas-zaj { position: relative; overflow: hidden; background: var(--bg-soft); border-color: var(--line); border-radius: 16px; }
@@ -2195,3 +2163,98 @@ a.dzis__nazwa { color: var(--brand-600); text-decoration: none; }
 .g-czerwony { color: #ea4335; }
 .g-zolty { color: #fbbc05; }
 .g-zielony { color: #34a853; }
+
+/* ===== Menu, etap 2 (mail klienta 8.12.2026) =====
+   Komputer: dwa rzędy. Pierwszy: logo, wyróżnione „Oferta medyczna” i „Wyroby medyczne”, infolinia i rejestracja.
+   Drugi: pozostałe pozycje. Panele kategorii w dwóch wyglądach (html[data-menu], ustawia main.js z ?menu=):
+   „kafle” (domyślnie) wielokolumnowo z piktogramami i zdjęciami, „lista” w jednej kolumnie z ikonami jak na zrzucie klienta. */
+.header__rzad .nav--glowne { margin-left: 24px; margin-right: auto; gap: 8px; }
+.nav .nav__wyroznione { gap: 8px; padding: 10px 14px 10px 12px; border: 1px solid #cfe6d6; border-radius: 10px; background: var(--brand-50); color: var(--brand-800); font-weight: 600; }
+.nav .nav__wyroznione:hover, .nav .nav__wyroznione[aria-expanded="true"], .nav .nav__wyroznione.is-current { background: var(--brand-100); color: var(--brand-900); }
+.nav .nav__piktogram { width: 20px; height: 20px; color: var(--brand-600); }
+.nav button[aria-expanded="true"] .nav__piktogram { transform: none; }
+.header__drugi { border-top: 1px solid var(--line); }
+.header .header__drugi .wrap { min-height: 46px; gap: 2px; }
+.nav--drugie { margin-left: 0; align-items: center; }
+.nav--drugie a, .nav--drugie button { padding: 8px 12px; font-size: 15px; }
+.nav--drugie .nav__refundacja { margin-right: 6px; color: var(--brand-800); font-weight: 600; }
+.nav--drugie .nav__refundacja svg { width: 18px; height: 18px; color: var(--brand-600); }
+.nav--drugie a[aria-current="page"] { color: var(--brand-600); }
+
+/* Panele kategorii: kafle (domyślnie) */
+.nav .mega { z-index: 20; }
+.mega__wnetrze { max-width: var(--wrap); margin: 0 auto; padding: 22px var(--gutter) 24px; }
+.mega__siatka { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 12px; margin-bottom: 12px; }
+.nav .mega__poz { display: flex; align-items: flex-start; gap: 12px; padding: 12px; border-radius: 10px; color: var(--ink); font-size: inherit; font-weight: inherit; white-space: normal; text-decoration: none; }
+.mega__poz:hover, .mega__poz:focus-visible { background: var(--brand-50); }
+.mega__poz-obraz { display: grid; place-items: center; width: 54px; height: 54px; flex: none; overflow: hidden; border-radius: 12px; background: #f3f9f5; }
+.mega__poz-obraz img { width: 100%; height: 100%; object-fit: contain; }
+.mega__poz-obraz svg { width: 24px; height: 24px; color: var(--brand-600); }
+.mega__poz-ikona { display: none; }
+.mega__poz-tekst { min-width: 0; padding-top: 2px; }
+.mega__poz-tekst b { display: block; font-size: 15.5px; font-weight: 600; line-height: 1.3; }
+.mega__poz-tekst span { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+
+.mega__aside { display: flex; gap: 8px 16px; border-radius: 10px; background: var(--brand-50); }
+.mega__aside b { font-size: 16px; line-height: 1.3; }
+.mega__aside p { font-size: 14px; line-height: 1.45; color: var(--text); }
+
+/* Panele kategorii: lista (wygląd z zrzutu klienta) */
+html[data-menu="lista"] .nav--glowne .nav__grupa { position: relative; }
+html[data-menu="lista"] .nav--glowne .mega { left: 0; right: auto; top: calc(100% + 10px); width: 340px; border: 1px solid #cfe6d6; border-radius: 14px; background: var(--brand-50); }
+html[data-menu="lista"] .mega__wnetrze { padding: 8px; }
+html[data-menu="lista"] .mega__siatka { display: flex; flex-direction: column; gap: 2px; margin: 0; }
+html[data-menu="lista"] .nav .mega__poz { align-items: center; gap: 14px; padding: 11px 12px; color: var(--brand-800); }
+html[data-menu="lista"] .mega__poz:hover, html[data-menu="lista"] .mega__poz:focus-visible { background: #fff; }
+html[data-menu="lista"] .mega__poz-obraz, html[data-menu="lista"] .mega__aside, html[data-menu="lista"] .mega__poz-tekst span { display: none; }
+html[data-menu="lista"] .mega__poz-ikona { display: inline-flex; color: var(--brand-600); }
+html[data-menu="lista"] .mega__poz-ikona svg { width: 22px; height: 22px; }
+html[data-menu="lista"] .mega__poz-tekst { padding-top: 0; }
+html[data-menu="lista"] .mega__poz-tekst b { font-size: 16px; font-weight: 500; }
+
+/* „Dla pacjenta”: krótka lista pod przyciskiem w obu wyglądach */
+.nav__grupa--mala { position: relative; }
+.mega.mega--mala { left: 0; right: auto; top: calc(100% + 6px); width: 250px; padding: 6px; border: 1px solid var(--line); border-radius: 12px; }
+.nav .mega__lista a { display: flex; width: 100%; padding: 11px 12px; border-radius: 8px; font-size: 15px; }
+.nav .mega__lista a:hover { background: var(--brand-50); }
+
+@media (min-width: 1181px) and (max-width: 1340px) {
+  .header__rzad .nav--glowne { margin-left: 12px; gap: 6px; }
+  .nav .nav__wyroznione { padding-inline: 10px; }
+  .nav--drugie a, .nav--drugie button { padding-inline: 9px; font-size: 14.5px; }
+  .mega__siatka { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1180px) {
+  .header__drugi { display: none; }
+}
+
+/* Telefon i tablet: szuflada z rozwijanymi grupami */
+.drawer__grupa { border-bottom: 1px solid var(--line); }
+.drawer__grupa summary { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 2px; font-size: 18px; font-weight: 700; color: var(--ink); cursor: pointer; list-style: none; }
+.drawer__grupa summary::-webkit-details-marker { display: none; }
+.drawer__grupa summary .drawer__piktogram { width: 36px; height: 36px; padding: 7px; border-radius: 10px; background: var(--brand-50); color: var(--brand-600); }
+.drawer__grupa summary > svg:last-child { width: 20px; height: 20px; margin-left: auto; color: var(--brand-600); transition: transform .25s var(--ease); }
+.drawer__grupa[open] summary > svg:last-child { transform: rotate(180deg); }
+.drawer__pozycje { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 2px 0 16px; }
+.drawer__poz { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 10px 8px 6px; border-radius: 10px; background: #f3f9f5; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.25; text-decoration: none; }
+.drawer__poz-obraz { display: grid; place-items: center; width: 44px; height: 44px; flex: none; overflow: hidden; border-radius: 10px; background: #fff; }
+.drawer__poz-obraz img { width: 100%; height: 100%; object-fit: contain; }
+.drawer__poz-obraz svg { width: 22px; height: 22px; color: var(--brand-600); }
+.drawer__poz-ikona, .drawer__poz-tekst span { display: none; }
+.drawer__poz-tekst b { font-weight: 600; }
+html[data-menu="lista"] .drawer__pozycje { display: flex; flex-direction: column; gap: 0; margin-bottom: 14px; padding: 6px; border-radius: 12px; background: var(--brand-50); }
+html[data-menu="lista"] .drawer__poz { min-height: 48px; padding: 8px 10px; background: none; color: var(--brand-800); font-weight: 500; }
+html[data-menu="lista"] .drawer__poz-obraz { display: none; }
+html[data-menu="lista"] .drawer__poz-ikona { display: inline-flex; color: var(--brand-600); }
+html[data-menu="lista"] .drawer__poz-ikona svg { width: 22px; height: 22px; }
+html[data-menu="lista"] .drawer__poz-tekst b { font-weight: 500; }
+.drawer .d-link--refundacja { color: var(--brand-800); }
+.drawer__pacjent summary.d-link { display: flex; justify-content: space-between; align-items: center; padding: 16px 2px; border-bottom: 1px solid var(--line); font-size: 18px; font-weight: 600; color: var(--ink); cursor: pointer; list-style: none; }
+.drawer__pacjent summary::-webkit-details-marker { display: none; }
+.drawer__pacjent summary svg { width: 20px; height: 20px; color: var(--brand-600); transition: transform .25s var(--ease); }
+.drawer__pacjent[open] summary svg { transform: rotate(180deg); }
+.drawer__pacjent div { display: grid; padding: 4px 0 8px 12px; border-bottom: 1px solid var(--line); }
+.drawer__pacjent div a { padding: 12px 4px; font-size: 17px; color: var(--ink); text-decoration: none; }
+@media (max-width: 400px) {
+  .drawer__pozycje { grid-template-columns: 1fr; }
+}
