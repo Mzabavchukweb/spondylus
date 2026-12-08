@@ -132,9 +132,7 @@ def footer():
         <details class="f-sekcja" open><summary><h2 class="f-title">Dla pacjenta</h2>{icon("chev")}</summary>
         <ul>
           <li><a href="/pierwsza-wizyta/">Pierwsza wizyta</a></li>
-          <li><a href="/kadra/">Specjaliści</a></li>
-          <li><a href="/cennik/">Cennik</a></li>
-          <li><a href="/dobierz-sprzet/">Dobierz sprzęt</a></li>
+          <li><a href="/kadra/">Nasza kadra</a></li>
           <li><a href="/refundacja/">Refundacja NFZ</a></li>
           <li><a href="/#opinie">Opinie pacjentów</a></li>
           <li><a href="/o-nas/">O nas</a></li>
@@ -282,6 +280,21 @@ def strona(m, url, body):
     return odciski_zasobow(html)
 
 
+def zacheta_wpisu(m):
+    """Ramka pod wpisem: zachęta klienta z metadanych wpisu (cta_tytul, cta_tekst, cta_link, cta_przycisk) albo ogólna."""
+    if m.get("cta_tytul"):
+        return f'''<aside class="wpis__cta">
+      <b>{esc(m["cta_tytul"])}</b>
+      <p>{esc(m["cta_tekst"])}</p>
+      <div class="cta-band__actions"><a class="btn btn--primary" href="{m["cta_link"]}">{esc(m["cta_przycisk"])}</a><button class="btn btn--ghost" type="button" data-book>Umów wizytę</button></div><p><a href="/kontakt/#formularz">Pytanie przed wizytą? Napisz do rejestracji</a>.</p>
+    </aside>'''
+    return f'''<aside class="wpis__cta">
+      <b>Potrzebujesz porady specjalisty?</b>
+      <p>Zadzwoń na infolinię albo zapisz się online do placówki w Szczecinie lub Koszalinie.</p>
+      <div class="cta-band__actions"><button class="btn btn--primary" type="button" data-book>Umów wizytę</button><a class="btn btn--ghost" href="{TELEFON_LINK}">{TELEFON}</a></div>
+    </aside>'''
+
+
 def szablon_artykulu(m, body):
     """Wpis bloga: okruszki, H1, data, zdjęcie, treść bez zmian (treść = pozycje w Google), zachęta do wizyty."""
     zdjecie = (f'<img class="post__img" src="{m["og"]}" alt="{esc(m.get("og_alt") or m["h1"])}" width="{m.get("og_w", 1200)}" '
@@ -298,11 +311,7 @@ def szablon_artykulu(m, body):
   <div class="wrap wrap--tekst">
     {zdjecie}
     <div class="prose">{body}</div>
-    <aside class="wpis__cta">
-      <b>Potrzebujesz porady specjalisty?</b>
-      <p>Zadzwoń na infolinię albo zapisz się online do placówki w Szczecinie lub Koszalinie.</p>
-      <div class="cta-band__actions"><button class="btn btn--primary" type="button" data-book>Umów wizytę</button><a class="btn btn--ghost" href="{TELEFON_LINK}">{TELEFON}</a></div>
-    </aside>
+    {zacheta_wpisu(m)}
   </div>
 </article>'''
 
