@@ -38,9 +38,6 @@ jobs:
   podglad:
     needs: kontrole
     runs-on: ubuntu-24.04  # Playwright 1.56 nie obsługuje ubuntu-latest (26.04)
-    environment:
-      name: github-pages
-      url: ${{ steps.wdrozenie.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -54,5 +51,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+  wdrozenie:
+    needs: podglad  # osobne zadanie: w tym samym zadaniu deploy-pages nie widzi jeszcze wysłanej paczki
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.wdrozenie.outputs.page_url }}
+    steps:
       - id: wdrozenie
         uses: actions/deploy-pages@v5
