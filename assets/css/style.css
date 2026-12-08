@@ -60,9 +60,6 @@ p { margin: 0; }
 .section { padding-block: var(--section); }
 .section--soft { background: var(--bg-soft); }
 
-/* Nagłówek sekcji: tytuł po lewej, wstęp po prawej */
-.kicker { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; color: var(--brand-600); margin-bottom: 16px; }
-
 /* Przyciski */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 2px solid transparent; font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer; white-space: nowrap; background: transparent; color: inherit; }
 .btn--primary { background: var(--brand-600); color: #fff; }
@@ -1287,10 +1284,6 @@ a[aria-disabled="true"] { cursor: default; }
 .nav a[aria-current="page"], .nav button.is-current, .nav button[aria-expanded="true"] { background: none; color: var(--ink); }
 .mega__item, .mega__aside { border-radius: 10px; }
 
-/* Etykiety sekcji: cienka linia w kolorze marki zamiast trzech kresek */
-.kicker { gap: 10px; font-size: 14px; letter-spacing: .02em; }
-.kicker::before { content: ""; width: 24px; height: 2px; background: var(--brand-600); flex: none; }
-
 /* Płaskie, spokojne tła zamiast gradientów */
 .onas-zaj { position: relative; overflow: hidden; background: var(--bg-soft); border-color: var(--line); border-radius: 16px; }
 
@@ -2074,6 +2067,10 @@ a.dzis__nazwa { color: var(--brand-600); text-decoration: none; }
 .wpis .prose, .wrap--tekst > .prose { max-width: 680px; margin-inline: auto; }
 .etapy__stopka, .metody--pakiety li > p { max-width: 680px; }
 
+/* Mapa dojazdu w nagłówku strony placówki */
+.plac-mapa { display: block; aspect-ratio: 860 / 520; border: 1px solid var(--line); background: var(--bg-soft); }
+.plac-mapa img { object-fit: cover; }
+
 /* Zdjęcie witryny placówki w nagłówku z podpisem
    (placowka-koszalin, placowka-szczecin-centrum, placowka-szczecin-pogodno) */
 .page-hero__media--foto { overflow: hidden; background: var(--brand-50); position: relative; }
@@ -2156,7 +2153,6 @@ a.dzis__nazwa { color: var(--brand-600); text-decoration: none; }
 /* Podstrony: elementy z wersji klienta (7.12.2026) */
 .cennik-placowki__etykieta { margin: 0 0 8px; }
 .cennik-uwaga { margin-top: 16px; padding: 14px 16px; background: var(--bg-soft, #f3f8f4); border-radius: 10px; }
-.page-hero__podpis { margin: 8px 0 0; font-size: 14px; color: var(--muted); text-align: center; }
 .zao-rodzaje { margin: 12px 0; }
 .zao-rodzaje summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font-weight: 600; color: var(--brand-700, #1E7D37); list-style: none; }
 .zao-rodzaje summary::-webkit-details-marker { display: none; }
@@ -2164,8 +2160,6 @@ a.dzis__nazwa { color: var(--brand-600); text-decoration: none; }
 .zao-rodzaje[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
 .zao-rodzaje__zwin, .zao-rodzaje[open] .zao-rodzaje__pokaz { display: none; }
 .zao-rodzaje[open] .zao-rodzaje__zwin { display: inline; }
-.cta-band .kicker { color: #fff; }
-.cta-band .kicker::before { background: #fff; }
 .chips--uslugi { list-style: none; margin: 20px 0 0; padding: 0; }
 .chips--uslugi .chip { min-height: 44px; }
 .chips--uslugi .chip svg { width: 16px; height: 16px; }
