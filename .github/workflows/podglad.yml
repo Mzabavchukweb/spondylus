@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   kontrole:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright 1.56 nie obsługuje ubuntu-latest (26.04)
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,7 +36,7 @@ jobs:
       - run: npm run wcag
   podglad:
     needs: kontrole
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright 1.56 nie obsługuje ubuntu-latest (26.04)
     environment:
       name: github-pages
       url: ${{ steps.wdrozenie.outputs.page_url }}
