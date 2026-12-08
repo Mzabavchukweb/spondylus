@@ -2,9 +2,8 @@
 import json
 
 from .ikony import icon
-from .konfiguracja import (EMAIL, GA4, GTM, IKONA_OBSZARU, OBSZARY, OG_DOMYSLNY, PACJENT_MENU, PLACOWKI,
-                           PROASSIST_FIRMA, PROGRAMY, ROOT, SITE, TELEFON, TELEFON_LINK, WERSJA, WERYFIKACJA,
-                           WYROBY_MENU)
+from .konfiguracja import (EMAIL, GA4, GTM, IKONA_OBSZARU, OBSZARY, OG_DOMYSLNY, PLACOWKI, PROASSIST_FIRMA,
+                           PROGRAMY, ROOT, SITE, TELEFON, TELEFON_LINK, WERSJA, WERYFIKACJA)
 from .obrazy import IKONA_DOSTEPNOSCI, IKONA_TELEFONU
 from .seo import dane_strukturalne
 from .tekst import data_pl, esc
@@ -12,30 +11,13 @@ from .tresc import nowa_karta, odciski_zasobow, twarde_spacje
 
 
 def header(nav):
-    """Pasek górny, nagłówek z menu (panele mega) i szuflada menu na telefonie; nav = klucz bieżącej sekcji."""
+    """Pasek górny, nagłówek z menu i panelem oferty oraz szuflada menu na telefonie; nav = klucz bieżącej sekcji."""
     def cur(key):
         return ' aria-current="page"' if nav == key else ""
 
-    def pozycje(lista, kolo=False):
-        return "".join(
-            f'<a class="mega__item" href="{h}"><img class="mega__ilu" src="/assets/img/ilu/{("kolo-" + IKONA_OBSZARU[i]) if kolo else i}.webp" alt="" width="256" height="256" loading="lazy"><div><b>{t}</b><span>{d}</span></div></a>'
-            for h, i, t, d in lista)
-
-    def panel(id_, tresc, wszystkie, aside):
-        return f'''<div class="mega" id="{id_}">
-    <div class="wrap">
-      {tresc}
-      <div class="mega__aside">{aside}<a class="link-arrow" href="{wszystkie[0]}">{wszystkie[1]} {icon("chev-right")}</a></div>
-    </div>
-  </div>'''
-
-    zapis = f'''<b>Nie wiesz, do kogo się zapisać?</b>
-        <p>Rejestracja dobierze specjalistę i najbliższy termin.</p>
-        <a class="btn btn--primary btn--sm" href="{TELEFON_LINK}">{icon("phone")}{TELEFON}</a>'''
-    def przycisk(id_, t, k):
-        biezacy = ' class="is-current"' if nav in k else ""
-        return f'<button type="button" aria-expanded="false" aria-controls="{id_}" data-mega="{id_}"{biezacy}>{t} {icon("chev")}</button>'
-    d_grupa = lambda tytul, lista: f'''<details class="d-grupa"><summary class="d-link">{tytul} {icon("chev")}</summary><div class="d-grupa__lista">{"".join(f'<a href="{h}">{t}</a>' for h, _, t, _ in lista)}</div></details>'''
+    mega_items = "".join(
+        f'<a class="mega__item" href="{h}"><img class="mega__ilu" src="/assets/img/ilu/kolo-{IKONA_OBSZARU[i]}.webp" alt="" width="256" height="256" loading="lazy"><div><b>{t}</b><span>{d}</span></div></a>'
+        for h, i, t, d in OBSZARY)
     return f'''
 <a class="sr-only" href="#tresc">Przejdź do treści</a>
 <div class="topbar">
@@ -44,7 +26,7 @@ def header(nav):
       {"".join(f'<a href="{p["strona"]}">{icon("pin")}{p["krotko"]}</a>' for p in PLACOWKI.values())}
     </div>
     <div class="topbar__right">
-      <div class="topbar__linki"><a href="/o-nas/"{cur("onas")}>O nas</a><a href="/kontakt/"{cur("kontakt")}>Kontakt</a></div>
+      <div>Jedna infolinia dla wszystkich placówek: <a href="{TELEFON_LINK}">{TELEFON}</a></div>
       <div class="topbar__a11y" role="group" aria-label="Wielkość tekstu">
         <span aria-hidden="true">Tekst</span>
         <button type="button" aria-pressed="true" data-a11y-size="0" aria-label="A, tekst standardowy">A</button>
@@ -59,12 +41,13 @@ def header(nav):
   <div class="wrap">
     <a class="header__logo" href="/" aria-label="Spondylus, strona główna"><img src="/assets/img/logo.webp" alt="Spondylus" width="312" height="97"></a>
     <nav class="nav" aria-label="Menu główne">
-      {przycisk("mega", "Oferta medyczna", ("oferta",))}
-      {przycisk("mega-wyroby", "Wyroby medyczne", ("wyroby",))}
-      <a href="/kadra/"{cur("kadra")}>Specjaliści</a>
+      <button type="button" aria-expanded="false" aria-controls="mega" data-mega="mega"{' class="is-current"' if nav == "oferta" else ""}>Oferta {icon("chev")}</button>
+      <a href="/zaopatrzenie-medyczne/"{cur("wyroby")}>Wyroby medyczne</a>
+      <a href="/kadra/"{cur("kadra")}>Nasza kadra</a>
       <a href="/placowki/"{cur("placowki")}>Placówki</a>
-      <a href="/cennik/"{cur("cennik")}>Cennik</a>
-      {przycisk("mega-pacjent", "Dla pacjenta", ("blog", "pacjent"))}
+      <a href="/blog/"{cur("blog")}>Poradniki</a>
+      <a href="/o-nas/"{cur("onas")}>O nas</a>
+      <a href="/kontakt/"{cur("kontakt")}>Kontakt</a>
     </nav>
     <div class="header__actions">
       <a class="header__phone" href="{TELEFON_LINK}"><small>Infolinia</small>{TELEFON}</a>
@@ -73,24 +56,32 @@ def header(nav):
       <button class="burger" type="button" aria-label="Otwórz menu" data-drawer-open>{icon("menu")}</button>
     </div>
   </div>
-  {panel("mega", pozycje(OBSZARY[:-1], True), ("/oferta/", "Wszystkie usługi"), zapis)}
-  {panel("mega-wyroby", pozycje(WYROBY_MENU), ("/zaopatrzenie-medyczne/", "Wszystkie wyroby"), "<b>Wyroby z refundacją NFZ</b><p>Na zlecenie lekarza część kosztów pokrywa NFZ, resztę może dofinansować PCPR.</p>")}
-  {panel("mega-pacjent", pozycje(PACJENT_MENU), ("/kontakt/", "Kontakt z rejestracją"), zapis)}
+  <div class="mega" id="mega">
+    <div class="wrap">
+      {mega_items}
+      <div class="mega__aside">
+        <b>Nie wiesz, do kogo się zapisać?</b>
+        <p>Rejestracja dobierze specjalistę i najbliższy termin.</p>
+        <a class="btn btn--primary btn--sm" href="{TELEFON_LINK}">{icon("phone")}{TELEFON}</a>
+      </div>
+    </div>
+  </div>
 </header>
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer__bg" data-drawer-close></div>
   <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="drawer__top"><a class="drawer__logo" href="/"><img src="/assets/img/logo.webp" alt="Spondylus, strona główna" width="312" height="97"></a><button class="burger burger--zamknij" type="button" aria-label="Zamknij menu" data-drawer-close>{icon("close")}</button></div>
     <div class="drawer__tresc">
-      <div class="drawer__group">Oferta medyczna</div>
-      <div class="drawer__areas">{"".join(f'<a href="{h}"><img src="/assets/img/ilu/kolo-{IKONA_OBSZARU[i]}.webp" alt="" width="256" height="256" loading="lazy"><span>{t}</span></a>' for h, i, t, d in OBSZARY[:-1])}</div>
+      <div class="drawer__group">W czym pomagamy</div>
+      <div class="drawer__areas">{"".join(f'<a href="{h}"><img src="/assets/img/ilu/kolo-{IKONA_OBSZARU[i]}.webp" alt="" width="256" height="256" loading="lazy"><span>{t}</span></a>' for h, i, t, d in OBSZARY)}</div>
       <nav class="drawer__nav" aria-label="Menu na telefonie">
-        <a class="d-link" href="/oferta/">Wszystkie usługi {icon("chev-right")}</a>
-        {d_grupa("Wyroby medyczne", WYROBY_MENU + [("/zaopatrzenie-medyczne/", "", "Wszystkie wyroby", "")])}
-        <a class="d-link" href="/kadra/">Specjaliści {icon("chev-right")}</a>
+        <a class="d-link" href="/pierwsza-wizyta/">Pierwsza wizyta {icon("chev-right")}</a>
+        <a class="d-link" href="/zaopatrzenie-medyczne/">Wyroby medyczne {icon("chev-right")}</a>
+        <a class="d-link" href="/refundacja/">Refundacja NFZ {icon("chev-right")}</a>
+        <a class="d-link" href="/kadra/">Nasza kadra {icon("chev-right")}</a>
         <a class="d-link" href="/placowki/">Placówki {icon("chev-right")}</a>
-        <a class="d-link" href="/cennik/">Cennik {icon("chev-right")}</a>
-        {d_grupa("Dla pacjenta", PACJENT_MENU)}
+        <a class="d-link" href="/#opinie">Opinie pacjentów {icon("chev-right")}</a>
+        <a class="d-link" href="/blog/">Poradniki {icon("chev-right")}</a>
         <a class="d-link" href="/o-nas/">O nas {icon("chev-right")}</a>
         <a class="d-link" href="/kontakt/">Kontakt {icon("chev-right")}</a>
         <a class="d-link" href="https://spondylus-sklep.pl/" target="_blank" rel="noopener">Sklep internetowy<span class="sr-only"> (otwiera się w nowej karcie)</span> {icon("chev-right")}</a>
@@ -132,7 +123,7 @@ def footer():
         <details class="f-sekcja" open><summary><h2 class="f-title">Dla pacjenta</h2>{icon("chev")}</summary>
         <ul>
           <li><a href="/pierwsza-wizyta/">Pierwsza wizyta</a></li>
-          <li><a href="/kadra/">Specjaliści</a></li>
+          <li><a href="/kadra/">Nasza kadra</a></li>
           <li><a href="/cennik/">Cennik</a></li>
           <li><a href="/dobierz-sprzet/">Dobierz sprzęt</a></li>
           <li><a href="/refundacja/">Refundacja NFZ</a></li>

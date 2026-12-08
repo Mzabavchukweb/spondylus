@@ -70,35 +70,13 @@ IKONA_OBSZARU = {"foot": "podologia", "spine": "rehabilitacja", "scan": "diagnos
 
 OBSZARY = [
     ("/rehabilitacja-2/", "spine", "Rehabilitacja i fizjoterapia", "Ortopedyczna, pooperacyjna i neurologiczna"),
-    ("/konsultacje-lekarskie/", "stethoscope", "Konsultacje lekarskie", "Ortopeda, neurolog, neurochirurg"),
     ("/zakres-uslug-diagnostycznych/", "scan", "Diagnostyka postawy i stóp", "Postawa, stopy i diagnostyka sportowa"),
     ("/medycyna-sportowa/", "run", "Medycyna sportowa", "Kontuzje i powrót do treningu"),
+    ("/konsultacje-lekarskie/", "stethoscope", "Konsultacje lekarskie", "Ortopeda, neurolog, neurochirurg"),
     ("/dietetyka/", "leaf", "Dietetyka", "Kliniczna i sportowa, wsparcie terapii"),
     ("/medycyna-estetyczna/", "sparkle", "Medycyna estetyczna", "Zabiegi pod opieką zespołu medycznego"),
     ("/podologia/", "foot", "Podologia", "Pielęgnacja stóp, odciski, wrastające paznokcie"),
     ("/zaopatrzenie-medyczne/", "crutch", "Zaopatrzenie medyczne", "Wkładki, obuwie i sprzęt, także z NFZ"),
-]
-
-
-# Menu „Wyroby medyczne” i „Dla pacjenta” (układ menu klienta, 4.12.2026), wygląd nasz
-WYROBY_MENU = [
-    ("/wkladki-i-obuwie/", "wkladka", "Wkładki i obuwie", "Indywidualne wkładki, obuwie zdrowotne"),
-    ("/ortezy-i-stabilizatory/", "ikona-klamra", "Ortezy i stabilizatory", "Kolano, kręgosłup, nadgarstek, kostka"),
-    ("/wyroby-uciskowe/", "kompresja", "Wyroby uciskowe", "Pończochy i rękawy kompresyjne"),
-    ("/wozki-inwalidzkie/", "wozek", "Wózki, balkoniki i kule", "Sprzęt do poruszania się"),
-    ("/lozka-rehabilitacyjne/", "sprzet", "Łóżka i sprzęt do domu", "Opieka nad osobą leżącą"),
-    ("/zaopatrzenie-medyczne/#pielegnacja", "ikona-plaster", "Produkty chłonne i stomijne", "Pielęgnacja i zaopatrzenie"),
-    ("/dobierz-sprzet/", "kontrola", "Dobierz sprzęt do problemu", "Pomożemy wybrać właściwy wyrób"),
-    ("/refundacja/", "dokumenty", "Refundacja NFZ i PFRON", "Jak skorzystać z dofinansowania"),
-]
-
-
-PACJENT_MENU = [
-    ("/pierwsza-wizyta/", "zapis", "Pierwsza wizyta", "Jak się przygotować i co zabrać"),
-    ("/#programy", "program-dzieci", "Programy i wsparcie", "Zdrowa Nóżka, Aktywny Senior, Mobilny Podolog"),
-    ("/blog/", "ikona-ksiazeczka", "Poradniki", "Porady specjalistów"),
-    ("/#pytania", "ikona-notatnik", "Najczęstsze pytania", "Odpowiedzi rejestracji"),
-    ("/kontakt/", "telefon", "Kontakt z rejestracją", f"Infolinia {TELEFON}"),
 ]
 
 
