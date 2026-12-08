@@ -105,6 +105,7 @@ PACJENT_MENU = [
 PROGRAMY = [
     ("/zdrowa-nozka-i-kregoslup/", "Zdrowa Nóżka i Kręgosłup"),
     ("/aktywny-senior/", "Aktywny Senior"),
+    ("/mobilny-podolog/", "Mobilny Podolog"),
     ("/oferta/", "Pełna oferta"),
 ]
 

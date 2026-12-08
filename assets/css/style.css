@@ -605,6 +605,39 @@ section:has(> .wrap > .cta-band) { margin-top: 0; }
 .head2 { margin-bottom: clamp(28px, 4vw, 48px); }
 .os .wrap { padding-block: clamp(32px, 4.5vw, 64px) clamp(48px, 5.5vw, 80px); }
 .os__lead { max-width: 44ch; }
+.wozek { background: var(--brand-600); color: #e6f4ea; }
+.wozek .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 28px; padding-block: 26px; }
+.wozek__ikona { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: #fff; color: var(--brand-600); }
+.wozek__ikona svg { width: 40px; height: 40px; }
+.wozek__txt b { display: block; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.2; color: #fff; font-weight: 700; letter-spacing: -.02em; }
+.wozek__txt span { display: block; margin-top: 6px; font-size: 16px; line-height: 1.45; color: #d9eedf; max-width: 64ch; }
+.wozek__nfz { display: grid; place-items: center; height: 56px; padding: 0 16px; background: #fff; border-radius: 12px; }
+.wozek__nfz img { width: 84px; height: auto; }
+.wozek .btn--light { color: var(--brand-800); }
+@media (max-width: 960px) {
+  .wozek .wrap { grid-template-columns: auto minmax(0, 1fr); gap: 16px 18px; padding-block: 22px; }
+  .wozek__nfz { grid-column: 1; height: 48px; padding: 0 10px; }
+  .wozek__nfz img { width: 64px; }
+  .wozek .btn { grid-column: 2; justify-self: start; }
+}
+@media (max-width: 640px) {
+  .wozek__ikona { width: 56px; height: 56px; }
+  .wozek__ikona svg { width: 32px; height: 32px; }
+  .wozek .btn { grid-column: 1 / -1; width: 100%; justify-content: center; }
+  .wozek__nfz { display: none; }
+  .wozek__txt span { font-size: 15px; }
+}
+@media (max-width: 640px) {
+  .wozek .wrap { grid-template-columns: auto minmax(0, 1fr); }
+  .wozek__nfz { display: grid; grid-column: 1; height: 52px; padding: 0 8px; }
+  .wozek__nfz img { width: 56px; }
+  .wozek .btn { grid-column: 2; width: 100%; padding-inline: 14px; font-size: 15px; }
+}
+.wozek__ikona .ilu { width: 58px; height: 58px; }
+@media (max-width: 640px) {
+  .wozek__ikona .ilu { width: 48px; height: 48px; }
+}
+.wozek__txt span { color: #fff; }
 
 /* Karty specjalistów */
 .spec { scroll-snap-align: start; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
@@ -632,6 +665,8 @@ section:has(> .wrap > .cta-band) { margin-top: 0; }
 .prog__logo { width: 44%; mix-blend-mode: multiply; }
 .prog__dla { justify-self: start; align-self: flex-start; font-size: 13px; font-weight: 700; color: var(--brand-800); background: #e9f3ec; border-radius: 999px; padding: 4px 10px; }
 .prog__nazwa { font-size: 22px; line-height: 1.2; color: var(--ink); letter-spacing: -.02em; }
+.prog__liczba { font-size: 15px; color: var(--muted); }
+.prog__liczba strong { display: block; font-size: 32px; line-height: 1.1; color: var(--brand-600); letter-spacing: -.03em; }
 .prog__opis { font-size: 16px; line-height: 1.5; }
 .prog__link { margin-top: auto; padding-top: 8px; display: inline-flex; gap: 6px; align-items: center; font-weight: 700; color: var(--brand-600); }
 .prog__link svg { width: 16px; height: 16px; }
@@ -700,6 +735,9 @@ section:has(> .wrap > .cta-band) { margin-top: 0; }
 .crumbs a { padding-block: 11px; margin-block: -5px; }
 
 /* Tablet i małe telefony */
+@media (max-width: 400px) {
+  .wozek .btn { white-space: normal; text-align: left; line-height: 1.25; padding-block: 10px; min-height: 52px; font-size: 14px; }
+}
 @media (min-width: 641px) and (max-width: 960px) {
   .prog { grid-template-columns: 1fr; gap: 16px; }
   .prog__karta { display: grid; grid-template-columns: 36% minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto; column-gap: 24px; row-gap: 8px; padding: 0; }
@@ -896,6 +934,23 @@ section:has(> .wrap > .cta-band) { margin-top: 0; }
 }
 
 /* Niższy pas z wózkiem */
+.wozek .wrap { padding-block: 16px; gap: 20px; }
+.wozek__ikona { width: 52px; height: 52px; }
+.wozek__ikona .ilu { width: 44px; height: 44px; }
+.wozek__txt b { font-size: clamp(18px, 1.5vw, 21px); }
+.wozek__txt span { font-size: 15px; }
+.wozek__nfz { height: 44px; padding: 0 12px; border-radius: 10px; }
+.wozek__nfz img { width: 68px; }
+.wozek .btn { min-height: 44px; padding: 0 18px; font-size: 15px; }
+@media (max-width: 640px) {
+  .wozek .wrap { padding-block: 14px; gap: 10px 14px; }
+  .wozek__ikona { width: 44px; height: 44px; }
+  .wozek__ikona .ilu { width: 36px; height: 36px; }
+  .wozek__txt span { font-size: 14px; }
+  .wozek__nfz { height: 44px; }
+  .wozek__nfz img { width: 50px; }
+}
+.wozek__txt span { margin-top: 2px; max-width: none; }
 @media (min-width: 961px) {
   .os .wrap { min-height: clamp(620px, 76vh, 740px); padding-block: 64px 80px; }
 }
@@ -965,6 +1020,7 @@ section:has(> .wrap > .cta-band) { margin-top: 0; }
   .prog__obraz .ilu { width: 80%; }
   .prog__karta > span:not(.prog__obraz), .prog__karta > b { margin-inline: 0; }
   .prog__nazwa { font-size: 18px; }
+  .prog__liczba strong { font-size: 24px; }
   .prog__opis { font-size: 15px; }
   .prog__link { padding-top: 4px; font-size: 15px; }
 
@@ -1020,9 +1076,29 @@ section:has(> .wrap > .cta-band) { margin-top: 0; }
 .drawer .btn { margin-top: 0; }
 
 /* Pas z wózkiem na telefonie */
+@media (max-width: 640px) {
+  .wozek .wrap { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nfz ikona" "txt ikona" "btn btn"; gap: 10px 14px; padding-block: 20px; align-items: start; }
+  .wozek__nfz { grid-area: nfz; display: inline-grid; justify-self: start; height: 30px; padding: 0 8px; border-radius: 8px; }
+  .wozek__nfz img { width: 44px; }
+  .wozek__txt { grid-area: txt; }
+  .wozek__txt b { font-size: 20px; line-height: 1.2; }
+  .wozek__txt span { font-size: 14px; }
+  .wozek__ikona { grid-area: ikona; width: 76px; height: 76px; align-self: center; }
+  .wozek__ikona .ilu { width: 64px; height: 64px; }
+  .wozek .btn { grid-area: btn; grid-column: auto; width: 100%; justify-content: center; text-align: center; white-space: nowrap; min-height: 50px; font-size: 16px; }
+}
+@media (max-width: 640px) {
+  .wozek .wrap .btn { grid-column: 1 / -1; grid-row: 3; justify-self: stretch; width: 100%; }
+}
+@media (max-width: 360px) {
+  .wozek .wrap .btn { font-size: 15px; padding-inline: 10px; }
+  .wozek__ikona { width: 64px; height: 64px; }
+  .wozek__ikona .ilu { width: 54px; height: 54px; }
+}
 
 /* Czytelność na telefonie, tekst min. 15 px, etykiety min. 14 px */
 @media (max-width: 640px) {
+  .wozek__txt span { margin-top: 6px; font-size: 15px; line-height: 1.45; }
   .objaw .objaw__txt b { font-size: 16px; }
   .objaw .objaw__txt > span { font-size: 14px; }
   .prog__dla { font-size: 14px; }
@@ -1295,6 +1371,7 @@ h2 { letter-spacing: -.02em; }
 @media (min-width: 961px) {
   .prog__nazwa { font-size: 21px; }
   .prog__opis { font-size: 16px; line-height: 1.55; }
+  .prog__liczba { font-size: 15px; }
 }
 @media (max-width: 640px) {
   .proc-jasny .proc h3, .proc-jasny .proc li:not(:first-child) h3 { grid-row: 1; align-self: center; margin-bottom: 8px; }
@@ -1305,6 +1382,7 @@ h2 { letter-spacing: -.02em; }
 @media (min-width: 961px) {
   .prog .prog__karta .prog__nazwa { font-size: 21px; }
   .prog .prog__karta .prog__opis { font-size: 16px; line-height: 1.55; }
+  .prog .prog__karta .prog__liczba { font-size: 15px; }
 }
 
 /* Portrety: wspólna linia oczu (35% wysokości) i jedna skala twarzy, liczone z punktów oczu (Vision) */
