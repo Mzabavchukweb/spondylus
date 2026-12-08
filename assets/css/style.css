@@ -2067,6 +2067,10 @@ a.dzis__nazwa { color: var(--brand-600); text-decoration: none; }
 .wpis .prose, .wrap--tekst > .prose { max-width: 680px; margin-inline: auto; }
 .etapy__stopka, .metody--pakiety li > p { max-width: 680px; }
 
+/* Linki do opinii pod karuzelą na stronie głównej (Google, ZnanyLekarz) */
+.opinie__wiecej { margin: 22px 0 0; text-align: center; font-size: 15px; color: var(--muted); }
+.opinie__wiecej a { font-weight: 600; }
+
 /* Mapa dojazdu w nagłówku strony placówki */
 .plac-mapa { display: block; aspect-ratio: 860 / 520; border: 1px solid var(--line); background: var(--bg-soft); }
 .plac-mapa img { object-fit: cover; }
