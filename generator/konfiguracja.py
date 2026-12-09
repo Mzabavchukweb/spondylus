@@ -48,12 +48,31 @@ EMAIL = "doktor@spondylus.pl"
 TEMATY_FORMULARZA = ["Wizyta i rejestracja", "Zaopatrzenie medyczne i refundacja NFZ", "Inne"]
 PROASSIST_FIRMA = "ps-c618-rtj24"  # konto rejestracji online ProAssist
 
+# Kalendarze specjalistów w ProAssist (te same co na starej stronie). Przycisk data-person="<adres profilu>" otwiera kalendarz osoby;
+# imię i placówkę bierzemy z metadanych profilu („osoba:”). Olga Veremiienko zapisuje przez Booksy (link na jej profilu).
+KALENDARZE_OSOB = {
+    "adam-kaminski": "ps-u11617-1h3bct",
+    "dawid-pacek": "ps-u5938-v46wf",
+    "dominika-izykowicz": "ps-u10401-96k23",
+    "gabriela-majorczyk": "ps-u5089-1efoxc",
+    "joanna-ligocka": "ps-u5949-sdkv4",
+    "magdalena-salabon": "ps-u5923-1fz596",
+    "marika-wachowiak-podolog": "ps-u8091-6j21y",
+    "michal-pyrzowski": "ps-u9950-142py6",
+    "piotr-salapa": "ps-u5944-qfwfs",
+    "rafal-perkowski": "ps-u5950-1m0687",
+    "rafal-przybylski": "ps-u5942-161tr4",
+    "tomasz-dudzik": "ps-u5943-sncgk",
+    "tomasz-gnus": "ps-u5924-17szlp",
+    "tomasz-zdeb-fizjoterapeuta": "ps-u6029-icx7m",
+}
+
 # Jedno źródło danych placówek: nagłówek, stopka, okno rejestracji, dane strukturalne, llms.txt i main.js (JSON w stopce).
 PLACOWKI = {
     "szczecin-jp": {"krotko": "Szczecin, al. Jana Pawła II 36", "etykieta": "Szczecin, centrum", "strona": "/placowka-szczecin-centrum/", "proassist": "ps-v1212-y3d5s",
                     "nazwa": "Spondylus Szczecin, centrum", "ulica": "al. Jana Pawła II 36", "kod": "70-453",
                     "miasto": "Szczecin", "wew": "1", "od": "09:00", "do": "18:00", "geo": (53.43460, 14.54550), "wizytowka": "Spondylus - Fizjoterapia | Rehabilitacja | Podologia",
-                    "mapa": "https://www.google.com/maps/dir/?api=1&destination=al.+Jana+Pawła+II+36+Szczecin"},
+                    "mapa": "https://www.google.com/maps/dir/?api=1&destination=al.+Jana+Paw%C5%82a+II+36+Szczecin"},
     "szczecin-ul": {"krotko": "Szczecin Pogodno, ul. Unii Lubelskiej 2B", "etykieta": "Szczecin, Pogodno", "strona": "/placowka-szczecin-pogodno/", "proassist": "ps-v2043-5gi56",
                     "nazwa": "Spondylus Szczecin Pogodno", "ulica": "ul. Unii Lubelskiej 2B", "kod": "71-252",
                     "miasto": "Szczecin", "wew": "2", "od": "08:00", "do": "19:00", "geo": (53.45115, 14.51100), "wizytowka": "Spondylus Centrum Zaopatrzenia Medycznego i Przychodnia Specjalistyczna",
@@ -61,7 +80,7 @@ PLACOWKI = {
     "koszalin": {"krotko": "Koszalin, ul. Jana Pawła II 21", "etykieta": "Koszalin", "strona": "/placowka-koszalin/", "proassist": "ps-v1322-4ojyp",
                     "nazwa": "Spondylus Koszalin", "ulica": "ul. Jana Pawła II 21", "kod": "75-452",
                  "miasto": "Koszalin", "wew": "4", "od": "09:00", "do": "18:00", "geo": (54.20543, 16.18616), "wizytowka": "Spondylus Centrum Zaopatrzenia Medycznego i Gabinety Specjalistów",
-                 "mapa": "https://www.google.com/maps/dir/?api=1&destination=ul.+Jana+Pawła+II+21+Koszalin"},
+                 "mapa": "https://www.google.com/maps/dir/?api=1&destination=ul.+Jana+Paw%C5%82a+II+21+Koszalin"},
 }
 
 

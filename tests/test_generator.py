@@ -5,8 +5,8 @@ import unittest
 from unittest import mock
 
 from generator import seo, szablony, tresc
-from generator.budowanie import WYMAGANE_W_HTACCESS, sprawdz_kotwice, sprawdz_znaczniki
-from generator.konfiguracja import PLACOWKI
+from generator.budowanie import WYMAGANE_W_HTACCESS, sprawdz_kotwice, sprawdz_rezerwacje, sprawdz_znaczniki
+from generator.konfiguracja import KALENDARZE_OSOB, PLACOWKI
 
 
 class Adresy(unittest.TestCase):
@@ -93,6 +93,11 @@ class Szablony(unittest.TestCase):
         dane = json.loads(szablony.dane_dla_js())
         self.assertEqual(set(dane["placowki"]), set(PLACOWKI))
 
+    def test_kazdy_kalendarz_osoby_ma_profil_i_placowke(self):
+        osoby = szablony.osoby()
+        self.assertEqual(set(osoby), set(KALENDARZE_OSOB))
+        self.assertTrue(all(o["placowka"] in PLACOWKI and o["nazwa"] for o in osoby.values()))
+
     def test_przyciski_okna_bez_blokow_w_srodku(self):
         self.assertNotRegex(szablony.footer(), r"<button[^>]*>(?:(?!</button>).)*<div", "w <button> nie może być <div>")
 
@@ -105,6 +110,10 @@ class Kontrole(unittest.TestCase):
         wyniki = {"/": '<section id="programy"></section><a href="#programy">ok</a><a href="#brak">zła</a>',
                   "/a/": '<h2 id="podsumowanie">P</h2><a href="/#programy">ok</a><a href="/#opinie">zła</a><a href="/x/#y">inna budowa</a>'}
         self.assertEqual(sprawdz_kotwice(wyniki), ["/ -> #brak", "/a/ -> /#opinie"])
+
+    def test_wykrywa_przycisk_zapisu_do_osoby_bez_kalendarza(self):
+        wyniki = {"/kadra/": '<button data-person="tomasz-gnus">ok</button><button data-person="nowa-osoba">zła</button>'}
+        self.assertEqual(sprawdz_rezerwacje(wyniki), ['/kadra/: data-person="nowa-osoba" bez kalendarza w KALENDARZE_OSOB'])
 
 
 if __name__ == "__main__":

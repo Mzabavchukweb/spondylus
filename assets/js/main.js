@@ -128,10 +128,11 @@
   });
 
   /* Rejestracja online: kalendarze ProAssist placówek. Krok 1 placówka, krok 2 usługa albo specjalista, krok 3 kalendarz.
-     Dane placówek wstawia build (generator/szablony.py: dane_dla_js) z jednego źródła: generator/konfiguracja.py. */
+     Przycisk na profilu (data-person) otwiera od razu kalendarz tej osoby.
+     Dane wstawia build (generator/szablony.py: dane_dla_js) z jednego źródła: generator/konfiguracja.py i metadane profili. */
   const rejestracja = $('#booking');
   if (rejestracja) {
-    const dane = JSON.parse($('#dane-placowek')?.textContent || '{"placowki":{}}');
+    const dane = JSON.parse($('#dane-placowek')?.textContent || '{"placowki":{},"osoby":{}}');
     const WIDGET = 'https://system.proassist.pl/widget/';
     const PARAMETRY = '?layout=extended&embed=static';
     const PLACOWKI = dane.placowki;
@@ -139,6 +140,11 @@
     Object.entries(PLACOWKI).forEach(([id, p]) => {
       KALENDARZE[`${id}-uslugi`] = { placowka: id, nazwa: `${p.nazwa}, usługi`, wew: p.wew, url: `${WIDGET}services/venue/view/${dane.firma}/${p.v}${PARAMETRY}` };
       KALENDARZE[`${id}-spec`] = { placowka: id, nazwa: `${p.nazwa}, specjaliści`, wew: p.wew, url: `${WIDGET}venue/view/${dane.firma}/${p.v}${PARAMETRY}` };
+    });
+    Object.entries(dane.osoby || {}).forEach(([id, o]) => {
+      const p = PLACOWKI[o.placowka];
+      KALENDARZE[`osoba:${id}`] = { placowka: o.placowka, nazwa: `${o.nazwa}, ${p.nazwa}`, wew: p.wew, osoba: true,
+        url: `${WIDGET}specialist/view/specialist/${o.kalendarz}${PARAMETRY}` };
     });
 
     const pokazKrok = (n) => {
@@ -159,8 +165,9 @@
       wstecz.dataset.back = '2';
       wstecz.dataset.baza = kalendarz.placowka;
       const nazwa = $('[data-place-name]', rejestracja);
-      nazwa.replaceChildren(Object.assign(document.createElement('b'), { textContent: kalendarz.nazwa }),
-        `. ${id.endsWith('-spec') ? 'Wybierz specjalizację, specjalistę' : 'Wybierz usługę'} i wolny termin.`);
+      const podpowiedz = kalendarz.osoba ? 'Wybierz wolny termin.'
+        : `${id.endsWith('-spec') ? 'Wybierz specjalizację, specjalistę' : 'Wybierz usługę'} i wolny termin.`;
+      nazwa.replaceChildren(Object.assign(document.createElement('b'), { textContent: kalendarz.nazwa }), `. ${podpowiedz}`);
       const ramka = $('[data-widget]', rejestracja);
       if (ramka.src !== kalendarz.url) ramka.src = kalendarz.url;
       $('[data-place-tel]', rejestracja).textContent = `${TELEFON}, ${kalendarz.wew}`;
@@ -185,8 +192,8 @@
     };
 
     document.addEventListener('click', (e) => {
-      const przycisk = e.target.closest('[data-book]');
-      if (przycisk) { e.preventDefault(); otworz(przycisk.dataset.book); }
+      const przycisk = e.target.closest('[data-book], [data-person]');
+      if (przycisk) { e.preventDefault(); otworz(przycisk.dataset.person ? `osoba:${przycisk.dataset.person}` : przycisk.dataset.book); }
       if (e.target.closest('[data-book-close]')) zamknij();
       const miejsce = e.target.closest('[data-place]');
       if (miejsce) wybierz(miejsce.dataset.place);

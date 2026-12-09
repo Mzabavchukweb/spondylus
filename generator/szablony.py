@@ -1,13 +1,14 @@
 """Szablony wspólne: <head>, nagłówek, stopka z oknami, wpis bloga, lista wpisów."""
+import functools
 import json
 
 from .ikony import icon
-from .konfiguracja import (EMAIL, GA4, GTM, MENU_LINKI, MENU_OFERTA, MENU_PACJENT, MENU_WYROBY, OG_DOMYSLNY, PLACOWKI, STOPKA_OFERTA,
-                           PROASSIST_FIRMA, PROGRAMY, ROOT, SITE, TELEFON, TELEFON_LINK, WERSJA, WERYFIKACJA)
+from .konfiguracja import (EMAIL, GA4, GTM, KALENDARZE_OSOB, MENU_LINKI, MENU_OFERTA, MENU_PACJENT, MENU_WYROBY, OG_DOMYSLNY, PLACOWKI,
+                           PROASSIST_FIRMA, PROGRAMY, ROOT, SITE, SRC, STOPKA_OFERTA, TELEFON, TELEFON_LINK, WERSJA, WERYFIKACJA)
 from .obrazy import IKONA_DOSTEPNOSCI, IKONA_TELEFONU
 from .seo import dane_strukturalne
 from .tekst import data_pl, esc
-from .tresc import nowa_karta, odciski_zasobow, twarde_spacje
+from .tresc import nowa_karta, odciski_zasobow, twarde_spacje, wczytaj
 
 
 def header(url):
@@ -351,10 +352,26 @@ def placowka_w_stopce(p):
             f'<a class="f-dojazd" href="{esc(p["mapa"])}" target="_blank" rel="noopener">Dojazd</a></li>')
 
 
+@functools.cache
+def osoby():
+    """Specjaliści z kalendarzem ProAssist: imię i placówka z metadanych profilu („osoba: Imię | rola | placówka”).
+    Pomija wpisy bez profilu albo z nieznaną placówką; zgłasza je kontrola sprawdz_rezerwacje przy budowaniu."""
+    wynik = {}
+    for adres_profilu, kalendarz in KALENDARZE_OSOB.items():
+        plik = SRC / f"{adres_profilu}.html"
+        if not plik.exists():
+            continue
+        czesci = [x.strip() for x in wczytaj(plik)[0].get("osoba", "").split("|")]
+        if len(czesci) == 3 and czesci[2] in PLACOWKI:
+            wynik[adres_profilu] = {"nazwa": czesci[0], "placowka": czesci[2], "kalendarz": kalendarz}
+    return wynik
+
+
 def dane_dla_js():
-    """Placówki dla okna rejestracji w main.js (nazwa, numer wewnętrzny, kalendarz ProAssist)."""
+    """Placówki i specjaliści dla okna rejestracji w main.js (nazwa, numer wewnętrzny, kalendarz ProAssist)."""
     dane = {"firma": PROASSIST_FIRMA,
-            "placowki": {k: {"nazwa": p["krotko"], "wew": f'wew. {p["wew"]}', "v": p["proassist"]} for k, p in PLACOWKI.items()}}
+            "placowki": {k: {"nazwa": p["krotko"], "wew": f'wew. {p["wew"]}', "v": p["proassist"]} for k, p in PLACOWKI.items()},
+            "osoby": osoby()}
     return json.dumps(dane, ensure_ascii=False, separators=(",", ":"))
 
 

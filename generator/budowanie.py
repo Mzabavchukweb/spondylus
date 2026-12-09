@@ -6,10 +6,10 @@ import shutil
 import subprocess
 import sys
 
-from .konfiguracja import BLOG, DIST, PRZEKIEROWANIA, ROOT, SITE, SRC, USTAWIENIA, USUNIETE
+from .konfiguracja import BLOG, DIST, KALENDARZE_OSOB, PRZEKIEROWANIA, ROOT, SITE, SRC, USTAWIENIA, USUNIETE
 from .markdown import adres_md, mapa_tresci, strona_md
 from .seo import htaccess, konfiguracja_formularza, robots, rss, sitemap
-from .szablony import lista_wpisow, okruszki_html, strona, szablon_artykulu
+from .szablony import lista_wpisow, okruszki_html, osoby, strona, szablon_artykulu
 from .tresc import adres, bez_lamania, na_podglad, przetworz, wczytaj
 
 
@@ -178,6 +178,15 @@ def sprawdz_przekierowania(adresy):
     return bledy
 
 
+def sprawdz_rezerwacje(wyniki):
+    """Każdy przycisk zapisu do osoby (data-person) ma jej kalendarz, a każdy kalendarz ma profil z placówką z listy."""
+    bledy = sorted(f"{url}: data-person=\"{o}\" bez kalendarza w KALENDARZE_OSOB"
+                   for url, html in wyniki.items() for o in set(re.findall(r'data-person="([^"]+)"', html)) if o not in osoby())
+    bledy += [f"kalendarz {o}: brak profilu src/pages/{o}.html z metadanymi „osoba” i placówką z listy"
+              for o in KALENDARZE_OSOB if o not in osoby()]
+    return bledy
+
+
 def sprawdz_znaczniki(wyniki):
     """Znaczniki szablonu ({{…}}), których żaden etap nie przetworzył."""
     return sorted(f"{url}: {z}" for url, html in wyniki.items() for z in set(re.findall(r"\{\{[^}]{0,60}\}\}", html)))
@@ -198,6 +207,7 @@ def build():
     bledy += [f"kotwica bez celu: {b}" for b in sprawdz_kotwice(wyniki)]
     bledy += [f"nieprzetworzony znacznik: {b}" for b in sprawdz_znaczniki(wyniki)]
     bledy += sprawdz_przekierowania(set(wyniki))
+    bledy += sprawdz_rezerwacje(wyniki)
     if bledy:
         raise BladBudowania("\n  " + "\n  ".join(bledy))
 
