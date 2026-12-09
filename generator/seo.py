@@ -142,13 +142,9 @@ def rss(wpisy):
             f"{items}</channel></rss>\n")
 
 
-BOTY = ["Bingbot", "Googlebot"]
-
-
 def robots():
-    """robots.txt: wszystko poza /api/ (formularz) dozwolone; wyszukiwarki wpuszczone wprost."""
+    """robots.txt: wszystko poza /api/ (formularz) dozwolone dla wszystkich robotów."""
     return ("User-agent: *\nDisallow: /api/\n\n"
-            + "".join(f"User-agent: {b}\nAllow: /\nDisallow: /api/\n\n" for b in BOTY)
             + f"# Mapa treści: {SITE}/llms.txt (pełna treść: {SITE}/llms-full.txt)\n"
             + f"Sitemap: {SITE}/sitemap.xml\n")
 

@@ -20,28 +20,60 @@
     naPrzewiniecie();
   }
 
-  /* Wygląd paneli menu do porównania z klientem (etap 2): ?menu=lista albo ?menu=kafle, wybór zapamiętany w przeglądarce. */
+  /* Zakładki (strona główna: Oferta medyczna / Wyroby medyczne). Bez JS pasek zakładek jest ukryty i widać obie listy. */
+  $$('[role="tablist"]').forEach((lista) => {
+    const zakladki = $$('[role="tab"]', lista);
+    const pokaz = (wybrana, fokus = false) => zakladki.forEach((zakladka) => {
+      const aktywna = zakladka === wybrana;
+      zakladka.setAttribute('aria-selected', String(aktywna));
+      zakladka.tabIndex = aktywna ? 0 : -1;
+      document.getElementById(zakladka.getAttribute('aria-controls')).hidden = !aktywna;
+      if (aktywna && fokus) zakladka.focus();
+    });
+    zakladki.forEach((zakladka, i) => {
+      zakladka.addEventListener('click', () => pokaz(zakladka));
+      zakladka.addEventListener('keydown', (e) => {
+        const ostatnia = zakladki.length - 1;
+        const cel = { ArrowRight: i === ostatnia ? 0 : i + 1, ArrowLeft: i === 0 ? ostatnia : i - 1, Home: 0, End: ostatnia }[e.key];
+        if (cel === undefined) return;
+        e.preventDefault();
+        pokaz(zakladki[cel], true);
+      });
+    });
+    pokaz(zakladki.find((z) => z.getAttribute('aria-selected') === 'true') ?? zakladki[0]);
+    lista.hidden = false;
+  });
+
+  /* Wygląd paneli menu: domyślnie kafle, ?menu=lista włącza listę w jednej kolumnie (zapamiętane w przeglądarce, ?menu=kafle wraca). */
   try {
     const wybor = new URLSearchParams(location.search).get('menu');
     if (wybor === 'lista' || wybor === 'kafle') localStorage.setItem('menu', wybor);
-    html.dataset.menu = localStorage.getItem('menu') === 'lista' ? 'lista' : 'kafle';
-  } catch { html.dataset.menu = 'kafle'; }
+    if (localStorage.getItem('menu') === 'lista') html.dataset.menu = 'lista';
+  } catch { /* bez dostępu do pamięci przeglądarki zostaje wygląd domyślny */ }
 
-  /* Menu: rozwijane panele (Oferta medyczna, Wyroby medyczne, Dla pacjenta) */
+  /* Menu: rozwijane panele (Oferta medyczna, Wyroby medyczne, Dla pacjenta). Przycisk jest linkiem do strony zbiorczej,
+     JS zamienia kliknięcie w rozwinięcie panelu. Panel zamyka się po wyborze pozycji, kliknięciu obok, Esc i wyjściu fokusem. */
   const megaPrzyciski = $$('[data-mega]');
   const zamknijMega = (oprocz) => megaPrzyciski.forEach((przycisk) => {
     if (przycisk === oprocz) return;
     przycisk.setAttribute('aria-expanded', 'false');
     document.getElementById(przycisk.dataset.mega)?.classList.remove('is-open');
   });
-  megaPrzyciski.forEach((przycisk) => przycisk.addEventListener('click', () => {
+  megaPrzyciski.forEach((przycisk) => {
     const panel = document.getElementById(przycisk.dataset.mega);
     if (!panel) return;
-    const otworz = !panel.classList.contains('is-open');
-    zamknijMega(przycisk);
-    panel.classList.toggle('is-open', otworz);
-    przycisk.setAttribute('aria-expanded', String(otworz));
-  }));
+    przycisk.addEventListener('click', (e) => {
+      e.preventDefault();
+      const otworz = !panel.classList.contains('is-open');
+      zamknijMega(przycisk);
+      panel.classList.toggle('is-open', otworz);
+      przycisk.setAttribute('aria-expanded', String(otworz));
+    });
+    panel.addEventListener('click', (e) => { if (e.target.closest('a')) zamknijMega(); });
+    przycisk.parentElement.addEventListener('focusout', (e) => {
+      if (e.relatedTarget && !przycisk.parentElement.contains(e.relatedTarget)) zamknijMega();
+    });
+  });
   if (megaPrzyciski.length) {
     document.addEventListener('click', (e) => { if (!e.target.closest('.mega, [data-mega]')) zamknijMega(); });
     document.addEventListener('keydown', (e) => {

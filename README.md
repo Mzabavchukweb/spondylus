@@ -44,7 +44,7 @@ nieprzetworzonym znaczniku `{{…}}`, braku pliku grafiki lub obrazu udostępnia
 ### Metadane strony
 
 Na początku pliku w `src/pages` komentarze `<!-- klucz: wartość -->`:
-`title`, `desc`, `nav` (zaznaczenie w menu), `okruszki` (`Oferta=/oferta/ > Podologia`), `noindex`,
+`title`, `desc`, `nav` (grupa strony w llms.txt: `oferta`, `nfz`, `kadra`), `okruszki` (`Oferta=/oferta/ > Podologia`), `noindex`,
 `osoba` (`Imię | rola | klucz placówki` → schema Person/Physician), `placowka`, `og` (obraz udostępniania).
 Wpisy bloga dodatkowo: `h1`, `data`, `zmiana`, `zajawka` (tekst karty na liście wpisów).
 

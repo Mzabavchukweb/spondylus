@@ -6,38 +6,37 @@
 <section class="os">
   <div class="wrap">
     <div>
+      <p class="os__pasek"><span>Centrum medyczne</span><span>Rehabilitacja</span><span>Wyroby medyczne</span></p>
       <h1>Od diagnozy do sprawności ruchu.</h1>
       <p class="os__lead">Konsultacje, diagnostyka i rehabilitacja dopasowane do Twojego problemu. Pomagamy dobrać sprzęt medyczny i skorzystać z refundacji NFZ. W Szczecinie i Koszalinie.</p>
       <div class="os__cta">
         <button class="btn btn--primary" type="button" data-book>{{icon:calendar}}Umów wizytę</button>
         <a class="btn btn--ghost" href="tel:+48665035035">{{icon:phone}}665 035 035</a>
       </div>
-      <a class="os__ocena-m" href="https://www.google.com/maps/search/Spondylus+Szczecin+Koszalin" target="_blank" rel="noopener"><svg class="ocena__g" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-google"/></svg><b>4,6</b><span class="ocena__gw" role="img" aria-label="Ocena 4,6 na 5"><span style="width:92%"></span></span><span class="os__ocena-m-txt">132 opinie w Google</span></a>
+      <div class="os__oceny">
+        <a class="os__ocena-m" href="https://www.google.com/maps/search/Spondylus+Szczecin+Koszalin" target="_blank" rel="noopener"><svg class="ocena__g" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-google"/></svg><b>4,6</b><span class="ocena__gw" role="img" aria-label="Ocena 4,6 na 5"><span style="width:92%"></span></span><span class="os__ocena-m-txt">132 opinie w Google</span></a>
+        <a class="os__ocena-m" href="https://www.znanylekarz.pl/placowki/spondylus" target="_blank" rel="noopener"><span class="ocena__zl" aria-hidden="true">ZL</span><b>5,0</b><span class="ocena__gw" role="img" aria-label="Ocena 5,0 na 5"><span style="width:100%"></span></span><span class="os__ocena-m-txt">44 opinie na ZnanyLekarz</span></a>
+      </div>
     </div>
     <div class="os__media">
       <img src="/assets/img/hero-foto.webp" srcset="/assets/img/hero-foto-720.webp 900w, /assets/img/hero-foto.webp 1800w" sizes="(max-width: 960px) 100vw, 56vw" alt="Fizjoterapeutka Spondylus w rozmowie z pacjentem w gabinecie" width="1800" height="1200" fetchpriority="high">
-      <a class="os__karta" href="https://www.google.com/maps/search/Spondylus+Szczecin+Koszalin" target="_blank" rel="noopener">
-        <svg class="ocena__g" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-google"/></svg>
-        <span class="os__karta-nr">4,6</span>
-        <span class="os__karta-txt"><span class="ocena__gw" role="img" aria-label="Ocena 4,6 na 5"><span style="width:92%"></span></span><span>132 opinie w Google</span></span>
-      </a>
     </div>
   </div>
 </section>
 
-<section class="wozek" aria-label="Wózek inwalidzki z refundacją NFZ">
+<section class="szybkie" aria-label="Najczęściej wybierane">
   <div class="wrap">
-    <span class="wozek__ikona" aria-hidden="true">{{ilu:wozek}}</span>
-    <div class="wozek__txt"><b>Wózek, wkładki i obuwie z refundacją NFZ</b><span>Na zlecenie lekarza. Udział własny może pokryć PCPR, z wnioskiem pomożemy.</span></div>
-    <span class="wozek__nfz"><img src="/assets/img/nfz.webp" alt="Refundacja NFZ" width="142" height="57"></span>
-    <a class="btn btn--light" href="/refundacja/">Sprawdź, czy Ci przysługuje {{icon:arrow}}</a>
+    <a class="szybkie__poz" href="/wkladki-ortopedyczne/">{{ilu:wkladka}}<b>Badanie stóp i wkładki</b></a>
+    <a class="szybkie__poz" href="/rehabilitacja-2/">{{ilu:kolo-rehabilitacja}}<b>Rehabilitacja</b></a>
+    <a class="szybkie__poz" href="/konsultacje-lekarskie/">{{ilu:kolo-lekarze}}<b>Konsultacje lekarskie</b></a>
+    <a class="szybkie__poz" href="/wozki-inwalidzkie/">{{ilu:wozek}}<b>Wózki z NFZ</b></a>
   </div>
 </section>
 
 <section class="section section--soft" id="objawy">
   <div class="wrap">
     <div class="head2">
-      <h2>W czym możemy pomóc?</h2>
+      <h2>W czym możemy Ci pomóc?</h2>
       <p>Wybierz temat, który Cię dotyczy. Pokażemy Ci odpowiednią usługę lub specjalistę.</p>
     </div>
     <div class="objawy">
@@ -51,6 +50,52 @@
       <a class="objaw" href="/medycyna-sportowa/">{{fotka:assets/img/objawy/uraz.webp|Wracam do treningu po kontuzji, Medycyna sportowa i rehabilitacja}}<span class="objaw__txt"><b>Wracam do treningu po kontuzji</b><span>Medycyna sportowa i rehabilitacja</span></span></a>
     </div>
     <p class="objawy__nie">Nie ma tu Twojego problemu? Zadzwoń: <a href="tel:+48665035035">665 035 035</a>. Rejestracja dobierze specjalistę i najbliższy termin.</p>
+  </div>
+</section>
+
+<section class="section" id="oferta-i-wyroby">
+  <div class="wrap">
+    <div class="head2">
+      <h2>Jedno miejsce. Wiele sposobów pomocy.</h2>
+      <p>Od konsultacji i terapii po dobór wyrobów medycznych. Wybierz, czego teraz potrzebujesz.</p>
+    </div>
+    <div class="pomoc__zakladki" role="tablist" hidden aria-label="Oferta medyczna i wyroby medyczne">
+      <button type="button" role="tab" id="zakladka-oferta" aria-selected="true" aria-controls="panel-oferta">Oferta medyczna <span aria-hidden="true">06</span></button>
+      <button type="button" role="tab" id="zakladka-wyroby" aria-selected="false" aria-controls="panel-wyroby">Wyroby medyczne <span aria-hidden="true">08</span></button>
+    </div>
+    <div class="pomoc__panel" role="tabpanel" id="panel-oferta" aria-labelledby="zakladka-oferta">
+      <div class="pomoc"><a class="pomoc__karta" href="/rehabilitacja-2/"><span class="pomoc__ikona">{{icon:spine}}</span><b>Rehabilitacja i fizjoterapia</b><span>Terapia bólu, rehabilitacja po urazach i operacjach oraz powrót do codziennej aktywności.</span></a><a class="pomoc__karta" href="/konsultacje-lekarskie/"><span class="pomoc__ikona">{{icon:stethoscope}}</span><b>Konsultacje lekarskie</b><span>Ortopeda, neurolog i neurochirurg. Poznaj specjalistów i zakres konsultacji.</span></a><a class="pomoc__karta" href="/zakres-uslug-diagnostycznych/"><span class="pomoc__ikona">{{icon:scan}}</span><b>Diagnostyka postawy i stóp</b><span>Badanie postawy, stóp i chodu. Punkt wyjścia do terapii i doboru wkładek.</span></a><a class="pomoc__karta" href="/medycyna-sportowa/"><span class="pomoc__ikona">{{icon:run}}</span><b>Medycyna sportowa</b><span>Badania dla osób aktywnych i opieka przy powrocie do treningu.</span></a><a class="pomoc__karta" href="/dietetyka/"><span class="pomoc__ikona">{{icon:leaf}}</span><b>Dietetyka</b><span>Konsultacje żywieniowe dopasowane do zdrowia, stylu życia i aktywności.</span></a><a class="pomoc__karta" href="/medycyna-estetyczna/"><span class="pomoc__ikona">{{icon:sparkle}}</span><b>Medycyna estetyczna</b><span>Poznaj dostępne zabiegi i umów konsultację z naszym zespołem.</span></a></div>
+      <p class="pomoc__dopisek">Potrzebujesz pielęgnacji stóp? Poznaj także <a href="/podologia/">podologię</a>.</p>
+      <div class="pomoc__cta"><a class="btn btn--ghost" href="/oferta/">Wszystkie usługi i programy {{icon:arrow}}</a></div>
+    </div>
+    <div class="pomoc__panel" role="tabpanel" id="panel-wyroby" aria-labelledby="zakladka-wyroby">
+      <div class="pomoc pomoc--wyroby"><a class="pomoc__karta pomoc__karta--foto" href="/wkladki-i-obuwie/"><span class="pomoc__foto"><img src="/assets/img/produkty/insole-full-360.webp" alt="" width="270" height="360" loading="lazy"></span><b>Wkładki i obuwie</b><span>Wkładki indywidualne i seryjne, obuwie zdrowotne oraz rozwiązania dla osób z cukrzycą.</span><small>Na zdjęciu: przykładowe wkładki seryjne</small></a><a class="pomoc__karta pomoc__karta--foto" href="/ortezy-i-stabilizatory/"><span class="pomoc__foto"><img src="/assets/img/produkty/brace-knee-360.webp" alt="" width="267" height="360" loading="lazy"></span><b>Ortezy i stabilizatory</b><span>Dobór do wskazań, miejsca urazu i codziennej aktywności.</span><small>Na zdjęciu: przykładowa orteza kolana</small></a><a class="pomoc__karta pomoc__karta--foto" href="/wyroby-uciskowe/"><span class="pomoc__foto"><img src="/assets/img/produkty/compression-travel-360.webp" alt="" width="266" height="360" loading="lazy"></span><b>Wyroby uciskowe</b><span>Podkolanówki, pończochy i inne wyroby kompresyjne.</span><small>Na zdjęciu: podkolanówki profilaktyczne</small></a><a class="pomoc__karta pomoc__karta--foto" href="/wozki-inwalidzkie/"><span class="pomoc__foto"><img src="/assets/img/produkty/mobility-wheelchair-360.webp" alt="" width="360" height="360" loading="lazy"></span><b>Wózki, balkoniki i kule</b><span>Sprzęt wspierający poruszanie się w domu i poza nim.</span><small>Na zdjęciu: przykładowy wózek ręczny</small></a><a class="pomoc__karta pomoc__karta--foto" href="/lozka-rehabilitacyjne/"><span class="pomoc__foto"><img src="/assets/img/produkty/care-bed-360.webp" alt="" width="360" height="240" loading="lazy"></span><b>Łóżka i sprzęt do domu</b><span>Łóżka rehabilitacyjne, poduszki ortopedyczne, koncentratory tlenu i sprzęt do codziennej opieki.</span><small>Na zdjęciu: przykładowe łóżko rehabilitacyjne</small></a><a class="pomoc__karta pomoc__karta--foto" href="/produkty-chlonne/"><span class="pomoc__foto"><img src="/assets/img/produkty/absorbent-seni-360.webp" alt="" width="360" height="360" loading="lazy"></span><b>Produkty chłonne i stomijne</b><span>Zaopatrzenie stomijne oraz produkty do higieny i pielęgnacji.</span><small>Na zdjęciu: przykładowe pieluchomajtki</small></a>
+        <a class="pomoc__karta" href="/dobierz-sprzet/"><span class="pomoc__ikona">{{icon:search}}</span><b>Dobierz sprzęt do problemu</b><span>Zacznij od swojej potrzeby. Pomożemy znaleźć właściwą grupę produktów.</span></a>
+        <a class="pomoc__karta" href="/refundacja/"><span class="pomoc__ikona">{{icon:file-check}}</span><b>Refundacja NFZ i PFRON</b><span>Zlecenia, dokumenty i możliwości dofinansowania wyrobów medycznych.</span></a>
+      </div>
+      <div class="pomoc__cta"><a class="btn btn--ghost" href="/zaopatrzenie-medyczne/">Poznaj wyroby medyczne {{icon:arrow}}</a><a class="btn btn--ghost" href="https://spondylus-sklep.pl/" target="_blank" rel="noopener">Sklep internetowy<span class="sr-only"> (otwiera się w nowej karcie)</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section sekcja-refundacja" id="refundacja">
+  <div class="wrap">
+    <div class="nfz2__head">
+      <div>
+        <h2>Refundacja NFZ i dofinansowania</h2>
+        <p>Trzy kroki od zlecenia do odbioru. W każdym z nich pomożemy.</p>
+      </div>
+      <span class="nfz2__logo"><img src="/assets/img/nfz.webp" alt="Narodowy Fundusz Zdrowia" width="142" height="57"></span>
+    </div>
+    <ol class="nfz2">
+      <li><span class="nfz2__ikona">{{ilu:skierowanie}}<i>1</i></span><div><h3 class="kafel__t">Zlecenie i formalności</h3><p>Wyjaśnimy, jakie zlecenie i dokumenty są potrzebne do realizacji.</p></div></li>
+      <li><span class="nfz2__ikona">{{ilu:plan}}<i>2</i></span><div><h3 class="kafel__t">Dobór i koszty</h3><p>Dobierzemy wyrób do zlecenia i Twoich potrzeb. Potwierdzimy kwotę refundacji oraz ewentualną dopłatę.</p></div></li>
+      <li><span class="nfz2__ikona">{{ilu:wozek}}<i>3</i></span><div><h3 class="kafel__t">Odbiór wyrobu</h3><p>Ustalimy termin i miejsce odbioru. Pokażemy, jak korzystać z wyrobu.</p></div></li>
+    </ol>
+    <p class="nfz2__dopisek">Zakres refundacji zależy od wyrobu i Twoich uprawnień.</p>
+    <div class="nfz2__cta">
+      <a class="btn btn--primary" href="/refundacja/">Sprawdź zasady NFZ i PFRON {{icon:arrow}}</a>
+    </div>
   </div>
 </section>
 
@@ -77,34 +122,19 @@
         <span class="prog__opis">Konsultacje zaopatrzenia medycznego i akcje profilaktyczne dla seniorów.</span>
         <span class="prog__link">Poznaj program {{icon:arrow}}</span>
       </a>
-      <a class="prog__karta" href="/wkladki-ortopedyczne/">
+      <a class="prog__karta prog__karta--wkladki" href="/wkladki-ortopedyczne/">
         <span class="prog__obraz">{{ilu:wkladka}}</span>
         <span class="prog__dla">Badanie i dobór</span>
         <b class="prog__nazwa">Wkładki dobrane do Ciebie</b>
+        <span class="prog__liczba"><strong>15 000+</strong> indywidualnie dobranych wkładek</span>
         <span class="prog__opis">Wkładki indywidualne lub seryjne — odpowiednie rozwiązanie dobieramy po badaniu i rozmowie o Twoich potrzebach oraz preferencjach.</span>
-        <span class="prog__link">Poznaj możliwości doboru {{icon:arrow}}</span>
+        <span class="prog__link">Poznaj nasze wkładki {{icon:arrow}}</span>
       </a>
     </div>
   </div>
 </section>
 
-<section class="section section--soft proc-jasny" id="pierwsza-wizyta">
-  <div class="wrap">
-    <div class="proc-head">
-      <h2>Jak wygląda wizyta w Spondylus</h2>
-      <div><p>Od zapisu do kontroli efektów. Jeśli przychodzisz pierwszy raz, tu znajdziesz wszystko, co warto wiedzieć.</p></div>
-    </div>
-    <ol class="proc">
-      <li><span class="proc__nr">01</span>{{ilu:zapis}}<h3>Zapis</h3><p>Online w kalendarzu wybranej placówki albo pod numerem 665&nbsp;035&nbsp;035. Na wizytę prywatną skierowanie zwykle nie jest potrzebne.</p></li>
-      <li><span class="proc__nr">02</span>{{ilu:dokumenty}}<h3>Przygotowanie</h3><p>Zabierz wyniki badań (RTG, USG, rezonans), wypisy ze szpitala, zalecenia lekarza, listę leków i wygodny strój.</p></li>
-      <li><span class="proc__nr">03</span>{{ilu:diagnoza}}<h3>Diagnoza i plan</h3><p>Szukamy przyczyny problemu, nie tylko objawów. W trudniejszych przypadkach plan układa zespół: fizjoterapeuta i lekarz.</p></li>
-      <li><span class="proc__nr">04</span>{{ilu:kontrola}}<h3>Leczenie i kontrola</h3><p>Prowadzimy terapię i sprawdzamy efekty, także badaniem USG. Gdy trzeba, zmieniamy plan.</p></li>
-    </ol>
-    <p class="proc-stopka">{{icon:clock}}Nie możesz przyjść? Termin zmienisz albo odwołasz najpóźniej 24 godziny przed wizytą.</p>
-  </div>
-</section>
-
-<section id="zespol" class="section">
+<section id="zespol" class="section section--soft">
   <div class="wrap">
     <div class="head2">
       <h2>Poznaj naszych specjalistów</h2>
@@ -144,16 +174,24 @@
   </div>
 </section>
 
-<section class="section section--soft" id="opinie">
+<section class="section" id="opinie">
   <div class="wrap">
     <h2 class="sr-only">Opinie o Spondylus</h2>
     <div class="ti">
-      <a class="ti-podsum" href="https://www.google.com/maps/search/Spondylus+Szczecin+Koszalin" target="_blank" rel="noopener">
-        <b class="ti-podsum__ocena">DOSKONAŁY</b>
-        <span class="ocena__gw ti-gw--duze" role="img" aria-label="Średnia 4,6 na 5"><span style="width:92%"></span></span>
-        <span class="ti-podsum__ile">Na podstawie <b>132 opinii</b></span>
-        <span class="ti-google" aria-label="Google"><i class="g-niebieski">G</i><i class="g-czerwony">o</i><i class="g-zolty">o</i><i class="g-niebieski">g</i><i class="g-zielony">l</i><i class="g-czerwony">e</i></span>
-      </a>
+      <div class="ti-oceny">
+        <a class="ti-podsum" href="https://www.google.com/maps/search/Spondylus+Szczecin+Koszalin" target="_blank" rel="noopener">
+          <b class="ti-podsum__ocena">DOSKONAŁY</b>
+          <span class="ocena__gw ti-gw--duze" role="img" aria-label="Średnia 4,6 na 5"><span style="width:92%"></span></span>
+          <span class="ti-podsum__ile">Na podstawie <b>132 opinii</b></span>
+          <span class="ti-google" aria-label="Google"><i class="g-niebieski">G</i><i class="g-czerwony">o</i><i class="g-zolty">o</i><i class="g-niebieski">g</i><i class="g-zielony">l</i><i class="g-czerwony">e</i></span>
+        </a>
+        <a class="ti-podsum ti-podsum--zl" href="https://www.znanylekarz.pl/placowki/spondylus" target="_blank" rel="noopener">
+          <b class="ti-podsum__ocena">5,0</b>
+          <span class="ocena__gw ti-gw--duze" role="img" aria-label="Średnia 5,0 na 5"><span style="width:100%"></span></span>
+          <span class="ti-podsum__ile">Na podstawie <b>44 opinii</b></span>
+          <span class="ti-znanylekarz">ZnanyLekarz</span>
+        </a>
+      </div>
       <div class="ti-karuzela">
         <button class="ti-strzalka ti-strzalka--prev" type="button" aria-label="Poprzednie opinie" data-ti="-1">{{icon:chev}}</button>
         <div class="ti-tor" id="ti-tor" tabindex="0" aria-label="Opinie pacjentów, przewiń w bok">
@@ -170,6 +208,12 @@
         <button class="ti-wiecej" type="button" aria-expanded="false">Czytaj więcej</button>
       </article>
       <article class="ti-karta">
+        <div class="ti-karta__gora"><span class="ti-awatar" style="background:var(--zl)" aria-hidden="true">M</span><div><b>M.F.</b><span>grudzień 2026 · ZnanyLekarz</span></div><span class="ocena__zl ti-zl" aria-hidden="true">ZL</span></div>
+        <span class="ti-gw" role="img" aria-label="Ocena 5 na 5">★★★★★</span>
+        <p class="ti-tekst">Pana Doktora cechuje ogromna wiedza medyczna i doświadczenie. Szybka diagnoza, pozwala w szybki sposób zniwelować ból.</p>
+        <button class="ti-wiecej" type="button" aria-expanded="false">Czytaj więcej</button>
+      </article>
+      <article class="ti-karta">
         <div class="ti-karta__gora"><span class="ti-awatar" style="background:#1565c0" aria-hidden="true">M</span><div><b>Marcin K.</b><span>listopad 2026 · Szczecin, Pogodno</span></div><svg class="ti-g" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-google"/></svg></div>
         <span class="ti-gw" role="img" aria-label="Ocena 5 na 5">★★★★★</span>
         <p class="ti-tekst">Gorąco polecam gabinet Spondylus, a w szczególności fizjoterapeutę Tomasza Gnusa. Jego ogromna wiedza, profesjonalizm i indywidualne podejście do pacjenta zdziałały cuda dla mojego zdrowia. Atmosfera w gabinecie jest bardzo przyjemna, a ból minął już po pierwszej wizycie!</p>
@@ -179,6 +223,12 @@
         <div class="ti-karta__gora"><span class="ti-awatar" style="background:#c2185b" aria-hidden="true">M</span><div><b>M. S.</b><span>listopad 2026 · Szczecin, Pogodno</span></div><svg class="ti-g" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-google"/></svg></div>
         <span class="ti-gw" role="img" aria-label="Ocena 5 na 5">★★★★★</span>
         <p class="ti-tekst">Wizyta w punkcie zaopatrzenia medycznego Spondylus przy ul. Unii Lubelskiej 2b w Szczecinie to absolutny wzór profesjonalizmu. Od przekroczenia progu czuć, że najważniejszy jest człowiek, jego komfort, bezpieczeństwo oraz realna poprawa jakości życia. Zespół wykazał się anielską cierpliwością, ogromnym spokojem i życzliwością.</p>
+        <button class="ti-wiecej" type="button" aria-expanded="false">Czytaj więcej</button>
+      </article>
+      <article class="ti-karta">
+        <div class="ti-karta__gora"><span class="ti-awatar" style="background:var(--zl)" aria-hidden="true">E</span><div><b>Ewa L.</b><span>grudzień 2026 · ZnanyLekarz</span></div><span class="ocena__zl ti-zl" aria-hidden="true">ZL</span></div>
+        <span class="ti-gw" role="img" aria-label="Ocena 5 na 5">★★★★★</span>
+        <p class="ti-tekst">Wizyta odbyła sie w bardzo przyjaznej atmosferze. Zostałam zbadana i bardzo dokładnie poinformowana o możliwościach leczenia (przepuklina odcinka lędźwiowego kręgosłupa) polecam serdecznie</p>
         <button class="ti-wiecej" type="button" aria-expanded="false">Czytaj więcej</button>
       </article>
       <article class="ti-karta">
@@ -194,6 +244,12 @@
         <button class="ti-wiecej" type="button" aria-expanded="false">Czytaj więcej</button>
       </article>
       <article class="ti-karta">
+        <div class="ti-karta__gora"><span class="ti-awatar" style="background:var(--zl)" aria-hidden="true">J</span><div><b>J.G</b><span>grudzień 2026 · ZnanyLekarz</span></div><span class="ocena__zl ti-zl" aria-hidden="true">ZL</span></div>
+        <span class="ti-gw" role="img" aria-label="Ocena 5 na 5">★★★★★</span>
+        <p class="ti-tekst">Pan doktor wszystko wyjaśnił szczegółowo.Wizyta przebiegła ok.</p>
+        <button class="ti-wiecej" type="button" aria-expanded="false">Czytaj więcej</button>
+      </article>
+      <article class="ti-karta">
         <div class="ti-karta__gora"><span class="ti-awatar" style="background:#5d4037" aria-hidden="true">L</span><div><b>Lotta G.</b><span>październik 2026 · Szczecin, Pogodno</span></div><svg class="ti-g" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-google"/></svg></div>
         <span class="ti-gw" role="img" aria-label="Ocena 5 na 5">★★★★★</span>
         <p class="ti-tekst">Bardzo miła i fachowa obsługa. Byłam obsługiwana telefonicznie, a później na miejscu w punkcie przy Unii Lubelskiej przez Panią Emilię. Ogromny profesjonalizm i przesympatyczny, ciepły człowiek. Polecam!</p>
@@ -203,6 +259,13 @@
         <div class="ti-karta__gora"><span class="ti-awatar" style="background:#455a64" aria-hidden="true">M</span><div><b>Mariusz R.</b><span>listopad 2026 · Szczecin, Pogodno</span></div><svg class="ti-g" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-google"/></svg></div>
         <span class="ti-gw" role="img" aria-label="Ocena 5 na 5">★★★★★</span>
         <p class="ti-tekst">Bardzo dobra opieka, sympatyczna obsługa i znakomici lekarze. Polecam!</p>
+        <button class="ti-wiecej" type="button" aria-expanded="false">Czytaj więcej</button>
+      </article>
+      <article class="ti-karta">
+        <div class="ti-karta__gora"><span class="ti-awatar" style="background:var(--zl)" aria-hidden="true">M</span><div><b>MaMa</b><span>listopad 2026 · ZnanyLekarz</span></div><span class="ocena__zl ti-zl" aria-hidden="true">ZL</span></div>
+        <span class="ti-gw" role="img" aria-label="Ocena 5 na 5">★★★★★</span>
+        <p class="ti-tekst">Pan Doktor był bardzo miły i uczciwy. Nie było żadnej presji czasu ani uczucia niechęci od specjalisty. Lekarz potrafi wytłumaczyć i uspokoić pacjenta :)
+Szczerze polecam</p>
         <button class="ti-wiecej" type="button" aria-expanded="false">Czytaj więcej</button>
       </article>
       <article class="ti-karta">
@@ -218,6 +281,12 @@
         <button class="ti-wiecej" type="button" aria-expanded="false">Czytaj więcej</button>
       </article>
       <article class="ti-karta">
+        <div class="ti-karta__gora"><span class="ti-awatar" style="background:var(--zl)" aria-hidden="true">P</span><div><b>Paweł</b><span>listopad 2026 · ZnanyLekarz</span></div><span class="ocena__zl ti-zl" aria-hidden="true">ZL</span></div>
+        <span class="ti-gw" role="img" aria-label="Ocena 5 na 5">★★★★★</span>
+        <p class="ti-tekst">Wizyta punktualnie. Przyjazna atmosfera, uśmiech i życzliwość. Pomoc od ręki. Profesjonalizm na najwyższym poziomie. Polecam.</p>
+        <button class="ti-wiecej" type="button" aria-expanded="false">Czytaj więcej</button>
+      </article>
+      <article class="ti-karta">
         <div class="ti-karta__gora"><span class="ti-awatar" style="background:#6a1b9a" aria-hidden="true">A</span><div><b>Agata S.</b><span>Opinia z Google</span></div><svg class="ti-g" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-google"/></svg></div>
         <span class="ti-gw" role="img" aria-label="Ocena 5 na 5">★★★★★</span>
         <p class="ti-tekst">Z całego serca polecam fizjoterapeutę Pana Tomasza! Ogrom wiedzy i profesjonalizmu.</p>
@@ -227,6 +296,13 @@
         <div class="ti-karta__gora"><span class="ti-awatar" style="background:#c2185b" aria-hidden="true">I</span><div><b>Izabela L.</b><span>Opinia z Google</span></div><svg class="ti-g" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-google"/></svg></div>
         <span class="ti-gw" role="img" aria-label="Ocena 5 na 5">★★★★★</span>
         <p class="ti-tekst">Miałam okazję skorzystać z wizyty w Spondylus w Koszalinie z moim 2-letnim dzieckiem i jestem bardzo zadowolona. Fizjoterapeuta wykazał się ogromnym profesjonalizmem, a jednocześnie świetnym podejściem do małego pacjenta. Wizyta przebiegła w spokojnej i przyjaznej atmosferze, co jest bardzo ważne przy pracy z dziećmi. Specjalista wszystko dokładnie wyjaśnił, odpowiedział na moje pytania i pokazał, jak prawidłowo wykonywać ćwiczenia w domu. Zdecydowanie polecam to miejsce każdemu rodzicowi, widać duże doświadczenie, zaangażowanie i indywidualne podejście do dziecka.</p>
+        <button class="ti-wiecej" type="button" aria-expanded="false">Czytaj więcej</button>
+      </article>
+      <article class="ti-karta">
+        <div class="ti-karta__gora"><span class="ti-awatar" style="background:var(--zl)" aria-hidden="true">J</span><div><b>Joanna</b><span>listopad 2026 · ZnanyLekarz</span></div><span class="ocena__zl ti-zl" aria-hidden="true">ZL</span></div>
+        <span class="ti-gw" role="img" aria-label="Ocena 5 na 5">★★★★★</span>
+        <p class="ti-tekst">Pan Tomek to fizjoterapeuta godny zaufania. Wyróżnia go profesjonalizm, ogromne zaangażowanie oraz indywidualne podejście do pacjenta.
+Z pełnym przekonaniem polecam go każdemu, kto szuka świetnego specjalisty i profesjonalnej opieki.</p>
         <button class="ti-wiecej" type="button" aria-expanded="false">Czytaj więcej</button>
       </article>
       <article class="ti-karta">
@@ -241,42 +317,35 @@
         <p class="ti-tekst">Jestem bardzo zadowolona z usług w Spondylus. Trafiłam tutaj z polecenia. Koślawość stóp korygowana wkładkami robionymi na zamówienie. Choć trwa to długo, już po roku widać poprawę. Warto uzbroić się w cierpliwość. Istnieje również możliwość leczenia zapalenia rozcięgna podeszwowego. Kilka sesji i czuć wyraźną ulgę. Wraz z chłopakiem zapomnieliśmy o bólu towarzyszącemu po wstaniu z krzesła lub łóżka. Przystępne ceny. Duży wybór artykułów medycznych. Fachowa i sympatyczna obsługa oraz fizjoterapeuci. Polecam :)</p>
         <button class="ti-wiecej" type="button" aria-expanded="false">Czytaj więcej</button>
       </article>
+      <article class="ti-karta">
+        <div class="ti-karta__gora"><span class="ti-awatar" style="background:var(--zl)" aria-hidden="true">A</span><div><b>Arleta</b><span>październik 2026 · ZnanyLekarz</span></div><span class="ocena__zl ti-zl" aria-hidden="true">ZL</span></div>
+        <span class="ti-gw" role="img" aria-label="Ocena 5 na 5">★★★★★</span>
+        <p class="ti-tekst">Do Pana Tomasza trafiłam wiele lat temu dzięki mojej dobrej znajomej i do dziś jestem jej za to wdzieczna. W moim przypadku problemem zazwyczaj był odcinek lędźwiowy kręgosłupa. Do Pana Tomasza dzwonię i wiem, na 100%, że otrzymam pomoc. Zawsze trafioną. Ogromna wiedza, doswiadczenie, profesjonalizm i za każdym razem rozwiązany problem.  Dziś potrzebowałam pomocy po niefortunnej próbie założenia wenflonu w szpitalu. W szpitalu rozkładali ręce i patrzyli jak na natręta, a po kontakcie z Panem Tomaszem juz wiem, że bedzie dobrze, że ręka wróci do sprawności. Zawsze miły, otwarty, wytłumaczy każdy problem. Z jego wiedzy korzystałam ja i kilka osob z mojej rodziny. Polecam każdemu.</p>
+        <button class="ti-wiecej" type="button" aria-expanded="false">Czytaj więcej</button>
+      </article>
+      <article class="ti-karta">
+        <div class="ti-karta__gora"><span class="ti-awatar" style="background:var(--zl)" aria-hidden="true">E</span><div><b>Ela</b><span>październik 2026 · ZnanyLekarz</span></div><span class="ocena__zl ti-zl" aria-hidden="true">ZL</span></div>
+        <span class="ti-gw" role="img" aria-label="Ocena 5 na 5">★★★★★</span>
+        <p class="ti-tekst">Trafiłam do Pana Tomasza z przypadku. Potrzebowałam kogoś, kto przyjmuje blisko mojego domu i gdzie nie ma problemu z parkingiem. Myślałam, że wizyta będzie jednorazowa, bo byłam już u kilku fizjoterapeutów i zawsze było jakoś ale nie było doskonale. Pan Tomasz bardzo miło mnie zaskoczył swoim profesjonalizmem, zaangażowaniem i wspaniałym podejściem do pacjenta. Wizyta (dziś już 3) odbyła się punktualnie i w bardzo miłej atmosferze. Wiem, że będę wracać do Pana Tomasza i polecać wszystkim. Oprócz mnie, do zadowolonych pacjentek dołączyła moja córka.</p>
+        <button class="ti-wiecej" type="button" aria-expanded="false">Czytaj więcej</button>
+      </article>
+      <article class="ti-karta">
+        <div class="ti-karta__gora"><span class="ti-awatar" style="background:var(--zl)" aria-hidden="true">B</span><div><b>Beata</b><span>październik 2026 · ZnanyLekarz</span></div><span class="ocena__zl ti-zl" aria-hidden="true">ZL</span></div>
+        <span class="ti-gw" role="img" aria-label="Ocena 5 na 5">★★★★★</span>
+        <p class="ti-tekst">Bardzo polecam Pana Tomasza. Trafiłam pod jego skrzydła z silnym bólem kręgosłupa. Ogromna wiedza i zaangażowanie w leczenie. Fizjoterapeuta, który nie traktuje pacjenta jak kolejnego numerka w grafiku :)</p>
+        <button class="ti-wiecej" type="button" aria-expanded="false">Czytaj więcej</button>
+      </article>
+      <article class="ti-karta">
+        <div class="ti-karta__gora"><span class="ti-awatar" style="background:var(--zl)" aria-hidden="true">T</span><div><b>Tomasz R</b><span>październik 2026 · ZnanyLekarz</span></div><span class="ocena__zl ti-zl" aria-hidden="true">ZL</span></div>
+        <span class="ti-gw" role="img" aria-label="Ocena 5 na 5">★★★★★</span>
+        <p class="ti-tekst">Pan Tomasz bardzo profesjonalnie podszedł do problemu mojego syna. Szybko zdiagnozował kontuzje i ustawił plan rehabilitacji. Efekt zabiegów szybko przyniósł poprawę. Szczerze polecam.</p>
+        <button class="ti-wiecej" type="button" aria-expanded="false">Czytaj więcej</button>
+      </article>
         </div>
         <button class="ti-strzalka ti-strzalka--next" type="button" aria-label="Następne opinie" data-ti="1">{{icon:chev}}</button>
       </div>
     </div>
-    <p class="opinie__wiecej">Opinie z Google, stan na 6.12.2026. Więcej opinii pacjentów: <a href="https://www.google.com/maps/search/Spondylus+Szczecin+Koszalin" target="_blank" rel="noopener">Google</a> i <a href="https://www.znanylekarz.pl/placowki/spondylus" target="_blank" rel="noopener">ZnanyLekarz</a></p>
-  </div>
-</section>
-
-<section class="section section--soft" id="wyroby">
-  <div class="wrap">
-    <div class="head2">
-      <h2>Wyroby medyczne</h2>
-      <p>Poza wizytami prowadzimy zaopatrzenie medyczne: od wkładek i obuwia po wózki i łóżka rehabilitacyjne. Doradzimy w doborze, a przy części wyrobów pomożemy w refundacji NFZ.</p>
-    </div>
-    <ul class="linki-prog linki-prog--siatka"><li><a href="/wkladki-i-obuwie/">{{ilu:wkladka}}<b>Wkładki i obuwie</b><span>Wkładki indywidualne i seryjne, obuwie zdrowotne oraz rozwiązania dla osób z cukrzycą.</span></a></li><li><a href="/ortezy-i-stabilizatory/">{{ilu:sprzet}}<b>Ortezy i stabilizatory</b><span>Dobór do wskazań, miejsca urazu i codziennej aktywności.</span></a></li><li><a href="/wyroby-uciskowe/">{{ilu:kompresja}}<b>Wyroby uciskowe</b><span>Podkolanówki, pończochy i inne wyroby kompresyjne.</span></a></li><li><a href="/wozki-inwalidzkie/">{{ilu:wozek}}<b>Wózki, balkoniki i kule</b><span>Sprzęt wspierający poruszanie się w domu i poza nim.</span></a></li><li><a href="/lozka-rehabilitacyjne/">{{ilu:program-dom}}<b>Łóżka i sprzęt do domu</b><span>Łóżka rehabilitacyjne, poduszki ortopedyczne, koncentratory tlenu i sprzęt do codziennej opieki.</span></a></li><li><a href="/zaopatrzenie-medyczne/#pielegnacja">{{ilu:ikona-pakiet}}<b>Produkty chłonne i stomijne</b><span>Zaopatrzenie stomijne oraz produkty do higieny i pielęgnacji.</span></a></li><li><a href="/dobierz-sprzet/">{{ilu:kontrola}}<b>Dobierz sprzęt do problemu</b><span>Zacznij od swojej potrzeby. Pomożemy znaleźć właściwą grupę produktów.</span></a></li><li><a href="/refundacja/">{{ilu:dokumenty}}<b>Refundacja NFZ i PFRON</b><span>Zlecenia, dokumenty i możliwości dofinansowania wyrobów medycznych.</span></a></li></ul>
-    <div class="nfz2__cta"><a class="btn btn--ghost" href="/zaopatrzenie-medyczne/">Poznaj wyroby medyczne {{icon:arrow}}</a></div>
-  </div>
-</section>
-
-<section class="section" id="refundacja">
-  <div class="wrap">
-    <div class="nfz2__head">
-      <div>
-        <h2>Finansowanie wyrobów medycznych</h2>
-        <p>Trzy kroki od zlecenia do odbioru. W każdym z nich pomożemy.</p>
-      </div>
-      <span class="nfz2__logo"><img src="/assets/img/nfz.webp" alt="Narodowy Fundusz Zdrowia" width="142" height="57"></span>
-    </div>
-    <ol class="nfz2">
-      <li><span class="nfz2__ikona">{{ilu:skierowanie}}<i>1</i></span><div><h3 class="kafel__t">Zlecenie i formalności</h3><p>Wyjaśnimy, jakie zlecenie i dokumenty są potrzebne do realizacji.</p></div></li>
-      <li><span class="nfz2__ikona">{{ilu:plan}}<i>2</i></span><div><h3 class="kafel__t">Dobór i koszty</h3><p>Dobierzemy wyrób do zlecenia i Twoich potrzeb. Potwierdzimy kwotę refundacji oraz ewentualną dopłatę.</p></div></li>
-      <li><span class="nfz2__ikona">{{ilu:wozek}}<i>3</i></span><div><h3 class="kafel__t">Odbiór wyrobu</h3><p>Ustalimy termin i miejsce odbioru. Pokażemy, jak korzystać z wyrobu.</p></div></li>
-    </ol>
-    <div class="nfz2__cta">
-      <a class="btn btn--ghost" href="/refundacja/">Sprawdź zasady NFZ i PFRON {{icon:arrow}}</a>
-    </div>
+    <p class="opinie__wiecej">Opinie z Google (stan na 6.12.2026) i ZnanegoLekarza (stan na 9.12.2026). Więcej opinii pacjentów: <a href="https://www.google.com/maps/search/Spondylus+Szczecin+Koszalin" target="_blank" rel="noopener">Google</a> i <a href="https://www.znanylekarz.pl/placowki/spondylus" target="_blank" rel="noopener">ZnanyLekarz</a></p>
   </div>
 </section>
 
@@ -307,26 +376,6 @@
       <div class="onas-zaj__ilu" aria-hidden="true">{{ilu:scena-rodzina}}</div>
     </div>
   </div>
-</section>
-
-<section class="section faq-sekcja" id="pytania">
-  <div class="wrap faq">
-    <div class="faq__intro">
-      <h2>Zanim przyjdziesz na wizytę</h2>
-      <p>Wybierz placówkę i specjalistę. Zabierz dotychczasowe wyniki badań oraz wygodny strój. Resztę wyjaśnimy na miejscu.</p>
-      <div class="faq__kontakt">
-        <span>Nie ma tu Twojego pytania?</span>
-        <a class="faq__tel" href="tel:+48665035035">{{icon:phone}}665 035 035</a>
-        <small>Jedna infolinia dla wszystkich placówek</small>
-      </div>
-    </div>
-    <div class="faq__lista">
-      <details class="acc faq__item"><summary><span class="faq__q">Jak umówić wizytę?</span><span class="faq__ikona" aria-hidden="true"></span></summary><div class="acc__body"><p>Skorzystaj z przycisku „Umów wizytę” i wybierz placówkę albo zadzwoń na <a href="tel:+48665035035">665 035 035</a>. Rejestracja pomoże wybrać specjalistę.</p></div></details>
-      <details class="acc faq__item"><summary><span class="faq__q">Gdzie sprawdzę cenę wizyty?</span><span class="faq__ikona" aria-hidden="true"></span></summary><div class="acc__body"><p>W <a href="/cennik/">cenniku</a> znajdziesz przejście do usług i kalendarzy poszczególnych placówek. Cenę konkretnej usługi możesz też potwierdzić w rejestracji.</p></div></details>
-      <details class="acc faq__item"><summary><span class="faq__q">Jak dobrać wyrób medyczny?</span><span class="faq__ikona" aria-hidden="true"></span></summary><div class="acc__body"><p>Zobacz <a href="/zaopatrzenie-medyczne/">wyroby medyczne</a> lub skontaktuj się z nami. Doradzimy przy wyborze sprzętu i wyjaśnimy możliwości <a href="/refundacja/">refundacji</a>.</p></div></details>
-    </div>
-  </div>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Jak umówić wizytę?", "acceptedAnswer": {"@type": "Answer", "text": "Skorzystaj z przycisku „Umów wizytę” i wybierz placówkę albo zadzwoń na 665 035 035. Rejestracja pomoże wybrać specjalistę."}}, {"@type": "Question", "name": "Gdzie sprawdzę cenę wizyty?", "acceptedAnswer": {"@type": "Answer", "text": "W cenniku znajdziesz przejście do usług i kalendarzy poszczególnych placówek. Cenę konkretnej usługi możesz też potwierdzić w rejestracji."}}, {"@type": "Question", "name": "Jak dobrać wyrób medyczny?", "acceptedAnswer": {"@type": "Answer", "text": "Zobacz wyroby medyczne lub skontaktuj się z nami. Doradzimy przy wyborze sprzętu i wyjaśnimy możliwości refundacji."}}]}</script>
 </section>
 
 <section class="section pt-0 pb-0">

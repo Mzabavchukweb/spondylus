@@ -66,21 +66,9 @@ PLACOWKI = {
 
 
 
-OBSZARY = [
-    ("/rehabilitacja-2/", "spine", "Rehabilitacja i fizjoterapia", "Ortopedyczna, pooperacyjna i neurologiczna"),
-    ("/zakres-uslug-diagnostycznych/", "scan", "Diagnostyka postawy i stóp", "Postawa, stopy i diagnostyka sportowa"),
-    ("/medycyna-sportowa/", "run", "Medycyna sportowa", "Kontuzje i powrót do treningu"),
-    ("/konsultacje-lekarskie/", "stethoscope", "Konsultacje lekarskie", "Ortopeda, neurolog, neurochirurg"),
-    ("/dietetyka/", "leaf", "Dietetyka", "Kliniczna i sportowa, wsparcie terapii"),
-    ("/medycyna-estetyczna/", "sparkle", "Medycyna estetyczna", "Zabiegi pod opieką zespołu medycznego"),
-    ("/podologia/", "foot", "Podologia", "Pielęgnacja stóp, odciski, wrastające paznokcie"),
-    ("/zaopatrzenie-medyczne/", "crutch", "Zaopatrzenie medyczne", "Wkładki, obuwie i sprzęt, także z NFZ"),
-]
 
-
-
-# Menu (etap 2, mail klienta 8.12.2026): dwie wyróżnione zakładki z listą kategorii. Pozycja: adres, ikona (ikony.py),
-# nazwa, opis (teksty z /new/ klienta), obraz (piktogram z assets/img/ilu albo zdjęcie produktu z assets/img/produkty).
+# Menu: dwie wyróżnione zakładki z listą kategorii. Pozycja: adres, ikona (ikony.py),
+# nazwa, opis (teksty klienta), obraz (piktogram z assets/img/ilu albo zdjęcie produktu z assets/img/produkty).
 MENU_OFERTA = [
     ("/rehabilitacja-2/", "spine", "Rehabilitacja i fizjoterapia", "Terapia bólu, rehabilitacja po urazach i operacjach", "ilu/kolo-rehabilitacja"),
     ("/konsultacje-lekarskie/", "stethoscope", "Konsultacje lekarskie", "Ortopeda, neurolog i neurochirurg", "ilu/kolo-lekarze"),
@@ -100,6 +88,15 @@ MENU_WYROBY = [
     ("/produkty-chlonne/", "drop", "Produkty chłonne i stomijne", "Zaopatrzenie stomijne, higiena i pielęgnacja", "produkty/chlonne"),
     ("/dobierz-sprzet/", "search", "Dobierz sprzęt do problemu", "Zacznij od potrzeby, pomożemy wybrać", "ilu/diagnoza"),
     ("/zaopatrzenie-medyczne/", "grid", "Wszystkie wyroby", "Pełna lista wyrobów medycznych", None),
+]
+# Pozostałe pozycje menu (drugi rząd na komputerze); „Dla pacjenta” stoi przed ostatnią.
+MENU_LINKI = [
+    ("/refundacja/", "Refundacja NFZ i dofinansowania"),
+    ("/kadra/", "Nasza kadra"),
+    ("/kontakt/", "Placówki i kontakt"),
+    ("/cennik/", "Cennik"),
+    ("/o-nas/", "O nas"),
+    ("/#opinie", "Opinie pacjentów"),
 ]
 MENU_PACJENT = [
     ("/pierwsza-wizyta/", "Pierwsza wizyta"),
