@@ -1,12 +1,13 @@
 """Testy jednostkowe generatora: python3 -m unittest discover -s tests"""
 import pathlib
+import re
 import tempfile
 import unittest
 from unittest import mock
 
 from generator import seo, szablony, tresc
 from generator.budowanie import WYMAGANE_W_HTACCESS, sprawdz_kotwice, sprawdz_rezerwacje, sprawdz_znaczniki
-from generator.konfiguracja import KALENDARZE_OSOB, PLACOWKI
+from generator.konfiguracja import KALENDARZE_OSOB, PLACOWKI, USUNIETE
 
 
 class Adresy(unittest.TestCase):
@@ -77,6 +78,15 @@ class PlikiSerwisu(unittest.TestCase):
         for regula in WYMAGANE_W_HTACCESS:
             self.assertIn(regula, ht)
         self.assertIn("RewriteRule ^rejestracja/?$ /rejestracja-online/ [R=301,L]", ht)
+
+    def test_pliki_starego_wordpressa_sa_usuniete_a_formularze_i_zdjecia_nie(self):
+        def usuniety(adres):
+            return any(re.fullmatch(wzor + "/?", adres) for wzor in USUNIETE)
+        for adres in ["index.php", "index.php/blog/", "wp-cron.php", "wp-load.php", "wp-login.php", "xmlrpc.php", "wp-includes/version.php",
+                      "wp-content/plugins/wtyczka/plik.php", "readme.html", "license.txt"]:
+            self.assertTrue(usuniety(adres), adres)
+        for adres in ["api/kontakt.php", "wozki-na-nfz/api/lead.php", "wp-content/uploads/2024/05/zdjecie.jpg", "wp-includes/js/jquery/jquery.min.js", "blog/"]:
+            self.assertFalse(usuniety(adres), adres)
 
     def test_robots_wskazuje_mape(self):
         self.assertIn("Sitemap: https://spondylus.pl/sitemap.xml", seo.robots())

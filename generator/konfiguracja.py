@@ -175,6 +175,8 @@ PRZEKIEROWANIA = [
 
 
 USUNIETE = ["koszyk", "produkty", "zamowienie", "login", "kion", "membership-account(/.*)?", "wp-admin(/.*)?",
-            "wp-login\\.php", "xmlrpc\\.php", "wp-json(/.*)?", "author/.*", "tag/.*"]
+            "wp-json(/.*)?", "author/.*", "tag/.*",
+            # stary WordPress został na serwerze: jego pliki PHP nie mogą się uruchamiać (index.php i wp-cron.php startowały cały WordPress)
+            "index\\.php(/.*)?", "wp-[a-z-]+\\.php", "xmlrpc\\.php", "wp-(?:includes|content)/.*\\.php", "readme\\.html", "license\\.txt"]
 
 

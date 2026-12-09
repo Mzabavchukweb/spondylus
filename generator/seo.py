@@ -105,7 +105,7 @@ def htaccess():
              "RewriteRule ^$ /? [R=301,L]", "", "# przekierowania 301 ze starych adresów"]
     for stary, nowy in PRZEKIEROWANIA:
         linie.append(f"RewriteRule ^{stary}/?$ {nowy} [R=301,L]")
-    linie += ["", "# sklep, członkostwo i panel WordPressa: usunięte na stałe"]
+    linie += ["", "# sklep, członkostwo i pliki starego WordPressa: usunięte na stałe"]
     for u in USUNIETE:
         linie.append(f"RewriteRule ^{u}/?$ - [G,L]")
     linie += ["", "<IfModule mod_deflate.c>",
