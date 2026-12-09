@@ -34,6 +34,13 @@ def header(url):
             f'<span class="{klasa}-tekst"><b>{t}</b>{f"<span>{d}</span>" if z_opisem else ""}</span></a>'
             for h, i, t, d, o in lista)
 
+    def piktogram(nazwa, px, klasa=""):
+        """Ikona menu jako obraz (assets/img/ikony/menu-*.webp z narzedzia/grafiki.py), ozdobnik bez opisu."""
+        atr_klasy = f' class="{klasa}"' if klasa else ""
+        plik = f"/assets/img/ikony/menu-{nazwa}"
+        return (f'<img{atr_klasy} src="{plik}-44.webp" srcset="{plik}-44.webp 44w, {plik}-66.webp 66w" '
+                f'sizes="{px}px" alt="" width="{px}" height="{px}">')
+
     def rozwijane(href, id_, tresc, klasa=""):
         atr_klasy = f' class="{klasa}"' if klasa else ""
         return (f'<a{atr_klasy} href="{href}" aria-expanded="false" aria-controls="{id_}" '
@@ -51,7 +58,7 @@ def header(url):
     pacjent = "".join(f'<a href="{h}"{cur(h)}>{t}</a>' for h, t in MENU_PACJENT)
     *linki, opinie = MENU_LINKI
     drugi_rzad = "".join(
-        f'<a class="nav__refundacja" href="{h}"{cur(h)}>{icon("file-check")}{t}</a>' if h == "/refundacja/" else f'<a href="{h}"{cur(h)}>{t}</a>'
+        f'<a class="nav__refundacja" href="{h}"{cur(h)}>{piktogram("refundacja", 18)}{t}</a>' if h == "/refundacja/" else f'<a href="{h}"{cur(h)}>{t}</a>'
         for h, t in linki)
     szuflada = "".join(f'<a class="d-link" href="{h}"{cur(h)}>{t} {icon("chev-right")}</a>' for h, t in linki)
     return f'''
@@ -78,11 +85,11 @@ def header(url):
     <a class="header__logo" href="/" aria-label="Spondylus, strona główna"><img src="/assets/img/logo.webp" alt="Spondylus" width="312" height="97"></a>
     <nav class="nav nav--glowne" aria-label="Menu główne">
       <div class="nav__grupa">
-        {rozwijane("/oferta/", "menu-oferta", icon("stethoscope", "nav__piktogram") + "Oferta medyczna", "nav__wyroznione")}
+        {rozwijane("/oferta/", "menu-oferta", piktogram("oferta", 20, "nav__piktogram") + "Oferta medyczna", "nav__wyroznione")}
         {panel("menu-oferta", MENU_OFERTA, aside_oferta)}
       </div>
       <div class="nav__grupa">
-        {rozwijane("/zaopatrzenie-medyczne/", "menu-wyroby", icon("wozek", "nav__piktogram") + "Wyroby medyczne", "nav__wyroznione")}
+        {rozwijane("/zaopatrzenie-medyczne/", "menu-wyroby", piktogram("wyroby", 20, "nav__piktogram") + "Wyroby medyczne", "nav__wyroznione")}
         {panel("menu-wyroby", MENU_WYROBY, "")}
       </div>
     </nav>
@@ -109,8 +116,8 @@ def header(url):
   <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="drawer__top"><a class="drawer__logo" href="/"><img src="/assets/img/logo.webp" alt="Spondylus, strona główna" width="312" height="97"></a><button class="burger burger--zamknij" type="button" aria-label="Zamknij menu" data-drawer-close>{icon("close")}</button></div>
     <div class="drawer__tresc">
-      <details class="drawer__grupa" open><summary>{icon("stethoscope", "drawer__piktogram")}Oferta medyczna {icon("chev")}</summary><div class="drawer__pozycje">{pozycje(MENU_OFERTA, "drawer__poz", z_opisem=False)}</div></details>
-      <details class="drawer__grupa"><summary>{icon("wozek", "drawer__piktogram")}Wyroby medyczne {icon("chev")}</summary><div class="drawer__pozycje">{pozycje(MENU_WYROBY, "drawer__poz", z_opisem=False)}</div></details>
+      <details class="drawer__grupa" open><summary>{piktogram("oferta", 22, "drawer__piktogram")}Oferta medyczna {icon("chev")}</summary><div class="drawer__pozycje">{pozycje(MENU_OFERTA, "drawer__poz", z_opisem=False)}</div></details>
+      <details class="drawer__grupa"><summary>{piktogram("wyroby", 22, "drawer__piktogram")}Wyroby medyczne {icon("chev")}</summary><div class="drawer__pozycje">{pozycje(MENU_WYROBY, "drawer__poz", z_opisem=False)}</div></details>
       <nav class="drawer__nav" aria-label="Menu na telefonie">
         {szuflada}
         <details class="drawer__pacjent"><summary class="d-link">Dla pacjenta {icon("chev")}</summary><div>{pacjent}</div></details>

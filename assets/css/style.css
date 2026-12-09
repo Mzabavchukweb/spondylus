@@ -109,12 +109,12 @@ p { margin: 0; }
    html[data-menu="lista"] jedna kolumna z ikonami (ustawia main.js). */
 .header__rzad .nav--glowne { margin-left: 24px; margin-right: auto; gap: 8px; }
 .nav .nav__wyroznione { gap: 8px; padding: 10px 14px 10px 12px; border-radius: 10px; background: var(--brand-50); color: var(--brand-800); font-weight: 600; }
-.nav .nav__piktogram { width: 20px; height: 20px; color: var(--brand-600); }
+.nav .nav__piktogram { width: 20px; height: 20px; }
 .header .header__drugi .wrap { min-height: 46px; gap: 2px; }
 .nav--drugie { align-items: center; justify-content: center; }
 .nav--drugie > a, .nav--drugie .nav__grupa > a { padding: 8px 12px; font-size: 15px; }
 .nav--drugie .nav__refundacja { margin-right: 6px; color: var(--brand-800); font-weight: 600; }
-.nav--drugie .nav__refundacja svg { width: 18px; height: 18px; color: var(--brand-600); }
+.nav--drugie .nav__refundacja img { width: 18px; height: 18px; }
 
 /* Panele kategorii: kafle (domyślnie); treść w siatce strony, tekst pozycji w linii z logo */
 .mega__wnetrze { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; padding-block: 22px 24px; }
@@ -158,7 +158,7 @@ html[data-menu="lista"] .mega__poz-tekst b { font-size: 16px; font-weight: 500; 
 .drawer summary > svg:last-child { width: 20px; height: 20px; color: var(--brand-600); transition: transform .25s var(--ease); }
 .drawer details[open] > summary > svg:last-child { transform: rotate(180deg); }
 .drawer__grupa summary { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 2px; font-size: 18px; font-weight: 700; color: var(--ink); }
-.drawer__grupa summary .drawer__piktogram { width: 36px; height: 36px; padding: 7px; border-radius: 10px; background: var(--brand-50); color: var(--brand-600); }
+.drawer__grupa summary .drawer__piktogram { width: 36px; height: 36px; padding: 7px; border-radius: 10px; background: var(--brand-50); }
 .drawer__grupa summary > svg:last-child { margin-left: auto; }
 .drawer__pozycje { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 2px 0 16px; }
 .drawer__poz { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 10px 8px 6px; border-radius: 10px; background: var(--bg-soft); color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.25; text-decoration: none; }
