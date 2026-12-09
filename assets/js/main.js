@@ -12,10 +12,16 @@
   const zdarzenieGA = (...args) => { if (typeof window.gtag === 'function') window.gtag(...args); };
   const TELEFON = '665 035 035';
 
-  /* Nagłówek: linia pod spodem po przewinięciu */
+  /* Nagłówek po przewinięciu: linia pod spodem i niższy pierwszy rząd. Niższy nagłówek przesuwa stronę o 12 px, a przeglądarka
+     koryguje przewinięcie o tyle samo, więc przy jednym progu klasa przełączała się w kółko (drganie przy powrocie na górę).
+     Dwa progi z odstępem większym niż ta zmiana: włączenie po 60 px, wyłączenie poniżej 20 px. */
   const header = $('#header');
   if (header) {
-    const naPrzewiniecie = () => header.classList.toggle('is-scrolled', scrollY > 8);
+    let przewiniety = null;
+    const naPrzewiniecie = () => {
+      const teraz = przewiniety ? scrollY > 20 : scrollY > 60;
+      if (teraz !== przewiniety) header.classList.toggle('is-scrolled', (przewiniety = teraz));
+    };
     addEventListener('scroll', naPrzewiniecie, { passive: true });
     naPrzewiniecie();
   }
