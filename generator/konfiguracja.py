@@ -98,6 +98,9 @@ MENU_LINKI = [
     ("/o-nas/", "O nas"),
     ("/#opinie", "Opinie pacjentów"),
 ]
+# Kolejność usług w stopce (nazwy z MENU_OFERTA)
+STOPKA_OFERTA = ["/rehabilitacja-2/", "/zakres-uslug-diagnostycznych/", "/medycyna-sportowa/", "/konsultacje-lekarskie/",
+                 "/dietetyka/", "/medycyna-estetyczna/", "/podologia/"]
 MENU_PACJENT = [
     ("/pierwsza-wizyta/", "Pierwsza wizyta"),
     ("/#programy", "Programy i wsparcie"),

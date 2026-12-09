@@ -2,7 +2,7 @@
 import json
 
 from .ikony import icon
-from .konfiguracja import (EMAIL, GA4, GTM, MENU_LINKI, MENU_OFERTA, MENU_PACJENT, MENU_WYROBY, OG_DOMYSLNY, PLACOWKI,
+from .konfiguracja import (EMAIL, GA4, GTM, MENU_LINKI, MENU_OFERTA, MENU_PACJENT, MENU_WYROBY, OG_DOMYSLNY, PLACOWKI, STOPKA_OFERTA,
                            PROASSIST_FIRMA, PROGRAMY, ROOT, SITE, TELEFON, TELEFON_LINK, WERSJA, WERYFIKACJA)
 from .obrazy import IKONA_DOSTEPNOSCI, IKONA_TELEFONU
 from .seo import dane_strukturalne
@@ -47,11 +47,6 @@ def header(url):
         <p>Rejestracja dobierze specjalistę i najbliższy termin.</p>
         <a class="btn btn--primary btn--sm" href="{TELEFON_LINK}">{icon("phone")}{TELEFON}</a>
       </div>'''
-    aside_wyroby = f'''<div class="mega__aside">
-        <b>Wyrób z refundacją NFZ?</b>
-        <p>Pomożemy ze zleceniem, dokumentami i dofinansowaniem.</p>
-        <a class="btn btn--primary btn--sm" href="/refundacja/">{icon("file-check")}Refundacja NFZ</a>
-      </div>'''
     pacjent = "".join(f'<a href="{h}"{cur(h)}>{t}</a>' for h, t in MENU_PACJENT)
     *linki, opinie = MENU_LINKI
     drugi_rzad = "".join(f'<a href="{h}"{cur(h)}>{icon("file-check") if h == "/refundacja/" else ""}{t}</a>' for h, t in linki)
@@ -85,7 +80,7 @@ def header(url):
       </div>
       <div class="nav__grupa">
         {rozwijane("/zaopatrzenie-medyczne/", "menu-wyroby", icon("crutch", "nav__piktogram") + "Wyroby medyczne", "nav__wyroznione")}
-        {panel("menu-wyroby", MENU_WYROBY, aside_wyroby)}
+        {panel("menu-wyroby", MENU_WYROBY, "")}
       </div>
     </nav>
     <div class="header__actions">
@@ -132,6 +127,7 @@ def header(url):
 
 def footer():
     """Stopka, okno rejestracji online, panel dostępności, baner cookies, dane placówek dla main.js i skrypt."""
+    nazwy_oferty = {h: t for h, i, t, d, o in MENU_OFERTA}
     return f'''
 <footer class="footer">
   <div class="wrap">
@@ -148,7 +144,7 @@ def footer():
       </div>
       <div class="footer__kol">
         <details class="f-sekcja" open><summary><h2 class="f-title">Oferta</h2>{icon("chev")}</summary>
-        <ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h, i, t, d, o in MENU_OFERTA[:-1])}<li><a href="/zaopatrzenie-medyczne/">Zaopatrzenie medyczne</a></li></ul></details>
+        <ul>{"".join(f'<li><a href="{h}">{nazwy_oferty[h]}</a></li>' for h in STOPKA_OFERTA)}<li><a href="/zaopatrzenie-medyczne/">Zaopatrzenie medyczne</a></li></ul></details>
         <details class="f-sekcja" open><summary><h2 class="f-title">Programy</h2>{icon("chev")}</summary>
         <ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in PROGRAMY)}</ul></details>
       </div>
@@ -162,7 +158,6 @@ def footer():
           <li><a href="/refundacja/">Refundacja NFZ</a></li>
           <li><a href="/#opinie">Opinie pacjentów</a></li>
           <li><a href="/o-nas/">O nas</a></li>
-          <li><a href="/kontakt/">Kontakt</a></li>
           <li><a href="/blog/">Poradniki</a></li>
           <li><a href="https://spondylus-sklep.pl/" target="_blank" rel="noopener">Sklep internetowy<span class="sr-only"> (otwiera się w nowej karcie)</span></a></li>
           <li><a href="/rejestracja-online/">Rejestracja online</a></li>

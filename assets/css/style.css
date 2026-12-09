@@ -1099,7 +1099,6 @@ section:has(> .wrap > .cta-band) { margin-top: 0; }
 .nfz2 b { display: block; font-size: 20px; color: var(--ink); }
 .nfz2 p { margin-top: 6px; font-size: 16px; line-height: 1.55; color: var(--text); }
 .nfz2__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.nfz2__dopisek { margin-top: 18px; font-size: 16px; color: var(--text); }
 .sekcja-refundacja { background: var(--bg-wyrozniony); }  /* refundacja wyróżniona tłem na stronie głównej */
 .sekcja-refundacja .nfz2 li, .sekcja-refundacja .nfz2__logo { border-color: transparent; }
 @media (max-width: 860px) {
