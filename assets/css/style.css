@@ -22,7 +22,7 @@
   --brand-50:  #ebf6ee;
   --brand-100: #d5eedd;
   --bg-wyrozniony: #dff1e5;
-  --zl: #00796b;  /* kolor plakietki ZnanyLekarz, kontrast 5,3:1 na białym */
+  --zl: #00796b;  /* tło awatarów przy opiniach z ZnanyLekarz, kontrast 5,3:1 z białą literą */
   --ink:   #111a14;
   --bg:    #ffffff;
   --r-xl: 16px;
@@ -824,10 +824,9 @@ section:has(> .wrap > .cta-band) { margin-top: 0; }
 .ti-podsum__ile { font-size: 15px; color: var(--text); }
 .ti-oceny { display: grid; gap: 22px; }  /* podsumowania Google i ZnanyLekarz jedno pod drugim */
 .ti-podsum--zl { padding-top: 8px; }
-.ti-znanylekarz { font-size: 22px; font-weight: 800; letter-spacing: -.02em; color: var(--zl); }
-.ti-karta__gora .ti-zl { width: 20px; height: 20px; align-self: flex-start; color: #fff; font-size: 9px; }
-.ti-google { font-family: "Product Sans", Arial, sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
-.ti-google i { font-style: normal; }
+.ti-znanylekarz { width: 153px; height: 22px; }
+.ti-karta__gora .ti-zl { width: 20px; height: 20px; align-self: flex-start; }
+.ti-google { width: 92px; height: 30px; }
 .ti-karuzela { position: relative; min-width: 0; }
 .ti-tor { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 4); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 8px; }
 .ti-tor::-webkit-scrollbar { display: none; }
@@ -1470,7 +1469,7 @@ html.a11y-still .tel-btn::after { animation: none; opacity: 0; }
 .os__ocena-m b { font-size: 20px; color: var(--ink); letter-spacing: -.02em; }
 .os__ocena-m-txt { font-size: 15px; color: var(--muted); }
 .os__oceny { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 16px; }
-.ocena__zl { display: inline-grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 6px; background: var(--zl); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .02em; }
+.ocena__zl { width: 22px; height: 22px; flex: none; }
 /* Pasek nad hasłem jak okruszki: drobny szary tekst, ukośniki tylko wizualnie */
 .os__pasek { margin-bottom: 14px; color: var(--muted); font-size: 14px; }
 .os__pasek span + span::before { content: "/"; content: "/" / ""; margin-inline: 8px; color: var(--line); }
@@ -2116,10 +2115,6 @@ a.dzis__nazwa { color: var(--brand-600); text-decoration: none; }
 .lead-18 { margin-top: 14px; font-size: 18px; max-width: 42ch; }
 .page-hero.page-hero--profil { padding-bottom: 40px; }
 .profile__imie { font-size: 30px; margin-top: 4px; }
-.g-niebieski { color: #4285f4; }
-.g-czerwony { color: #ea4335; }
-.g-zolty { color: #fbbc05; }
-.g-zielony { color: #34a853; }
 
 /* Strona główna: szybkie przejścia pod hero i „Jedno miejsce” (oferta i wyroby w zakładkach) */
 /* Cztery najczęstsze ścieżki tuż pod hero */
