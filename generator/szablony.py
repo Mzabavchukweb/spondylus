@@ -50,7 +50,9 @@ def header(url):
       </div>'''
     pacjent = "".join(f'<a href="{h}"{cur(h)}>{t}</a>' for h, t in MENU_PACJENT)
     *linki, opinie = MENU_LINKI
-    drugi_rzad = "".join(f'<a href="{h}"{cur(h)}>{icon("file-check") if h == "/refundacja/" else ""}{t}</a>' for h, t in linki)
+    drugi_rzad = "".join(
+        f'<a class="nav__refundacja" href="{h}"{cur(h)}>{icon("file-check")}{t}</a>' if h == "/refundacja/" else f'<a href="{h}"{cur(h)}>{t}</a>'
+        for h, t in linki)
     szuflada = "".join(f'<a class="d-link" href="{h}"{cur(h)}>{t} {icon("chev-right")}</a>' for h, t in linki)
     return f'''
 <a class="sr-only" href="#tresc">Przejdź do treści</a>
@@ -80,7 +82,7 @@ def header(url):
         {panel("menu-oferta", MENU_OFERTA, aside_oferta)}
       </div>
       <div class="nav__grupa">
-        {rozwijane("/zaopatrzenie-medyczne/", "menu-wyroby", icon("crutch", "nav__piktogram") + "Wyroby medyczne", "nav__wyroznione")}
+        {rozwijane("/zaopatrzenie-medyczne/", "menu-wyroby", icon("wozek", "nav__piktogram") + "Wyroby medyczne", "nav__wyroznione")}
         {panel("menu-wyroby", MENU_WYROBY, "")}
       </div>
     </nav>
@@ -108,7 +110,7 @@ def header(url):
     <div class="drawer__top"><a class="drawer__logo" href="/"><img src="/assets/img/logo.webp" alt="Spondylus, strona główna" width="312" height="97"></a><button class="burger burger--zamknij" type="button" aria-label="Zamknij menu" data-drawer-close>{icon("close")}</button></div>
     <div class="drawer__tresc">
       <details class="drawer__grupa" open><summary>{icon("stethoscope", "drawer__piktogram")}Oferta medyczna {icon("chev")}</summary><div class="drawer__pozycje">{pozycje(MENU_OFERTA, "drawer__poz", z_opisem=False)}</div></details>
-      <details class="drawer__grupa"><summary>{icon("crutch", "drawer__piktogram")}Wyroby medyczne {icon("chev")}</summary><div class="drawer__pozycje">{pozycje(MENU_WYROBY, "drawer__poz", z_opisem=False)}</div></details>
+      <details class="drawer__grupa"><summary>{icon("wozek", "drawer__piktogram")}Wyroby medyczne {icon("chev")}</summary><div class="drawer__pozycje">{pozycje(MENU_WYROBY, "drawer__poz", z_opisem=False)}</div></details>
       <nav class="drawer__nav" aria-label="Menu na telefonie">
         {szuflada}
         <details class="drawer__pacjent"><summary class="d-link">Dla pacjenta {icon("chev")}</summary><div>{pacjent}</div></details>
