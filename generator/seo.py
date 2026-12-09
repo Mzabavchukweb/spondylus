@@ -82,7 +82,12 @@ def dane_strukturalne(m, url, body):
 
 def htaccess():
     """.htaccess serwera: https bez www, ukośnik na końcu, 301 ze starych adresów, 410 usuniętych, cache, nagłówki."""
-    linie = ["# Wygenerowane przez build.py. Nie edytować ręcznie.", "Options -Indexes", "DirectoryIndex index.html",
+    linie = ["# Wygenerowane przez build.py. Nie edytować ręcznie.",
+             # serwer cyber_Folks: PHP 8.4 dla formularza (api/) i ochrona plików WordPressa, który zostaje na serwerze (wp-config.php z hasłami bazy)
+             "AddHandler application/x-httpd-php84 php",
+             "<Files wp-config.php>", "    Require all denied", "</Files>",
+             '<FilesMatch "^\\.(ht|user\\.ini)|^debug\\.log$">', "    Require all denied", "</FilesMatch>", "",
+             "Options -Indexes", "DirectoryIndex index.html",
              "ErrorDocument 404 /404.html", "AddDefaultCharset utf-8", "AddType text/markdown;charset=utf-8 .md", "AddType text/plain;charset=utf-8 .txt", "", "RewriteEngine On",
              "# Booksy podologa w Koszalinie (reguła klienta, 302 bez parametrów, bez cache)",
              "RewriteRule ^podolog-koszalin/?$ https://booksy.com/pl-pl/358403_spondylus-podolog_podologia_19501_koszalin [R=302,L,QSD]",
