@@ -62,7 +62,7 @@ def nowa_karta(html):
 
 def na_podglad(html):
     """Wersja do podglądu na GitHub Pages: adresy z prefiksem, noindex, znacznik dla formularza."""
-    html = re.sub(r'((?:href|src|action|data-src)=")/(?!/)', rf"\1{USTAWIENIA.podglad}/", html)
+    html = re.sub(r'((?:href|src|action|data-src|poster)=")/(?!/)', rf"\1{USTAWIENIA.podglad}/", html)
     html = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + re.sub(r'(^|,\s*)/(?!/)', rf"\1{USTAWIENIA.podglad}/", m.group(1)) + '"', html)
     html = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex, nofollow">', html, count=1)
     return html.replace("<body", '<body data-podglad="1"', 1)
@@ -88,11 +88,11 @@ def odcisk(sciezka):
 
 
 def odciski_zasobow(html):
-    """Dopisuje ?v=skrót do adresów obrazów i dokumentów z /assets/img/ (src, srcset, href, content)."""
+    """Dopisuje ?v=skrót do adresów obrazów, dokumentów i filmów z /assets/img/ i /assets/video/ (src, srcset, href, content, poster)."""
     def zamien(m):
         v = odcisk(m.group(1))
         return f"{m.group(1)}?v={v}" if v else m.group(1)
-    return re.sub(r"(/assets/img/[\w./-]+\.(?:webp|png|jpe?g|svg|gif|pdf))(?![?\w])", zamien, html)
+    return re.sub(r"(/assets/(?:img|video)/[\w./-]+\.(?:webp|png|jpe?g|svg|gif|pdf|mp4))(?![?\w])", zamien, html)
 
 
 def adres_formularza(p):

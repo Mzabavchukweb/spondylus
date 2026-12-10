@@ -6,7 +6,7 @@ Statyczna strona centrum medycznego Spondylus (Szczecin, Koszalin). Źródła w 
 ## Wymagania
 
 - Python 3.11+ i `pip install -r requirements.txt` (Pillow: wymiary ilustracji).
-- Do kontroli dostępności: Node 22, `npm ci` i `npx playwright install chromium`.
+- Do kontroli dostępności: Node 22, `npm ci` i `npx playwright install chromium`; do `npm run odbior` zainstalowany Google Chrome (odtwarza H.264).
 
 ## Polecenia
 
@@ -17,6 +17,7 @@ npm test                             # testy jednostkowe generatora (tests/)
 npm run seo                          # tytuły, opisy, H1, canonical, JSON-LD, alt i wymiary obrazów
 npm run wcag                         # WCAG 2.2 AA (axe-core) na wszystkich stronach, telefon i komputer
 npm run check                        # wszystko powyżej po kolei
+npm run odbior                       # zgoda na cookies i film na /wkladki-ortopedyczne/ w Google Chrome (sieć Google przechwycona)
 python3 -m http.server 8790 --directory dist   # podgląd lokalny
 ```
 
@@ -36,9 +37,9 @@ nieprzetworzonym znaczniku `{{…}}`, braku pliku grafiki lub obrazu udostępnia
 | `generator/markdown.py` | Wersje Markdown stron i `llms.txt` / `llms-full.txt` dla wyszukiwarek. |
 | `generator/obrazy.py` | Znaczniki grafik w treści (brak pliku = błąd budowania). |
 | `generator/budowanie.py` | Kolejność kroków budowania i kontrole wyniku. |
-| `assets/` | CSS (jeden plik, opis układu w nagłówku), JS, fonty (lokalnie), obrazy WebP. |
+| `assets/` | CSS (jeden plik, opis układu w nagłówku), JS, fonty (lokalnie), obrazy WebP, filmy (`video/`). |
 | `static/` | Pliki kopiowane bez zmian: formularz `api/kontakt.php`, favicon, plik weryfikacji Search Console. |
-| `narzedzia/` | `kontrola_seo.py`, `wcag.mjs`, `grafiki.py` (konwersja nowych zdjęć do WebP), `portrety.py` i `wytnij.swift` (wycinanie portretów, macOS). |
+| `narzedzia/` | `kontrola_seo.py`, `wcag.mjs`, `odbior.mjs` (zgoda na cookies i film w Google Chrome), `grafiki.py` (konwersja nowych zdjęć do WebP), `portrety.py` i `wytnij.swift` (wycinanie portretów, macOS). |
 | `tests/` | Testy generatora (`unittest`, bez zależności). |
 
 ### Metadane strony
@@ -74,8 +75,18 @@ przekierowuje na `/kontakt/wyslano/` albo `/kontakt/nie-wyslano/`.
 
 ## Pomiar
 
-GA4 `G-YJRR4EB0F8` i GTM `GTM-PB32PJXN` jak na starej stronie, Consent Mode v2 (domyślnie brak zgody, baner w stopce).
-Jeśli kontener GTM ma też tag GA4, odsłony liczą się podwójnie: wtedy zostawić tylko jeden z nich.
+Zgodnie z polityką prywatności (punkt 4). W HTML nie ma żadnego skryptu ani `noscript` Google; stopka podaje tylko JSON `#pomiar`
+(wersja zgody, liczba dni, identyfikator GA4). `main.js` ładuje GA4 `G-YJRR4EB0F8` (gtag.js) dopiero po kliknięciu „Akceptuję statystyki”.
+Zgoda włącza tylko `analytics_storage`; `ad_*` zostają zawsze `denied`, sygnały Google są wyłączone. Cookies `_ga` i `_ga_*` wygasają
+razem ze zgodą (`cookie_expires` = czas do jej wygaśnięcia, `cookie_update: false`), więc kolejne wizyty ich nie przedłużają.
+Zapis w localStorage to `spondylus-consent` = `{v, wybor, zapisano, wygasa}`. Wygasa po 180 dniach; stary `spondylus-cookies` nie liczy się jako zgoda.
+Cofnięcie przyciskiem „Ustawienia cookies” w stopce zatrzymuje GA, usuwa `_ga`/`_ga_*`, zapisuje odmowę i odświeża stronę.
+Zdarzenia z kodu: `click_tel` i `click_mail` (nazwy z dawnego kontenera GTM, parametr `miejsce` bez numeru i adresu) oraz `generate_lead`
+po udanej wysyłce formularza, bez treści pól. Odsłony, przewinięcie i interakcje z formularzem zbiera pomiar rozszerzony ustawiony w GA4.
+Kontener GTM `GTM-PB32PJXN` ze starej strony nie jest ładowany: miał tylko te dwa kliknięcia i `form_send` z formularza Contact Form 7,
+więc dublowałby zdarzenia. Polityka prywatności wymienia jeszcze GTM; jej aktualizację uzgadnia właściciel strony.
+Podgląd (`--podglad`, np. `/new`) działa bez pomiaru (JSON bez GA4) i zapisuje wybór osobno w `spondylus-consent-preview`.
+Odbiór w Google Chrome: `python3 build.py && npm run odbior`. Sieć Google obsługuje lokalna atrapa, a ProAssist jest zablokowany.
 
 ## CI
 

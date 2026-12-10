@@ -1,9 +1,12 @@
 """Testy jednostkowe generatora: python3 -m unittest discover -s tests"""
+import json
 import pathlib
 import re
 import tempfile
 import unittest
 from unittest import mock
+
+from PIL import Image
 
 from generator import seo, szablony, tresc
 from generator.budowanie import WYMAGANE_W_HTACCESS, sprawdz_kotwice, sprawdz_rezerwacje, sprawdz_znaczniki
@@ -110,6 +113,78 @@ class Szablony(unittest.TestCase):
 
     def test_przyciski_okna_bez_blokow_w_srodku(self):
         self.assertNotRegex(szablony.footer(), r"<button[^>]*>(?:(?!</button>).)*<div", "w <button> nie może być <div>")
+
+
+class Pomiar(unittest.TestCase):
+    """Zgoda na statystyki: nic z Google w HTML przed zgodą, bez noscript, podgląd bez pomiaru."""
+    M = {"title": "T", "desc": "D"}
+
+    @staticmethod
+    def dane_pomiaru(stopka):
+        return json.loads(re.search(r'<script type="application/json" id="pomiar">(.*?)</script>', stopka).group(1))
+
+    def test_head_bez_skryptow_google_i_noscript(self):
+        html = szablony.head(self.M, "/wkladki-ortopedyczne/", [])
+        for zakazane in ("googletagmanager", "gtag(", "dataLayer", "<noscript", "ns.html", "G-YJRR4EB0F8", "GTM-PB32PJXN"):
+            self.assertNotIn(zakazane, html)
+
+    def test_stopka_nie_laduje_google_tylko_podaje_konfiguracje(self):
+        with mock.patch.object(szablony.USTAWIENIA, "podglad", ""):
+            stopka = szablony.footer()
+        self.assertNotIn("googletagmanager", stopka)
+        self.assertNotIn("<noscript", stopka)
+        self.assertEqual(self.dane_pomiaru(stopka), {"ga4": "G-YJRR4EB0F8", "wersja": 2, "dni": 180}, "jedno wdrożenie GA4, bez GTM")
+
+    def test_podglad_bez_identyfikatora_ga4(self):
+        with mock.patch.object(szablony.USTAWIENIA, "podglad", "/new"):
+            stopka = szablony.footer()
+        self.assertEqual(self.dane_pomiaru(stopka), {"wersja": 2, "dni": 180})
+        self.assertNotIn("G-YJRR4EB0F8", stopka)
+
+    def test_baner_bez_reklam_i_z_przyciskiem_w_stopce(self):
+        stopka = szablony.footer()
+        self.assertNotIn("statystyk odwiedzin i reklam", stopka)
+        self.assertIn("bez reklam", stopka)
+        self.assertIn("data-cookies-open", stopka)
+        self.assertIn("data-cookies-nie", stopka)
+
+    def test_main_js_zgoda(self):
+        js = (pathlib.Path(__file__).resolve().parent.parent / "assets/js/main.js").read_text(encoding="utf-8")
+        self.assertIn("'spondylus-consent-preview' : 'spondylus-consent'", js)
+        self.assertIn("localStorage.removeItem('spondylus-cookies')", js)
+        self.assertNotIn("localStorage.getItem('spondylus-cookies')", js)
+        self.assertNotIn("ad_storage: 'granted'", js)
+        self.assertNotIn("'granted', ad_", js)
+        self.assertIn("cookie_update: false", js)
+        self.assertNotIn("gtm.js", js)
+        self.assertIn("location.reload()", js)
+        self.assertIn("ga-disable-", js)
+        self.assertRegex(js, r"_ga\(_\.\+\)\?")
+
+
+class Film(unittest.TestCase):
+    def test_film_w_karcie_wkladek_indywidualnych(self):
+        root = pathlib.Path(__file__).resolve().parent.parent
+        strona = (root / "src/pages/wkladki-ortopedyczne.html").read_text(encoding="utf-8")
+        karta = strona.split('id="wkladki-indywidualne"')[1].split('id="wkladki-seryjne"')[0]
+        self.assertIn('src="/assets/video/wkladka-projekt-i-druk.mp4"', karta)
+        self.assertIn('poster="/assets/video/wkladka-projekt-i-druk-poster.webp"', karta)
+        self.assertRegex(karta, r"<video[^>]* controls[^>]*>")
+        self.assertNotRegex(karta, r"<video[^>]* autoplay")
+        self.assertNotIn("wyroby/wkladki-ortopedyczne.webp", karta)
+        self.assertTrue((root / "assets/video/wkladka-projekt-i-druk.mp4").is_file())
+        with Image.open(root / "assets/video/wkladka-projekt-i-druk-poster.webp") as plakat:  # plakat ma wymiary filmu (480×500)
+            self.assertIn(f'width="{plakat.width}" height="{plakat.height}"', karta, "wymiary <video> jak plik: miejsce bez przesunięcia układu")
+
+    def test_film_i_plakat_z_odciskiem_tresci(self):
+        wynik = tresc.odciski_zasobow('<video src="/assets/video/wkladka-projekt-i-druk.mp4" poster="/assets/video/wkladka-projekt-i-druk-poster.webp">')
+        self.assertRegex(wynik, r'src="/assets/video/wkladka-projekt-i-druk\.mp4\?v=[0-9a-f]{8}"')
+        self.assertRegex(wynik, r'poster="/assets/video/wkladka-projekt-i-druk-poster\.webp\?v=[0-9a-f]{8}"')
+
+    def test_podglad_prefiksuje_poster(self):
+        with mock.patch.object(tresc.USTAWIENIA, "podglad", "/new"):
+            wynik = tresc.na_podglad('<head></head><body><video src="/assets/video/a.mp4" poster="/assets/video/a.webp"></video></body>')
+        self.assertIn('poster="/new/assets/video/a.webp"', wynik)
 
 
 class Kontrole(unittest.TestCase):

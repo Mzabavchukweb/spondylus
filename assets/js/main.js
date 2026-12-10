@@ -1,6 +1,6 @@
 /* Spondylus: zachowania interfejsu, bez zależności.
    Moduły: nagłówek, menu, okna modalne (szuflada, rejestracja), opinie, kadra, spis treści, formularz,
-   panel dostępności, stopka, akordeony, godziny otwarcia, zgoda na cookies. */
+   panel dostępności, stopka, akordeony, godziny otwarcia, film z plakatem, zdarzenia kontaktu, zgoda na cookies. */
 (() => {
   'use strict';
 
@@ -405,22 +405,133 @@
     setInterval(odswiez, 60000);
   }
 
-  /* Zgoda na cookies (Consent Mode v2): pomiar i reklamy dopiero po zgodzie */
+  /* Film z plakatem i preload="none" (karta wkładek indywidualnych): Chrome nie startuje go kliknięciem w plakat, dopóki nic
+     nie wczytał (działa tylko mały przycisk na pasku). Po domyślnej obsłudze kliknięcia sprawdzamy, czy film nadal stoi:
+     przeglądarki, które startują same, nie dostają drugiego przełączenia. Po wczytaniu kliknięcia obsługuje już przeglądarka. */
+  $$('video[controls][preload="none"]').forEach((film) => film.addEventListener('click', () => {
+    if (film.readyState) return;
+    setTimeout(() => { if (film.paused && !film.readyState) film.play().catch(() => {}); });
+  }));
+
+  /* Kliknięcia telefonu i e-maila jako zdarzenia statystyk (tylko gdy pomiar działa po zgodzie). Bez numeru, adresu
+     i treści: wyłącznie miejsce na stronie. Formularz wysyła wyżej samo generate_lead, bez pól formularza. */
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (!link) return;
+    const miejsce = link.closest('.topbar, header, footer, #booking, .drawer, .tel-btn, main');
+    const nazwa = !miejsce ? 'inne' : miejsce.id === 'booking' ? 'rejestracja' : miejsce.classList.contains('drawer') ? 'menu'
+      : miejsce.classList.contains('tel-btn') ? 'przycisk' : miejsce.classList.contains('topbar') ? 'pasek' : miejsce.tagName.toLowerCase();
+    zdarzenieGA('event', link.href.startsWith('tel:') ? 'click_tel' : 'click_mail', { miejsce: nazwa });
+  }, true);
+
+  /* Zgoda na statystyki (polityka prywatności, punkt 4). Przed zgodą, po odmowie, po cofnięciu i bez JS nic nie łączy się
+     z Google: gtag.js ładujemy dopiero tutaj. Reklamy zawsze wyłączone (ad_* denied).
+     Zapis: localStorage „spondylus-consent” = {v, wybor, zapisano, wygasa}; ważny 180 dni od decyzji, odczyt go nie przedłuża.
+     Podgląd (/new, build --podglad): osobny klucz „spondylus-consent-preview”, bez pomiaru i bez ruszania cookies produkcji. */
   const baner = $('#cookies');
   if (baner) {
-    const KLUCZ = 'spondylus-cookies';
-    const zgoda = (stan) => ({ ad_storage: stan, ad_user_data: stan, ad_personalization: stan, analytics_storage: stan });
-    const pokaz = (widoczny) => { baner.hidden = !widoczny; };
-    let zapisana = null;
-    try { zapisana = localStorage.getItem(KLUCZ); } catch { /* tryb prywatny */ }
-    const zapisz = (tak) => {
-      try { localStorage.setItem(KLUCZ, tak ? 'tak' : 'nie'); } catch { /* tryb prywatny */ }
-      zdarzenieGA('consent', 'update', zgoda(tak ? 'granted' : 'denied'));
-      pokaz(false);
+    const podglad = Boolean(document.body.dataset.podglad) || /^\/new(\/|$)/.test(location.pathname);
+    const pomiar = JSON.parse($('#pomiar').textContent);  // {wersja, dni, ga4}; w podglądzie bez ga4 (generator/szablony.py)
+    const KLUCZ = podglad ? 'spondylus-consent-preview' : 'spondylus-consent';
+    const { wersja: WERSJA_ZGODY, dni: DNI } = pomiar;
+    let uruchomiony = false;
+
+    const czytajZgode = () => {
+      try {
+        const z = JSON.parse(localStorage.getItem(KLUCZ));
+        const teraz = Date.now();
+        if (z && z.v === WERSJA_ZGODY && ['statystyki', 'niezbedne'].includes(z.wybor)
+          && Date.parse(z.zapisano) <= teraz && Date.parse(z.wygasa) > teraz) return z;
+      } catch { /* brak dostępu albo uszkodzony zapis = brak decyzji */ }
+      return null;
     };
-    if (!zapisana) pokaz(true);
-    $('[data-cookies-tak]', baner)?.addEventListener('click', () => zapisz(true));
-    $('[data-cookies-nie]', baner)?.addEventListener('click', () => zapisz(false));
-    $$('[data-cookies-open]').forEach((b) => b.addEventListener('click', () => pokaz(true)));
+    const zapiszZgode = (wybor) => {
+      const teraz = new Date();
+      const z = { v: WERSJA_ZGODY, wybor, zapisano: teraz.toISOString(), wygasa: new Date(teraz.getTime() + DNI * 864e5).toISOString() };
+      try { localStorage.setItem(KLUCZ, JSON.stringify(z)); } catch { /* tryb prywatny: wybór działa do końca wizyty */ }
+      return z;
+    };
+
+    /* _ga, _ga_* (i starsze _gid, _gat*) na własnej domenie i domenach nadrzędnych, ścieżka / i ścieżki bieżącego adresu.
+       Cookies niezbędnych i cudzych domen nie dotykamy. */
+    const usunCookiesPomiaru = () => {
+      const nazwy = document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^(_ga(_.+)?|_gid|_gat(_.+)?)$/.test(n));
+      if (!nazwy.length) return;
+      const czesci = location.hostname.split('.');
+      const domeny = [''];
+      for (let i = 0; i < czesci.length - 1; i += 1) { const d = czesci.slice(i).join('.'); domeny.push(`; domain=${d}`, `; domain=.${d}`); }
+      const sciezki = ['/'];
+      location.pathname.split('/').filter(Boolean).reduce((p, s) => { sciezki.push(`${p}/${s}`, `${p}/${s}/`); return `${p}/${s}`; }, '');
+      nazwy.forEach((n) => domeny.forEach((d) => sciezki.forEach((s) => {
+        document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; max-age=0; path=${s}${d}`;
+      })));
+    };
+
+    const uruchomPomiar = (zgoda) => {
+      if (podglad || uruchomiony || !pomiar.ga4) return;
+      uruchomiony = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag() { window.dataLayer.push(arguments); };  // gtag wymaga obiektu arguments
+      window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+      window.gtag('set', 'ads_data_redaction', true);
+      window.gtag('js', new Date());
+      // jedno wdrożenie GA4 = jeden page_view. Cookies _ga i _ga_* wygasają razem ze zgodą (najpóźniej 180 dni od decyzji):
+      // GA przepisuje _ga_* przy każdej wizycie, więc stałe cookie_expires przedłużałoby je o kolejne 180 dni.
+      window.gtag('config', pomiar.ga4, { cookie_expires: Math.round((Date.parse(zgoda.wygasa) - Date.now()) / 1000), cookie_update: false,
+        allow_google_signals: false, allow_ad_personalization_signals: false });
+      const skrypt = document.createElement('script');
+      skrypt.async = true;
+      skrypt.src = `https://www.googletagmanager.com/gtag/js?id=${pomiar.ga4}`;
+      document.head.append(skrypt);
+    };
+    /* Cofnięcie: GA nie tworzy już zdarzeń, a te, które czekają w paczce GA4 (np. odsłona tej strony, wysyłana z kilkusekundowym
+       opóźnieniem), nie wychodzą przy odświeżeniu: do końca życia tej strony odcinamy fetch i sendBeacon do Google Analytics. */
+    const zatrzymajPomiar = () => {
+      window[`ga-disable-${pomiar.ga4}`] = true;
+      window.gtag = undefined;  // zdarzenieGA przestaje cokolwiek wysyłać
+      const doAnalityki = (adres) => /(^|\.)(google-analytics\.com|analytics\.google\.com)\//.test(String(adres?.url ?? adres).replace(/^https?:\/\//, ''));
+      const fetchStrony = window.fetch;
+      window.fetch = (zasob, opcje) => (doAnalityki(zasob) ? Promise.resolve(new Response(null, { status: 204 })) : fetchStrony(zasob, opcje));
+      const beaconStrony = navigator.sendBeacon.bind(navigator);
+      navigator.sendBeacon = (adres, dane) => doAnalityki(adres) || beaconStrony(adres, dane);
+    };
+
+    const stan = $('[data-cookies-stan]', baner);
+    const pokaz = (widoczny, zFokusem = false) => {
+      const z = czytajZgode();
+      if (stan) {
+        stan.hidden = !z;
+        if (z) stan.textContent = `Obecny wybór: ${z.wybor === 'statystyki' ? 'statystyki włączone' : 'tylko niezbędne'}, `
+          + `ważny do ${new Date(z.wygasa).toLocaleDateString('pl-PL')}.`;
+      }
+      baner.hidden = !widoczny;
+      if (widoczny && zFokusem) $('[data-cookies-tak]', baner)?.focus();
+    };
+
+    const poczatkowa = czytajZgode();
+    if (!podglad) {
+      try { localStorage.removeItem('spondylus-cookies'); } catch { /* stary zapis „tak/nie” nie jest ważną zgodą */ }
+      if (poczatkowa?.wybor !== 'statystyki') usunCookiesPomiaru();  // np. pozostałości po starej wersji strony
+    }
+    if (poczatkowa?.wybor === 'statystyki') uruchomPomiar(poczatkowa);
+    if (!poczatkowa) pokaz(true);
+
+    $('[data-cookies-tak]', baner)?.addEventListener('click', () => {
+      const zgoda = zapiszZgode('statystyki');
+      pokaz(false);
+      uruchomPomiar(zgoda);
+    });
+    $('[data-cookies-nie]', baner)?.addEventListener('click', () => {
+      const bylaZgoda = uruchomiony || czytajZgode()?.wybor === 'statystyki';
+      zapiszZgode('niezbedne');
+      if (bylaZgoda && !podglad) {  // cofnięcie: stop, czyszczenie, odświeżenie bez załadowanych skryptów Google
+        zatrzymajPomiar();
+        usunCookiesPomiaru();
+        location.reload();
+        return;
+      }
+      pokaz(false);
+    });
+    $$('[data-cookies-open]').forEach((b) => b.addEventListener('click', () => pokaz(true, true)));
   }
 })();

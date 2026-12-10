@@ -35,7 +35,11 @@ class Ustawienia:
 USTAWIENIA = Ustawienia()
 
 
-GA4, GTM = "G-YJRR4EB0F8", "GTM-PB32PJXN"                 # te same identyfikatory co na starej stronie
+# GA4 jak na starej stronie. main.js ładuje gtag.js dopiero po zgodzie na statystyki (nic w <head>, bez noscript);
+# jedno wdrożenie GA = jeden page_view. Kontenera GTM ze starej strony nie ładujemy (README, „Pomiar”).
+GA4 = "G-YJRR4EB0F8"
+ZGODA_WERSJA = 2   # zmiana wymusza ponowne pytanie o zgodę (stare „spondylus-cookies” = brak zgody)
+ZGODA_DNI = 180    # ważność wyboru i cookies _ga, bez przedłużania przy kolejnych wizytach
 
 
 WERYFIKACJA = "lbUk6mZ_tkEB4CB4ezk1PtR3wNAIBQ8iYaYgEqLZlIA"   # Google Search Console (meta ze starej strony)

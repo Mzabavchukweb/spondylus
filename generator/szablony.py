@@ -3,8 +3,9 @@ import functools
 import json
 
 from .ikony import icon
-from .konfiguracja import (EMAIL, GA4, GTM, KALENDARZE_OSOB, MENU_LINKI, MENU_OFERTA, MENU_PACJENT, MENU_WYROBY, OG_DOMYSLNY, PLACOWKI,
-                           PROASSIST_FIRMA, PROGRAMY, ROOT, SITE, SRC, STOPKA_OFERTA, TELEFON, TELEFON_LINK, WERSJA, WERYFIKACJA)
+from .konfiguracja import (EMAIL, GA4, KALENDARZE_OSOB, MENU_LINKI, MENU_OFERTA, MENU_PACJENT, MENU_WYROBY, OG_DOMYSLNY, PLACOWKI,
+                           PROASSIST_FIRMA, PROGRAMY, ROOT, SITE, SRC, STOPKA_OFERTA, TELEFON, TELEFON_LINK, USTAWIENIA, WERSJA,
+                           WERYFIKACJA, ZGODA_DNI, ZGODA_WERSJA)
 from .obrazy import IKONA_DOSTEPNOSCI, IKONA_TELEFONU
 from .seo import dane_strukturalne
 from .tekst import data_pl, esc
@@ -236,10 +237,12 @@ def footer():
 </section>
 <a class="tel-btn" href="{TELEFON_LINK}" aria-label="Zadzwoń na infolinię {TELEFON}">{IKONA_TELEFONU}</a>
 <div class="cookies" id="cookies" role="region" aria-label="Zgoda na pliki cookies" hidden>
-  <p>Używamy plików cookies do statystyk odwiedzin i reklam. Wymagane do działania strony zapisujemy zawsze, pozostałe tylko za Twoją zgodą. <a href="/polityka-prywatnosci-i-plikow-cookies/">Polityka prywatności</a></p>
-  <div class="cookies__akcje"><button class="btn btn--primary btn--sm" type="button" data-cookies-tak>Akceptuję</button><button class="btn btn--ghost btn--sm" type="button" data-cookies-nie>Tylko niezbędne</button></div>
+  <p>Za Twoją zgodą używamy Google Analytics do statystyk odwiedzin, bez reklam. Niezbędne ustawienia zapisujemy zawsze. Wybór obowiązuje {ZGODA_DNI} dni, zmienisz go w stopce: „Ustawienia cookies”. <a href="/polityka-prywatnosci-i-plikow-cookies/#privacy-cookies">Polityka prywatności</a></p>
+  <p class="cookies__stan" data-cookies-stan hidden></p>
+  <div class="cookies__akcje"><button class="btn btn--primary btn--sm" type="button" data-cookies-tak>Akceptuję statystyki</button><button class="btn btn--ghost btn--sm" type="button" data-cookies-nie>Tylko niezbędne</button></div>
 </div>
 <script type="application/json" id="dane-placowek">{dane_dla_js()}</script>
+{dane_pomiaru()}
 <script src="/assets/js/main.js?v={WERSJA}" defer></script>
 '''
 
@@ -281,15 +284,8 @@ def head(m, url, jsonld):
 <link rel="preload" href="/assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v={WERSJA}">
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
-gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500}});
-try{{if(localStorage.getItem('spondylus-cookies')==='tak')gtag('consent','update',{{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'}});}}catch(e){{}}
-gtag('js',new Date());gtag('config','{GA4}');</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id={GA4}"></script>
-<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM}');</script>
 {ld}</head>
-<body>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'''
+<body>'''
 
 
 def okruszki_html(okruszki, url):
@@ -382,6 +378,12 @@ def dane_dla_js():
             "placowki": {k: {"nazwa": p["krotko"], "wew": f'wew. {p["wew"]}', "v": p["proassist"]} for k, p in PLACOWKI.items()},
             "osoby": osoby()}
     return json.dumps(dane, ensure_ascii=False, separators=(",", ":"))
+
+
+def dane_pomiaru():
+    """Parametry zgody i identyfikator GA4 dla main.js; w podglądzie (--podglad, np. /new) bez GA4: bez pomiaru produkcyjnego."""
+    dane = {"wersja": ZGODA_WERSJA, "dni": ZGODA_DNI} | ({} if USTAWIENIA.podglad else {"ga4": GA4})
+    return f'<script type="application/json" id="pomiar">{json.dumps(dane, separators=(",", ":"))}</script>'
 
 
 def godziny_infolinii():
