@@ -62,10 +62,11 @@ def dane_strukturalne(m, url, body):
         ld.append(okruszki_ld(m["okruszki"], url))
     if m.get("osoba"):  # „Imię Nazwisko | rola | klucz placówki”
         imie, rola, pl = [x.strip() for x in m["osoba"].split("|")]
-        osoba = {"@context": "https://schema.org", "@type": "Physician" if re.search(r"lekarz|ortoped|neurolog|neurochirurg", rola, re.I) else "Person",
+        # Person także dla lekarzy: Physician w schema.org to placówka (MedicalBusiness), bez jobTitle i worksFor
+        osoba = {"@context": "https://schema.org", "@type": "Person",
                  "name": imie, "jobTitle": rola, "url": SITE + url, "worksFor": {"@id": f"{SITE}/#organizacja"}}
         if pl in PLACOWKI:
-            osoba["workLocation" if osoba["@type"] == "Person" else "location"] = {"@id": f"{SITE}/#{pl}"}
+            osoba["workLocation"] = {"@id": f"{SITE}/#{pl}"}
         if m.get("og"):
             osoba["image"] = SITE + m["og"] if m["og"].startswith("/") else m["og"]
         ld.append(osoba)
