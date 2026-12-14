@@ -171,6 +171,8 @@ PRZEKIEROWANIA = [
     ("pedicure-medyczny", "/podologia/pielegnacja-i-leczenie/pedicure-medyczny/"),
     ("usuwanie-odciskow", "/podologia/pielegnacja-i-leczenie/usuwanie-odciskow/"),
     ("category/blog", "/blog/"),
+    # strona starej witryny (2017), Google wciąż ją sprawdza; niemowlęta 0-1 są na stronie rehabilitacji (14.12.2026)
+    ("diagnostyka/diagnoza-neurologiczna-dzieci-0-1-r", "/rehabilitacja-2/"),
     # mapy strony Yoast zgłoszone w Search Console → jedna mapa
     ("sitemap_index\\.xml", "/sitemap.xml"),
     ("page-sitemap\\.xml", "/sitemap.xml"),
@@ -181,6 +183,8 @@ PRZEKIEROWANIA = [
 USUNIETE = ["koszyk", "produkty", "zamowienie", "login", "kion", "membership-account(/.*)?", "wp-admin(/.*)?",
             "wp-json(/.*)?", "author/.*", "tag/.*",
             # stary WordPress został na serwerze: jego pliki PHP nie mogą się uruchamiać (index.php i wp-cron.php startowały cały WordPress)
-            "index\\.php(/.*)?", "wp-[a-z-]+\\.php", "xmlrpc\\.php", "wp-(?:includes|content)/.*\\.php", "readme\\.html", "license\\.txt"]
+            "index\\.php(/.*)?", "wp-[a-z-]+\\.php", "xmlrpc\\.php", "wp-(?:includes|content)/.*\\.php", "readme\\.html", "license\\.txt",
+            # strony spamowe dopisane do starego WordPressa (kasyna, zakłady), Search Console 14.12.2026: 410 zamiast 404, szybsze usunięcie z Google
+            ".*(?:casino|kasyn|bez-depozytu|zaklady-|les-paris-).*"]
 
 

@@ -97,9 +97,6 @@ def htaccess():
              "# jeden adres: https i bez www",
              "RewriteCond %{HTTPS} off [OR]", "RewriteCond %{HTTP_HOST} ^www\\. [NC]",
              "RewriteRule ^(.*)$ https://spondylus.pl/$1 [R=301,L]",
-             "# ukośnik na końcu jak w WordPressie",
-             "RewriteCond %{REQUEST_FILENAME} !-f", "RewriteCond %{REQUEST_URI} !(\\.[a-z0-9]+|/)$ [NC]",
-             "RewriteRule ^(.*)$ /$1/ [R=301,L]",
              "# kanał RSS bloga", "RewriteRule ^feed/?$ /feed.xml [L,T=application/rss+xml]",
              "# ?p=ID i podobne adresy WordPressa", "RewriteCond %{QUERY_STRING} (^|&)(p|page_id)=\\d+ [NC]",
              "RewriteRule ^$ /? [R=301,L]", "", "# przekierowania 301 ze starych adresów"]
@@ -108,6 +105,10 @@ def htaccess():
     linie += ["", "# sklep, członkostwo i pliki starego WordPressa: usunięte na stałe"]
     for u in USUNIETE:
         linie.append(f"RewriteRule ^{u}/?$ - [G,L]")
+    # ukośnik na końcu jak w WordPressie: po przekierowaniach, żeby stary adres bez ukośnika miał jeden skok, nie dwa
+    linie += ["", "# ukośnik na końcu jak w WordPressie",
+              "RewriteCond %{REQUEST_FILENAME} !-f", "RewriteCond %{REQUEST_URI} !(\\.[a-z0-9]+|/)$ [NC]",
+              "RewriteRule ^(.*)$ /$1/ [R=301,L]"]
     linie += ["", "<IfModule mod_deflate.c>",
               "AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/xml application/rss+xml text/plain",
               "</IfModule>", "<IfModule mod_expires.c>", "ExpiresActive On", 'ExpiresByType text/html "access plus 0 seconds"',
