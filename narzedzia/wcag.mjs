@@ -17,7 +17,9 @@ const REGULY = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 const mapa = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
 const adresy = process.argv.slice(2).length ? process.argv.slice(2)
-  : [...mapa.matchAll(/<loc>https:\/\/spondylus\.pl([^<]*)<\/loc>/g)].map((m) => m[1]).concat(['/404.html']);
+  : [...mapa.matchAll(/<loc>https:\/\/spondylus\.pl([^<]*)<\/loc>/g)].map((m) => m[1])
+    // strony klienta wdrażane osobno (STRONY_OSOBNE, np. /wozki-na-nfz/) są w mapie, ale nie w dist/: nie ma czego badać
+    .filter((a) => existsSync(join(DIST, a, 'index.html'))).concat(['/404.html']);
 
 // minimalny serwer plików dist/ (adresy /slug/ → slug/index.html)
 const serwer = createServer((zadanie, odp) => {
