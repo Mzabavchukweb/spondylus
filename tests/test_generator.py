@@ -133,12 +133,12 @@ class Pomiar(unittest.TestCase):
             stopka = szablony.footer()
         self.assertNotIn("googletagmanager", stopka)
         self.assertNotIn("<noscript", stopka)
-        self.assertEqual(self.dane_pomiaru(stopka), {"ga4": "G-YJRR4EB0F8", "wersja": 2, "dni": 180}, "jedno wdrożenie GA4, bez GTM")
+        self.assertEqual(self.dane_pomiaru(stopka), {"ga4": "G-YJRR4EB0F8", "wersja": 3, "dni": 180}, "jedno wdrożenie GA4, bez GTM")
 
     def test_podglad_bez_identyfikatora_ga4(self):
         with mock.patch.object(szablony.USTAWIENIA, "podglad", "/new"):
             stopka = szablony.footer()
-        self.assertEqual(self.dane_pomiaru(stopka), {"wersja": 2, "dni": 180})
+        self.assertEqual(self.dane_pomiaru(stopka), {"wersja": 3, "dni": 180})
         self.assertNotIn("G-YJRR4EB0F8", stopka)
 
     def test_baner_bez_reklam_i_z_przyciskiem_w_stopce(self):

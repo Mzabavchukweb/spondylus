@@ -238,7 +238,7 @@ def footer():
 </section>
 <a class="tel-btn" href="{TELEFON_LINK}" aria-label="Zadzwoń na infolinię {TELEFON}">{IKONA_TELEFONU}</a>
 <div class="cookies" id="cookies" role="region" aria-label="Zgoda na pliki cookies" hidden>
-  <p>Za Twoją zgodą używamy Google Analytics do statystyk odwiedzin, bez reklam. Niezbędne ustawienia zapisujemy zawsze. Wybór obowiązuje {ZGODA_DNI} dni, zmienisz go w stopce: „Ustawienia cookies”. <a href="/polityka-prywatnosci-i-plikow-cookies/#privacy-cookies">Polityka prywatności</a></p>
+  <p>Za Twoją zgodą używamy Google Analytics do statystyk odwiedzin i łączymy wyświetlenia jednej wizyty w naszym pomiarze, bez reklam. Bez zgody liczymy tylko anonimowo, bez cookies, które części strony są oglądane i klikane. Niezbędne ustawienia zapisujemy zawsze. Wybór obowiązuje {ZGODA_DNI} dni, zmienisz go w stopce: „Ustawienia cookies”. <a href="/polityka-prywatnosci-i-plikow-cookies/#privacy-cookies">Polityka prywatności</a></p>
   <p class="cookies__stan" data-cookies-stan hidden></p>
   <div class="cookies__akcje"><button class="btn btn--primary btn--sm" type="button" data-cookies-tak>Akceptuję statystyki</button><button class="btn btn--ghost btn--sm" type="button" data-cookies-nie>Tylko niezbędne</button></div>
 </div>

@@ -44,7 +44,7 @@ USTAWIENIA = Ustawienia()
 # GA4 jak na starej stronie. main.js ładuje gtag.js dopiero po zgodzie na statystyki (nic w <head>, bez noscript);
 # jedno wdrożenie GA = jeden page_view. Kontenera GTM ze starej strony nie ładujemy (README, „Pomiar”).
 GA4 = "G-YJRR4EB0F8"
-ZGODA_WERSJA = 2   # zmiana wymusza ponowne pytanie o zgodę (stare „spondylus-cookies” = brak zgody)
+ZGODA_WERSJA = 3   # zmiana wymusza ponowne pytanie o zgodę (stare „spondylus-cookies” = brak zgody); 3: zgoda obejmuje też numer wizyty w pomiarze treści
 ZGODA_DNI = 180    # ważność wyboru i cookies _ga, bez przedłużania przy kolejnych wizytach
 
 
