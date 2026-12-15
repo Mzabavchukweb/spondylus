@@ -18,6 +18,9 @@ BLOG = ROOT / "src" / "blog"
 
 
 DIST = ROOT / "dist"
+# Anonimowy pomiar treści: wspólny moduł firmy i klucz raportu (poza repozytorium); tylko build produkcyjny.
+POMIAR_SKUTECZNOSCI = pathlib.Path.home() / "Desktop/2026/firma/system/skutecznosc"
+KLUCZE_POMIARU = pathlib.Path.home() / "Desktop/2026/firma/.sekrety/skutecznosc.json"
 
 
 SITE = "https://spondylus.pl"

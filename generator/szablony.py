@@ -1,10 +1,11 @@
 """Szablony wspólne: <head>, nagłówek, stopka z oknami, wpis bloga, lista wpisów."""
 import functools
+import hashlib
 import json
 
 from .ikony import icon
 from .konfiguracja import (EMAIL, GA4, KALENDARZE_OSOB, MENU_LINKI, MENU_OFERTA, MENU_PACJENT, MENU_WYROBY, OG_DOMYSLNY, PLACOWKI,
-                           PROASSIST_FIRMA, PROGRAMY, ROOT, SITE, SRC, STOPKA_OFERTA, TELEFON, TELEFON_LINK, USTAWIENIA, WERSJA,
+                           POMIAR_SKUTECZNOSCI, PROASSIST_FIRMA, PROGRAMY, ROOT, SITE, SRC, STOPKA_OFERTA, TELEFON, TELEFON_LINK, USTAWIENIA, WERSJA,
                            WERYFIKACJA, ZGODA_DNI, ZGODA_WERSJA)
 from .obrazy import IKONA_DOSTEPNOSCI, IKONA_TELEFONU
 from .seo import dane_strukturalne
@@ -244,6 +245,7 @@ def footer():
 <script type="application/json" id="dane-placowek">{dane_dla_js()}</script>
 {dane_pomiaru()}
 <script src="/assets/js/main.js?v={WERSJA}" defer></script>
+{skrypt_pomiaru_skutecznosci()}
 '''
 
 
@@ -378,6 +380,16 @@ def dane_dla_js():
             "placowki": {k: {"nazwa": p["krotko"], "wew": f'wew. {p["wew"]}', "v": p["proassist"]} for k, p in PLACOWKI.items()},
             "osoby": osoby()}
     return json.dumps(dane, ensure_ascii=False, separators=(",", ":"))
+
+
+def skrypt_pomiaru_skutecznosci():
+    """Anonimowy pomiar treści (bez cookies); łączenie wyświetleń jednej wizyty dopiero po zgodzie na statystyki (main.js).
+    W podglądzie bez skryptu: GitHub Pages nie ma odbioru PHP."""
+    if USTAWIENIA.podglad:
+        return ""
+    wersja = hashlib.md5((POMIAR_SKUTECZNOSCI / "skutecznosc.min.js").read_bytes()).hexdigest()[:8]
+    return (f'<script src="/assets/js/skutecznosc.js?v={wersja}" data-adres="/api/skutecznosc.php" '
+            'data-zgoda="funkcja:spondylusZgodaStatystyki" data-zgoda-zdarzenie="spondylus:zgoda" defer></script>')
 
 
 def dane_pomiaru():

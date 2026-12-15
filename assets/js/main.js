@@ -10,6 +10,7 @@
   const ruchOgraniczony = () => matchMedia('(prefers-reduced-motion: reduce)').matches || html.classList.contains('a11y-still');
   const przewijanie = () => (ruchOgraniczony() ? 'auto' : 'smooth');
   const zdarzenieGA = (...args) => { if (typeof window.gtag === 'function') window.gtag(...args); };
+  const celPomiaru = (nazwa) => { if (typeof window.skutecznoscCel === 'function') window.skutecznoscCel(nazwa); };  // anonimowy pomiar treści
   const TELEFON = '665 035 035';
 
   /* Nagłówek po przewinięciu: linia pod spodem i niższy pierwszy rząd. Niższy nagłówek przesuwa stronę o 12 px, a przeglądarka
@@ -172,6 +173,7 @@
       if (ramka.src !== kalendarz.url) ramka.src = kalendarz.url;
       $('[data-place-tel]', rejestracja).textContent = `${TELEFON}, ${kalendarz.wew}`;
       pokazKrok(3);
+      zdarzenieGA('event', 'rezerwacja_kalendarz', { placowka: kalendarz.placowka, rodzaj: kalendarz.osoba ? 'specjalista' : id.endsWith('-spec') ? 'specjalizacja' : 'usluga' });
     };
 
     let otwartaPrzez = null;
@@ -181,6 +183,8 @@
       rejestracja.classList.add('is-open');
       rejestracja.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      zdarzenieGA('event', 'rezerwacja_otwarta', { start: !miejsce ? 'ogolny' : miejsce.startsWith('osoba:') ? 'specjalista' : 'placowka' });
+      celPomiaru('rezerwacja');
       if (miejsce && (KALENDARZE[miejsce] || PLACOWKI[miejsce])) wybierz(miejsce); else pokazKrok(1);
       setTimeout(() => $('.booking__close', rejestracja)?.focus(), 50);
     };
@@ -288,6 +292,7 @@
       formularz.classList.add('is-sent');
       formularz.reset();
       zdarzenieGA('event', 'generate_lead', { form: 'kontakt' });
+      celPomiaru('formularz');
     } catch {
       blad.textContent = `Nie udało się wysłać wiadomości. Zadzwoń: ${TELEFON} albo napisz na doktor@spondylus.pl.`;
       blad.hidden = false;
@@ -508,6 +513,7 @@
       if (widoczny && zFokusem) $('[data-cookies-tak]', baner)?.focus();
     };
 
+    window.spondylusZgodaStatystyki = () => !podglad && czytajZgode()?.wybor === 'statystyki';
     const poczatkowa = czytajZgode();
     if (!podglad) {
       try { localStorage.removeItem('spondylus-cookies'); } catch { /* stary zapis „tak/nie” nie jest ważną zgodą */ }
@@ -520,6 +526,7 @@
       const zgoda = zapiszZgode('statystyki');
       pokaz(false);
       uruchomPomiar(zgoda);
+      document.dispatchEvent(new Event('spondylus:zgoda'));
     });
     $('[data-cookies-nie]', baner)?.addEventListener('click', () => {
       const bylaZgoda = uruchomiony || czytajZgode()?.wybor === 'statystyki';

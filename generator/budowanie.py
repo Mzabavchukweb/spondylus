@@ -1,12 +1,13 @@
 """Składanie całego serwisu do dist/: strony, wpisy, Markdown, pliki serwisowe i kontrole jakości."""
 import datetime
 import functools
+import json
 import re
 import shutil
 import subprocess
 import sys
 
-from .konfiguracja import BLOG, DIST, KALENDARZE_OSOB, PRZEKIEROWANIA, ROOT, SITE, SRC, STRONY_OSOBNE, USTAWIENIA, USUNIETE
+from .konfiguracja import BLOG, DIST, KALENDARZE_OSOB, KLUCZE_POMIARU, POMIAR_SKUTECZNOSCI, PRZEKIEROWANIA, ROOT, SITE, SRC, STRONY_OSOBNE, USTAWIENIA, USUNIETE
 from .markdown import adres_md, mapa_tresci, strona_md
 from .seo import htaccess, konfiguracja_formularza, robots, rss, sitemap
 from .szablony import lista_wpisow, okruszki_html, osoby, strona, szablon_artykulu
@@ -46,6 +47,15 @@ def przygotuj_katalog():
         if USTAWIENIA.podglad and f.name == "api":
             continue  # GitHub Pages nie wykonuje PHP: źródło formularza nie trafia do publicznego podglądu
         (shutil.copytree if f.is_dir() else shutil.copy2)(f, DIST / f.name)
+
+
+def kopiuj_pomiar_skutecznosci():
+    """Anonimowy pomiar treści (firma/system/skutecznosc): skrypt, odbiór zgłoszeń i klucz raportu dla panelu projektów.
+    Klucz leży poza repozytorium (firma/.sekrety); dane zbierają się na serwerze w api/dane-pomiaru/."""
+    shutil.copy2(POMIAR_SKUTECZNOSCI / "skutecznosc.min.js", DIST / "assets/js/skutecznosc.js")
+    shutil.copy2(POMIAR_SKUTECZNOSCI / "skutecznosc.php", DIST / "api/skutecznosc.php")
+    klucz = json.loads(KLUCZE_POMIARU.read_text(encoding="utf-8"))["spondylus"]
+    (DIST / "api/skutecznosc-klucz.php").write_text("<?php return " + json.dumps(klucz) + ";\n", encoding="utf-8")
 
 
 def minifikuj_css():
@@ -133,6 +143,7 @@ def zapisz_pliki_serwisu(mapa, wpisy, opisy, wyniki, pelny):
         (DIST / ".htaccess").write_text(ht, encoding="utf-8")
         (DIST / "robots.txt").write_text(robots(), encoding="utf-8")
         (DIST / "api/konfiguracja.php").write_text(konfiguracja_formularza(), encoding="utf-8")
+        kopiuj_pomiar_skutecznosci()
     (DIST / "sitemap.xml").write_text(sitemap({**mapa, **dict.fromkeys(STRONY_OSOBNE)}), encoding="utf-8")
     (DIST / "feed.xml").write_text(rss(wpisy), encoding="utf-8")
     (DIST / "llms.txt").write_text(mapa_tresci(sorted(opisy), wpisy, wyniki.get("/", "")), encoding="utf-8")
