@@ -127,10 +127,11 @@ def htaccess():
 
 
 def sitemap(adresy):
-    """sitemap.xml z datami ostatniej zmiany."""
+    """sitemap.xml z datami ostatniej zmiany (None: adres bez daty, np. strona wdrażana osobno)."""
     w = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for url, lastmod in sorted(adresy.items()):
-        w.append(f"<url><loc>{SITE}{url}</loc><lastmod>{lastmod}</lastmod></url>")
+        data = f"<lastmod>{lastmod}</lastmod>" if lastmod else ""
+        w.append(f"<url><loc>{SITE}{url}</loc>{data}</url>")
     w.append("</urlset>")
     return "\n".join(w) + "\n"
 

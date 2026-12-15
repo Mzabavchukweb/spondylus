@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import sys
 
-from .konfiguracja import BLOG, DIST, KALENDARZE_OSOB, PRZEKIEROWANIA, ROOT, SITE, SRC, USTAWIENIA, USUNIETE
+from .konfiguracja import BLOG, DIST, KALENDARZE_OSOB, PRZEKIEROWANIA, ROOT, SITE, SRC, STRONY_OSOBNE, USTAWIENIA, USUNIETE
 from .markdown import adres_md, mapa_tresci, strona_md
 from .seo import htaccess, konfiguracja_formularza, robots, rss, sitemap
 from .szablony import lista_wpisow, okruszki_html, osoby, strona, szablon_artykulu
@@ -133,7 +133,7 @@ def zapisz_pliki_serwisu(mapa, wpisy, opisy, wyniki, pelny):
         (DIST / ".htaccess").write_text(ht, encoding="utf-8")
         (DIST / "robots.txt").write_text(robots(), encoding="utf-8")
         (DIST / "api/konfiguracja.php").write_text(konfiguracja_formularza(), encoding="utf-8")
-    (DIST / "sitemap.xml").write_text(sitemap(mapa), encoding="utf-8")
+    (DIST / "sitemap.xml").write_text(sitemap({**mapa, **dict.fromkeys(STRONY_OSOBNE)}), encoding="utf-8")
     (DIST / "feed.xml").write_text(rss(wpisy), encoding="utf-8")
     (DIST / "llms.txt").write_text(mapa_tresci(sorted(opisy), wpisy, wyniki.get("/", "")), encoding="utf-8")
     (DIST / "llms-full.txt").write_text(
@@ -198,7 +198,7 @@ def build():
     minifikuj_css()
     wyniki, mapa = {}, {}
     wpisy = wczytaj_wpisy()
-    znane = {url for url, _ in wpisy} | {adres(p) for p in SRC.glob("*.html")}
+    znane = {url for url, _ in wpisy} | {adres(p) for p in SRC.glob("*.html")} | set(STRONY_OSOBNE)
     zbuduj_wpisy(wpisy, wyniki, mapa)
     opisy = zbuduj_strony(wpisy, wyniki, mapa)
     pelny = dodaj_markdown(wyniki, {**dict(opisy), **dict(wpisy)})

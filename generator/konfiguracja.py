@@ -22,6 +22,9 @@ DIST = ROOT / "dist"
 
 SITE = "https://spondylus.pl"
 OG_DOMYSLNY = "/assets/img/og-spondylus.jpg"  # obraz udostępniania dla stron bez własnego (1200x630)
+# Strony klienta wdrażane osobno, poza tym repo (katalog na serwerze zostaje bez zmian): linki do nich są poprawne,
+# a sitemap.xml ma ich adres bez daty zmiany (tej daty nie znamy).
+STRONY_OSOBNE = ["/wozki-na-nfz/"]
 
 
 @dataclasses.dataclass
@@ -55,6 +58,7 @@ PROASSIST_FIRMA = "ps-c618-rtj24"  # konto rejestracji online ProAssist
 # Kalendarze specjalistów w ProAssist (te same co na starej stronie). Przycisk data-person="<adres profilu>" otwiera kalendarz osoby;
 # imię i placówkę bierzemy z metadanych profilu („osoba:”). Olga Veremiienko zapisuje przez Booksy (link na jej profilu).
 KALENDARZE_OSOB = {
+    "aleksandra-florkowska-podolog": "ps-u5933-bvjr7",
     "adam-kaminski": "ps-u11617-1h3bct",
     "dawid-pacek": "ps-u5938-v46wf",
     "dominika-izykowicz": "ps-u10401-96k23",
