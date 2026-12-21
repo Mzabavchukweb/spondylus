@@ -10,7 +10,7 @@ from PIL import Image
 
 from generator import seo, szablony, tresc
 from generator.budowanie import WYMAGANE_W_HTACCESS, sprawdz_kotwice, sprawdz_rezerwacje, sprawdz_znaczniki
-from generator.konfiguracja import KALENDARZE_OSOB, PLACOWKI, USUNIETE
+from generator.konfiguracja import KALENDARZE_OSOB, PLACOWKI, SRC, USUNIETE
 
 
 class Adresy(unittest.TestCase):
@@ -203,3 +203,17 @@ class Kontrole(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Cennik(unittest.TestCase):
+    def test_ceny_na_stronach_uslug_zgodne_z_cennikiem(self):
+        # Pozycje cennika powtórzone na stronach usług (np. rehabilitacja) muszą być identyczne jak w cennik.html,
+        # inaczej zmiana ceny w cenniku zostawi starą cenę na stronie usługi.
+        pozycja = re.compile(r'<div class="cennik2__poz">.*?</div>', re.S)
+        wzorzec = set(pozycja.findall((SRC / "cennik.html").read_text(encoding="utf-8")))
+        self.assertTrue(wzorzec)
+        for plik in SRC.glob("*.html"):
+            if plik.name == "cennik.html":
+                continue
+            for poz in pozycja.findall(plik.read_text(encoding="utf-8")):
+                self.assertIn(poz, wzorzec, f"{plik.name}: pozycja spoza cennika: {poz}")
