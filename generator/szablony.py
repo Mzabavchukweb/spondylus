@@ -385,7 +385,7 @@ def dane_dla_js():
 def skrypt_pomiaru_skutecznosci():
     """Anonimowy pomiar treści (bez cookies); łączenie wyświetleń jednej wizyty dopiero po zgodzie na statystyki (main.js).
     W podglądzie bez skryptu: GitHub Pages nie ma odbioru PHP."""
-    if USTAWIENIA.podglad:
+    if USTAWIENIA.podglad or not USTAWIENIA.pomiar_skutecznosci:
         return ""
     wersja = hashlib.md5((POMIAR_SKUTECZNOSCI / "skutecznosc.min.js").read_bytes()).hexdigest()[:8]
     return (f'<script src="/assets/js/skutecznosc.js?v={wersja}" data-adres="/api/skutecznosc.php" '

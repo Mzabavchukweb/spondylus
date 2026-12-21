@@ -13,6 +13,17 @@ from generator.budowanie import WYMAGANE_W_HTACCESS, sprawdz_kotwice, sprawdz_re
 from generator.konfiguracja import KALENDARZE_OSOB, PLACOWKI, SRC, USUNIETE
 
 
+def setUpModule():
+    # testy nie zależą od plików spoza repozytorium (pomiar treści jest w firma/system); własne testy pomiaru włączają go same
+    global _pomiar
+    _pomiar = mock.patch.object(szablony.USTAWIENIA, "pomiar_skutecznosci", False)
+    _pomiar.start()
+
+
+def tearDownModule():
+    _pomiar.stop()
+
+
 class Adresy(unittest.TestCase):
     def test_plik_na_adres(self):
         self.assertEqual(tresc.adres(pathlib.Path("index.html")), "/")
@@ -134,6 +145,20 @@ class Pomiar(unittest.TestCase):
         self.assertNotIn("googletagmanager", stopka)
         self.assertNotIn("<noscript", stopka)
         self.assertEqual(self.dane_pomiaru(stopka), {"ga4": "G-YJRR4EB0F8", "wersja": 3, "dni": 180}, "jedno wdrożenie GA4, bez GTM")
+
+    def test_bez_pomiaru_nie_czyta_plikow_spoza_repo(self):
+        # regresja 21.12.2026: kontrole w CI padały, bo build sięgał po firma/system/skutecznosc
+        with mock.patch.object(szablony.USTAWIENIA, "podglad", ""), \
+             mock.patch.object(szablony.USTAWIENIA, "pomiar_skutecznosci", False), \
+             mock.patch.object(szablony, "POMIAR_SKUTECZNOSCI", pathlib.Path("/nie/ma/takiego/katalogu")):
+            self.assertEqual(szablony.skrypt_pomiaru_skutecznosci(), "")
+
+    def test_produkcja_z_pomiarem_wymaga_skryptu(self):
+        with mock.patch.object(szablony.USTAWIENIA, "podglad", ""), \
+             mock.patch.object(szablony.USTAWIENIA, "pomiar_skutecznosci", True), \
+             mock.patch.object(szablony, "POMIAR_SKUTECZNOSCI", pathlib.Path("/nie/ma/takiego/katalogu")):
+            with self.assertRaises(FileNotFoundError):
+                szablony.skrypt_pomiaru_skutecznosci()
 
     def test_podglad_bez_identyfikatora_ga4(self):
         with mock.patch.object(szablony.USTAWIENIA, "podglad", "/new"):

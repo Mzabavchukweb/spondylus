@@ -36,6 +36,8 @@ class Ustawienia:
     # Podgląd na GitHub Pages: adresy z prefiksem (np. /spondylus), cała kopia ukryta przed Google,
     # canonical dalej wskazuje spondylus.pl, żeby podgląd nie konkurował z prawdziwą stroną.
     podglad: str = ""
+    # Kontrole w CI: build produkcyjny bez anonimowego pomiaru treści (jego pliki są poza repozytorium, w firma/system).
+    pomiar_skutecznosci: bool = True
 
 
 USTAWIENIA = Ustawienia()

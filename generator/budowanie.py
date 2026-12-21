@@ -143,7 +143,8 @@ def zapisz_pliki_serwisu(mapa, wpisy, opisy, wyniki, pelny):
         (DIST / ".htaccess").write_text(ht, encoding="utf-8")
         (DIST / "robots.txt").write_text(robots(), encoding="utf-8")
         (DIST / "api/konfiguracja.php").write_text(konfiguracja_formularza(), encoding="utf-8")
-        kopiuj_pomiar_skutecznosci()
+        if USTAWIENIA.pomiar_skutecznosci:
+            kopiuj_pomiar_skutecznosci()
     (DIST / "sitemap.xml").write_text(sitemap({**mapa, **dict.fromkeys(STRONY_OSOBNE)}), encoding="utf-8")
     (DIST / "feed.xml").write_text(rss(wpisy), encoding="utf-8")
     (DIST / "llms.txt").write_text(mapa_tresci(sorted(opisy), wpisy, wyniki.get("/", "")), encoding="utf-8")

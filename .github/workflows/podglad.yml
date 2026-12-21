@@ -31,7 +31,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: python3 build.py
+      - run: python3 build.py --bez-pomiaru
       - run: npm test
       - run: npm run seo
       - run: npm run wcag
