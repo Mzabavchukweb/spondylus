@@ -7,3 +7,5 @@ node_modules/
 /.*.mjs
 /.*.py
 static/api/.limity/
+# blok hostingu w .htaccess (wyjątki ModSecurity): tylko lokalnie, kopia z serwera
+generator/htaccess-hosting.conf

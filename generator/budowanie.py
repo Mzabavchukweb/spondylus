@@ -2,6 +2,7 @@
 import datetime
 import functools
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -20,6 +21,14 @@ WYMAGANE_W_HTACCESS = (
     "RewriteRule ^podolog-koszalin/?$ https://booksy.com/pl-pl/358403_spondylus-podolog_podologia_19501_koszalin [R=302,L,QSD]",
     '<IfModule mod_headers.c>\n    Header always set Cache-Control "no-store" "expr=%{REQUEST_URI} =~ m#^/podolog-koszalin/?$#"\n</IfModule>',
 )
+
+
+# Blok hostingu (cyber_Folks, 22.12.2026): wyjątki ModSecurity dla OAI-SearchBot i PerplexityBot. Ma stać na samym
+# początku .htaccess przy każdym wdrożeniu. Kopia 1:1 z produkcji, tylko lokalnie (poza gitem: repozytorium jest
+# publiczne, a to konfiguracja zabezpieczeń hostingu). Gdy hosting zmieni blok, podmień plik nową kopią z serwera.
+# Kontrole w CI nie mają pliku: zmienna KONTROLE_BEZ_BLOKU_HOSTINGU=1 daje tam pusty blok (CI niczego nie wdraża).
+BLOK_HOSTINGU = ROOT / "generator" / "htaccess-hosting.conf"
+POCZATEK_BLOKU, KONIEC_BLOKU = "# BEGIN SPONDYLUS CRAWLER TRIAL", "# END SPONDYLUS CRAWLER TRIAL"
 
 
 class BladBudowania(Exception):
@@ -130,17 +139,48 @@ def zapisz(url, html):
     cel.write_text(html, encoding="utf-8")
 
 
+def blok_hostingu():
+    """Blok SPONDYLUS CRAWLER TRIAL z pliku; bez niego (albo uszkodzony) produkcyjny build się nie uda."""
+    try:
+        blok = BLOK_HOSTINGU.read_text(encoding="utf-8").strip("\n")
+    except OSError:
+        if os.environ.get("KONTROLE_BEZ_BLOKU_HOSTINGU") == "1":
+            return POCZATEK_BLOKU + "\n# kontrole CI: prawdziwy blok jest tylko w kopii lokalnej\n" + KONIEC_BLOKU
+        raise BladBudowania(f"brak {BLOK_HOSTINGU.name}: blok hostingu musi zostać na początku .htaccess") from None
+    if not blok.startswith(POCZATEK_BLOKU) or not blok.endswith(KONIEC_BLOKU):
+        raise BladBudowania(f"{BLOK_HOSTINGU.name} nie zaczyna się od {POCZATEK_BLOKU} albo nie kończy na {KONIEC_BLOKU}")
+    return blok
+
+
+def htaccess_produkcji():
+    """Pełny .htaccess: najpierw blok hostingu bez zmian, potem nasze reguły (kontrola reguły klienta)."""
+    ht = htaccess()
+    brak = [r for r in WYMAGANE_W_HTACCESS if r not in ht]
+    if brak:
+        raise BladBudowania("w .htaccess brakuje wymaganej reguły klienta: " + brak[0].splitlines()[0])
+    return blok_hostingu() + "\n\n" + ht
+
+
+def strony_poza_wyjatkami(adresy):
+    """Adresy z mapy witryny, których nie ma na liście stron w bloku hostingu (boty AI dostaną tam 429).
+    Takie strony trzeba zgłosić Sebastianowi przed wdrożeniem, żeby hosting dopisał je do wyjątków."""
+    m = re.search(r"index\[\.\]html\|\(\?:([^()]*)\)\(\?:/", blok_hostingu())
+    if not m:
+        return []   # blok bez listy stron (kontrole CI): nie ma z czym porównać
+    znane = set(m.group(1).split("|"))
+    return sorted(u for u in adresy if u.strip("/") and u.strip("/") not in znane)
+
+
 def zapisz_pliki_serwisu(mapa, wpisy, opisy, wyniki, pelny):
     """.htaccess, sitemap.xml, robots.txt, feed.xml, llms.txt i llms-full.txt."""
     if USTAWIENIA.podglad:  # GitHub Pages: nic do indeksowania, bez .htaccess (serwer go nie czyta)
         (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
         (DIST / ".nojekyll").write_text("", encoding="utf-8")
     else:
-        ht = htaccess()
-        brak = [r for r in WYMAGANE_W_HTACCESS if r not in ht]
-        if brak:
-            raise BladBudowania("w .htaccess brakuje wymaganej reguły klienta: " + brak[0].splitlines()[0])
-        (DIST / ".htaccess").write_text(ht, encoding="utf-8")
+        (DIST / ".htaccess").write_text(htaccess_produkcji(), encoding="utf-8")
+        nowe = strony_poza_wyjatkami({**mapa, **dict.fromkeys(STRONY_OSOBNE)})
+        if nowe:
+            print("UWAGA: strony spoza wyjątków hostingu dla botów AI (zgłosić Sebastianowi przed wdrożeniem): " + ", ".join(nowe), file=sys.stderr)
         (DIST / "robots.txt").write_text(robots(), encoding="utf-8")
         (DIST / "api/konfiguracja.php").write_text(konfiguracja_formularza(), encoding="utf-8")
         if USTAWIENIA.pomiar_skutecznosci:

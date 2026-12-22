@@ -8,7 +8,7 @@ from unittest import mock
 
 from PIL import Image
 
-from generator import seo, szablony, tresc
+from generator import budowanie, seo, szablony, tresc
 from generator.budowanie import WYMAGANE_W_HTACCESS, sprawdz_kotwice, sprawdz_rezerwacje, sprawdz_znaczniki
 from generator.konfiguracja import KALENDARZE_OSOB, PLACOWKI, SRC, USUNIETE
 
@@ -92,6 +92,43 @@ class PlikiSerwisu(unittest.TestCase):
         for regula in WYMAGANE_W_HTACCESS:
             self.assertIn(regula, ht)
         self.assertIn("RewriteRule ^rejestracja/?$ /rejestracja-online/ [R=301,L]", ht)
+
+    BLOK = ("# BEGIN SPONDYLUS CRAWLER TRIAL 2026-12-22\n<If \"'%{REQUEST_URI}' =~ m#^/(?:robots[.]txt|index[.]html|(?:kadra|podologia/diagnostyka)(?:/(?:index[.]html)?)?)?#\">\n"
+            "    SecRuleRemoveById 8800123\n</If>\n# END SPONDYLUS CRAWLER TRIAL\n")
+
+    def z_blokiem(self, tresc):
+        """Testy nie zależą od lokalnej kopii bloku hostingu: każdy dostaje własny plik."""
+        katalog = tempfile.TemporaryDirectory()
+        self.addCleanup(katalog.cleanup)
+        plik = pathlib.Path(katalog.name) / "htaccess-hosting.conf"
+        if tresc is not None:
+            plik.write_text(tresc, encoding="utf-8")
+        return mock.patch.object(budowanie, "BLOK_HOSTINGU", plik)
+
+    def test_htaccess_zaczyna_sie_od_bloku_hostingu_bez_zmian(self):
+        with self.z_blokiem(self.BLOK):
+            ht = budowanie.htaccess_produkcji()
+        self.assertTrue(ht.startswith(self.BLOK.strip("\n") + "\n\n"))
+        self.assertEqual(ht.count(budowanie.POCZATEK_BLOKU), 1)
+        for regula in WYMAGANE_W_HTACCESS:
+            self.assertIn(regula, ht)
+
+    def test_bez_bloku_albo_z_uszkodzonym_build_sie_nie_udaje(self):
+        for tresc in (None, "# BEGIN SPONDYLUS CRAWLER TRIAL\nSecRuleRemoveById 1\n", "cokolwiek\n# END SPONDYLUS CRAWLER TRIAL"):
+            with self.z_blokiem(tresc), mock.patch.dict("os.environ", {"KONTROLE_BEZ_BLOKU_HOSTINGU": ""}):
+                with self.assertRaises(budowanie.BladBudowania):
+                    budowanie.htaccess_produkcji()
+
+    def test_kontrole_ci_bez_bloku_dostaja_pusty_blok(self):
+        with self.z_blokiem(None), mock.patch.dict("os.environ", {"KONTROLE_BEZ_BLOKU_HOSTINGU": "1"}):
+            ht = budowanie.htaccess_produkcji()
+            self.assertEqual(budowanie.strony_poza_wyjatkami({"/nowa/": None}), [])
+        self.assertTrue(ht.startswith(budowanie.POCZATEK_BLOKU))
+
+    def test_nowa_strona_spoza_wyjatkow_hostingu_jest_wykrywana(self):
+        with self.z_blokiem(self.BLOK):
+            self.assertEqual(budowanie.strony_poza_wyjatkami({"/": None, "/kadra/": None, "/podologia/diagnostyka/": None}), [])
+            self.assertEqual(budowanie.strony_poza_wyjatkami({"/kadra/": None, "/rehabilitacja-koszalin/": None}), ["/rehabilitacja-koszalin/"])
 
     def test_pliki_starego_wordpressa_sa_usuniete_a_formularze_i_zdjecia_nie(self):
         def usuniety(adres):
